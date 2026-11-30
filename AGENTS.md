@@ -20,6 +20,15 @@ spatial scales and field dependence are validated. Test an explicit forward/adjo
 pair. Numerical identity is not optical validation. Exposure-dependent DN is not
 absolute spectral throughput.
 
+The measured kernels behind the frozen 21-band protocol come from **system A**, the
+LCD near-pupil prototype (2026-10-19), not from the phone. They stay frozen with it.
+System B, the Axon 20's own under-display camera, has no admitted entry into any
+dataset or protocol here. A physically constrained per-band model of B is being
+developed in `optic_system` (see its `2026-11-30-psf-model-contract.md`); importing
+its kernels is a protocol change that needs its own commit, its own stated
+validation tier and its own record. It must never arrive as a side effect of model
+development, and a model kernel must not be described as a measured PSF.
+
 All bands share augmentation geometry. Fit bases/models only on training groups;
 no test selection. Separate original and augmented counts. Report source confounding.
 Three narrow bands are not calibrated RGB. Preserve achromatic-PSF controls.
