@@ -1,106 +1,30 @@
-# Independent RGB, general reconstruction and downstream classification
+# 两条路线与共同的观测结构
 
-## D6: current prototype scope
+## 分工
 
-The 2026-11-01 direction revision retains independent R/N1 branches feeding C.
-G4 now records frozen reconstruction performance; successful local spectral
-difference recovery is not a prerequisite for prototype integration. The runnable
-D6 scalar adapter is explicitly simulation-only and its three repeated intensity
-channels are not RGB or Bayer RAW. See the [D6 report](reports/2026-11-01-d6/README.md)
-for execution evidence, the legacy task-split overlap audit and migration inputs.
+| 路线 | 负责的产物 | 交给另一侧的内容 |
+|---|---|---|
+| 光学仓的实验与物理辨识 | E1/E2 扩展观测、系统 B 物理候选、标定不确定性、T1/T2/T3 | 带装置、版本、坐标、掩膜、单位、验证条件和失败记录的观测约束 |
+| 本仓的 AI4Math | 多光谱欠定求逆和共享结构的系统辨识理论 | 可核查的命题、反例或算法，以及能让竞争解释产生不同预测的观测条件 |
 
-## D4: original architecture and acceptance (historical)
+两条路线并行。对鬼影可声明掩膜、条件模型或不确定性范围，同时研究未扣除情形。不要求预先得到唯一干净 PSF。现有计量不足以区分解释时，写出差异可能出现的条件。无限增加自由参数无法提供缺失的独立观测。实验建议由光学仓另行预登记，数学分支没有采集权限。
 
-```text
-                         one UDC RAW observation
-                           /                 \
-             R: RGB recovery             N1: full-field
-             mature face proposals       spatial-spectral reconstruction
-                           \                 /
-                             aligned regions
-                                    |
-                         C: RGB + spectral task
-```
+## 共享对象与误差归属
 
-R and N1 run independently. Face proposals select downstream regions; they do not
-condition N1 execution, training eligibility, supervision or output. Classification
-consumes reconstruction and does not select its checkpoint. General full scenes,
-not face-classification ROI lists, supply N1's training distribution.
+把以下写法当作沟通起点，允许替换参数、坐标、目标乃至分步求解顺序。
 
-N1 exports `spectral_cube_hat [B,21,H,W]`, `reprojected_measurement`,
-`global_spectrum` (derived), and residual/quality diagnostics. No imposed low-rank
-or global-average bottleneck. Select checkpoints using reconstruction validation;
-report PSNR with declared range, SSIM, local/band/mean spectral errors, SAM,
-structure/frequency errors, residual, unseen-scene/domain behavior and resources.
-Reconstruction quality is the explanatory foundation of the sensing claim.
-Poor reconstruction cannot be excused by calling it an intermediate task.
+$$
+c=\Phi(\theta)+\varepsilon_c,\qquad y=A_\theta x+\varepsilon_y.
+$$
 
-R exports RGB, boxes/scores, coordinates and observation identity. Use mature
-preprocessing/detection and evaluate restoration and recall/localization separately.
-Demosaicing alone is not UDC deblurring or calibrated colour recovery.
-Current N1 physics is scalar shape-only, not Bayer RAW: R must not interpret it
-as a CFA mosaic. Fusion requires one explicitly modelled `y_raw=A_raw(X)+noise`
-for both branches. Independent ideal RGB is Oracle, not same-RAW recovery.
+这里的 A 表示场景算子，与历史装置“系统 A”无关。c 是标定观测，y 是场景观测。单色点源 RAW 只为 c 提供样本，不能直接充当带光谱真值的场景对。标定与应用共享哪些结构、哪些量仅属于标定台、哪些随条件变化，需要逐项说明。特别要区分外部回返与手机内部反射，避免把标定台特有的光路写进场景算子。
 
-C is deferred until N1 independent acceptance. Compare RGB-only, RGB+N1,
-Oracle RGB+Oracle spectral and RAW controls with matched groups/budgets and frozen
-N1. Final task scenes cannot enter N1 supervision. Preserve detector misses and
-false positives. Compression/joint training require later comparative evidence.
+每个研究结论应能回答三个问题。
 
-The sections below describe the D3 implementation preserved as historical context.
-[D4 status](reports/2026-10-20-d4/README.md) owns current execution evidence.
+1. 在哪些物理可行对象、允许观测和误差界下成立？线性、周期、移不变、波长缩放、对称性与相干条件逐项标明依据。理想结构可以先行，需给出使近似失效的观测。
+2. 观测相同或接近时，改变的是参数表示、可分辨的算子、场景目标，还是仅有标定管线？保留未决项与互相补偿的自由度。区分精确等价、有限精度难分和具体算法失效。
+3. 能恢复的对象和精度是什么？若目标改成等价类、统计量或其他结构，明确丢失了什么。不同波段响应有差异本身不证明秩增加或唯一性。任何下界都须标明量词和适用范围。
 
-## D3 baseline architecture (historical)
+## 实现与证据
 
-```text
-True hyperspectral scene X [B,21,H,W]
-  -> explicit measured-PSF approximate forward A -> encoded observation y
-  -> spatial-spectral Deep Unrolling reconstructor N1
-  -> reconstructed scene X_hat [B,21,H,W]
-  -> independently trained task classifier C1
-```
-
-N1 is a scene reconstructor independent of Face labels. Its primary output is the
-spatial-spectral matrix at an explicitly declared working resolution. It also
-exports the spatial-mean 21-point spectrum, A(X_hat), residuals and quality status.
-A global curve or arbitrary embedding is not a substitute for this primary output.
-Low-rank states, compressed spectral taps and joint task losses are later ablations,
-not requirements for the baseline. This does not require full sensor resolution.
-
-Train reconstruction first with scene supervision and measurement consistency,
-without classification loss. Validate spatial structure, local spectral shape,
-amplitude errors and reprojection, including zero-input/prior dependence. Freeze
-N1 before training the classifier. Evaluate real hyperspectral scenes, reconstructed
-scenes, direct encoded observations and achromatic-PSF controls on fixed groups.
-Oracle spectra have privileged information; a three-band proxy is not calibrated RGB.
-The two questions are scene recovery fidelity and spectral information useful to
-classification. Reconstruction metrics alone do not establish task benefit.
-
-## Data and source separation
-
-Review CAVE real-face regions as positive candidates as well as non-face negatives.
-Photos, statues and toys require explicit separate semantics; no automatic positive
-label. Keep every crop from a source scene in one split and preserve the frozen UWA
-subject groups. A new dataset protocol must be versioned, not overwrite D2 decisions.
-Few CAVE face scenes may still be insufficient for source-balanced evaluation.
-
-Cleaning and common spatial/brightness augmentation may reduce domain cues. All
-bands share geometry; never alter spectral shape independently to hide source.
-Report registration, quantization and exceptional files, and rerun a source-only
-diagnostic after processing. Common normalization does not calibrate UWA intensity
-against CAVE approximate reflectance. Data sources remain explicit in evaluation.
-
-## Physical limits and implementation status
-
-The existing D2 code is a completed low-rank 32x32 pilot, not implementation or
-acceptance of the revised general scene baseline. Preserve its measured results.
-D3 now implements and tests the separate full 21-channel baseline at 32x32, with
-reconstruction-only training and frozen downstream heads. See the dated
-[D3 report](reports/2026-10-20-d3/README.md) for actual results and limitations.
-This bounded implementation does not establish general recoverability or task gain.
-
-The current forward uses shape-normalized measured kernels with assumed spectral
-weights, spatial scale, shift invariance and boundary conditions. Bayer response
-and absolute throughput remain uncalibrated. Exact numerical adjoints do not prove
-optical validity or unique recovery. Generality is limited to validated scene/model
-conditions. No hardware services, CASSI substitution or new handoff framework.
+数学表示、计算工具、证明系统和网络架构均可替换。记录研究依据和失败原因，避免把具体框架的限制作为结论。若形成可计算算子，再给出定义域、值域、内积、采样与边界、单位、数值精度、参考算例及误差标准。工程侧据此独立做等价实现与性能测试。参见 Meta 仓 `docs/research/2026-12-10-physics-operator-direction.md`。数值等价、数学证明、光学验收和下游任务效果分别记录。

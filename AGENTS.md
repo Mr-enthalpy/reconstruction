@@ -1,64 +1,9 @@
-# Research implementation rules
+# reconstruction 工作规则
 
-This independent repository owns offline measured-PSF simulation, dataset protocols,
-general spatial-spectral reconstruction, and independent task evaluation.
-Current D6 priority is a working LCD simulation prototype and migration interfaces,
-with A6 retained and D5.4 archived. The user authorized a once-frozen G4 test of
-the existing three-seed Chromatic/Achromatic models on the 14 held-out scenes;
-commit its protocol before access and never retune from test outcomes. Downstream
-feasibility no longer requires successful local spectral-difference recovery.
-N1 data eligibility and model selection must not depend on class
-labels, face proposals, class balance or downstream scores.
-
-Preserve originals and frozen subject/acquisition/scene splits. Keep raw/derived
-faces, previews, models and machine configuration outside Git. Use explicit paths;
-never import sibling repository internals. The active package is lcd_reconstruction
-and must import without optional training dependencies.
-
-Treat measured kernels as shape-only approximations until radiometry, Bayer,
-spatial scales and field dependence are validated. Test an explicit forward/adjoint
-pair. Numerical identity is not optical validation. Exposure-dependent DN is not
-absolute spectral throughput.
-
-The measured kernels behind the frozen 21-band protocol come from **system A**, the
-LCD near-pupil prototype (2026-10-19), not from the phone. They stay frozen with it.
-System B, the Axon 20's own under-display camera, has no admitted entry into any
-dataset or protocol here. A physically constrained per-band model of B is being
-developed in `optic_system` (see its `2026-11-30-psf-model-contract.md`); importing
-its kernels is a protocol change that needs its own commit, its own stated
-validation tier and its own record. It must never arrive as a side effect of model
-development, and a model kernel must not be described as a measured PSF.
-
-All bands share augmentation geometry. Fit bases/models only on training groups;
-no test selection. Separate original and augmented counts. Report source confounding.
-Three narrow bands are not calibrated RGB. Preserve achromatic-PSF controls.
-
-N1's approved baseline is task-independent spatial-spectral reconstruction with
-primary output [B,21,H,W], plus a mean spectrum, reprojection and quality diagnostics.
-Train it without classification loss; freeze it for independent downstream task
-comparisons. Low-rank compression/global taps are later ablations, not baseline
-requirements. The existing D2 low-rank pilot remains historical evidence.
-
-Review CAVE real-face ROIs as positive candidates as well as negatives; do not infer
-labels from source. Keep scene groups intact and version revised annotations.
-Cleaning/augmentation must preserve spectra and be checked for remaining source cues.
-No hardware, mask optimization, services, schema registries or C2/C3 placeholders.
-Existing initialization placeholders do not require implementation.
-
-R (RGB recovery and mature face proposals) and N1 consume the SAME raw observation
-in a future integrated experiment. They run independently; proposals select
-downstream C inputs, not N1's training targets or field of view. Scalar shape-only
-N1 simulations cannot establish same-RAW RGB fusion. Oracle RGB is explicitly
-privileged. Do not crop measured observations without checking PSF support.
-An explicit simulation-only R adapter may consume scalar observations, but its
-three-channel intensity proxy is neither Bayer nor calibrated RGB. D6 downstream
-claims must distinguish this proxy, privileged independent RGB, and future true
-same-Bayer-RAW inputs. Preserve source groups, hard negatives, matched capacity,
-and N1-training overlap audits before calling any task split independent.
-Reconstruction is the explanatory foundation: spatial and spectral quality must
-be measured seriously even though reconstruction metrics are not the ultimate
-research story. Preserve an untouched final integration holdout before training.
-Do not expose its truth through validation, normalization fitting or augmentation.
-
-Run no-hardware tests in an explicit independent research environment. Commit here
-before any validated Meta pin change. Never deploy this environment to acquisition.
+- 先读 README、research/README.md、docs/architecture.md 和 docs/evidence.md。接到数学研究任务时再按 docs/launch.md 自主推进。文档整理、审查或讨论本身不启动研究。遵守用户当前授权和根仓研究约束。
+- 当前对象为系统 B。允许重述问题、替换数学表示、发现反例。标明观测、假设、结论与适用域。报告影响结果的退化、相反证据及未解释误差。不能把有限搜索、低拟合误差或单个算法的失败升格为物理识别或信息论边界。
+- 这里只做离线研究。硬件、标定、物理 PSF 的拟合与验收归 optic_system。通过有出处的数据和文档交接，禁止导入同级仓内部代码或直接更改采集记录。禁止操作设备、发起采集或部署环境。不得用标量模拟冒充 Bayer RAW。
+- 仅读取明确授权的开发数据。保留原始帧、校验记录、暗场、组别、失败样本和冻结划分。不得用保留波段、G4、最终留出或其真值选模、调参、拟合归一化或构造训练数据。原始及派生人脸、设备配置、绝对路径、权重和生成数组不入 Git。
+- 旧系统 A 的完整规则与代码见 docs/legacy.md。保留 D5.4 负结果、A6 与一次性 G4。旧协议不替换核。R/N1 独立，标签、检测候选、类别平衡及下游损失不得决定 N1 训练或选模。不可凭任务分数宣称物理可恢复性。
+- 数值代码用独立本地环境和离线测试，写明复现命令。线性前向实现应检验指定内积下的伴随。非线性情形明确线性化点与导数适用域。不要预建无消费者的框架、注册表或服务。
+- 研究进展只更新 research/README.md 并链接实质记录。硬件执行状态只引用光学仓。只在本仓提交，跨仓集成须另行验证，不自行推进 Meta 指针。
