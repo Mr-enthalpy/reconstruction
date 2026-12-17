@@ -1,6 +1,6 @@
 # 历史支线 · 系统 A
 
-旧工程完整保留在本地分支 `codex/legacy-lcd-d2-d6`，基线为 [42c2302](https://github.com/Mr-enthalpy/reconstruction/tree/42c2302a16deb1d8e1177f90fde474abc9c091b5)。分支创建时与本地 main 同树，比 Meta 已固定的 ef07c1b 多 24 个提交。恢复 Meta 指针只能得到当时的快照。这里没有更新指针。
+旧工程完整保留在[历史分支 `codex/legacy-lcd-d2-d6`](https://github.com/Mr-enthalpy/reconstruction/tree/codex/legacy-lcd-d2-d6)，基线为 [42c2302](https://github.com/Mr-enthalpy/reconstruction/tree/42c2302a16deb1d8e1177f90fde474abc9c091b5)。分支创建时与本地 main 同树，比 Meta 已固定的 ef07c1b 多 24 个提交。恢复 Meta 指针只能得到当时的快照。这里没有更新指针。
 
 只读查阅可在本仓执行 `git show 42c2302:README.md` 和 `git show 42c2302:AGENTS.md`。旧代码、依赖与复现方式都按该版本读取，包括 src/lcd_reconstruction、experiments、tests、handoffs、pyproject.toml。旧本机环境与忽略的 outputs 留在原地，不能据此认定新分支依赖这些包。
 
