@@ -47,12 +47,16 @@ $$
 
 当 $L$ 直接存储若干行时，对所存节点 $\rho_z=0$。例如在 $\{1,3\}$ 的例子中，只需一行 $z=5a/2$，当 $8\epsilon<a$ 即可隔开两分支。分支内部的连续谱比精度仍要另外保证。若使用任意权重，$\rho_z$ 可取 $p_z$ 到行空间的一范数距离，由逐项绝对值不等式得到。这个范数解释和本段实例为纸面推论，形式化入口接收 Defect 或确切的所存行。结论仅是充分性，没有把统一逼近误差当成所有情形的必要条件。
 
+## 副路状态与相对增益的区别
+
+[定理 15 的新证明与 Lean 覆盖范围](satellite.md)给出另一类标定不确定性。副路同时改变两个空间位移的权重，具有与相对增益模型不同的同像机制。新增的上下界适用于任意固定映射，已核对全图估计与标定项的常数。
+
 ## 复算与证明边界
 
-在本目录使用 Lean 4.24.0 和锁定的 Mathlib v4.24.0。标准安装可运行以下命令。若工具链只有解释器而缺少 C 头文件，可在依赖源码准备好后用 lake env lean --run .lake/packages/mathlib/Cache/Main.lean get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Positivity 取得本节依赖。
+在本目录使用 Lean 4.24.0 和锁定的 Mathlib v4.24.0。标准安装可运行以下命令。若工具链只有解释器而缺少 C 头文件，可在依赖源码准备好后用 lake env lean --run .lake/packages/mathlib/Cache/Main.lean get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Positivity Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum 取得本节依赖。
 
 ~~~powershell
-lake exe cache get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Positivity
+lake exe cache get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Positivity Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum
 lake build
 & ../../.venv/Scripts/python.exe -B verify_gaps.py
 ~~~

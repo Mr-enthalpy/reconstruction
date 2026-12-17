@@ -34,6 +34,30 @@ def dot(x, y):
     return sum(a*b for a, b in zip(x, y, strict=True))
 
 
+def rational_collision():
+    # The two witnesses in Satellite.collision use different normalized X0.
+    def image(eta, ell, t, x):
+        y = frame(x, (1+ell*eta)*t)
+        return [(v+eta*w)/(1+eta) for v,w in zip(y,x[1:]+[0,0],strict=True)]
+
+    n = 0
+    for d, a, b, ell, eta, width in product((2,3,20), (0,F(1,16)), (F(5,64), F(1,4)),
+                                             (0,F(1,2),1), (0,F(1,128)), (F(0),F(1,256), F(1,128))):
+        delta = min(width, (b-a)/4)
+        t = (a+b)/2
+        u = (1+ell*eta)*t
+        v = u-2*delta/5
+        s = v/(1+ell*(eta+delta))
+        def two(k,z):
+            return [(1+k)*(F(5,4)+z/2),(1+k)*F(1,2)]+[0]*(d-2)
+        x,xp = two(eta,v),two(eta+delta,u)
+        assert all(min(w)>=0 and w[0]>=1 and dot(w,w)<=4 for w in (x,xp))
+        assert a<=s<=t<=b and delta<=3*(t-s)
+        assert image(eta,ell,t,x)==image(eta+delta,ell,s,xp)
+        n += 1
+    print("rational satellite pairs",n)
+
+
 def check():
     n = 0
     for mask in range(1, 16):
@@ -67,3 +91,4 @@ def check():
 
 if __name__ == "__main__":
     check()
+    rational_collision()
