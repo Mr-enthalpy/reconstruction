@@ -1,0 +1,62 @@
+# 标定分支的间隙怎样进入多光谱估计？
+
+在[错位双带模型](../shared-readouts/width.md)中加入共享相对通量。设 $d\ge1$，$x_j\ge0$，$x_0\ge1$，$\|x\|_2\le2$，仅 $0\le j<d$ 可非零。相容标定给出非空集合 $B\subset(0,\infty)$，真实谱比为 $t\in[l,h]$，$0\le l\le h$。只在已知相对通量 $b\in B$ 时才可直接把有效谱比 $u=bt$ 译回入射谱比。假设所有 $bh\le1/4$。一次固定被动曝光的读数为
+$$
+y_i=x_{i-1}+bt x_i+e_i,\quad 0\le i\le d,\qquad \|e\|_2\le\epsilon .
+$$
+$b$ 是相对增益。举例中 $b=3$ 可由两带绝对通量分别为 1 和 $1/3$ 再统一归一化实现。每个相容状态都允许全部亮度和谱比。没有采用新观测、训练样本或系统 B 的实测核。此处的相对增益不等于[副路强度](../normal-energy/satellite.md) $\eta$。
+
+## 定理 21　只检验标定状态对即可
+
+令 $R$ 为观测整幅图时允许任意解码器的最小最坏绝对误差。对 $\delta\ge0$ 定义
+$$
+W(\delta)=\sup_{\substack{b,c\in B,\ b\le c\\cl-bh\le\delta}}
+\min\left(h-l,\frac{(c-b)h+\delta}{c}\right).
+$$
+则
+$$
+\frac{W(2\epsilon)}2\ \le R\le\ \frac{W(8\epsilon)}2.
+$$
+特别地无噪时 **精确等于 $W(0)/2$**。集合无需连通、紧致或有限。端点都纳入区间，跨分支的一对在 $cl-bh=\delta$ 时已经贡献整个 $h-l$。公式不要求上确界由某个状态对取到。
+
+**证法与 Lean 对应。** [Core](Passive/Core.lean) 中 Can 表示存在一个解码器在每个合法观测上都达到半径 $r$，Close 是双边差分界。对于每个观测，所有相容目标的两两距离不超过 $2r$ 当且仅当 Can 成立。必要性用同一估计值，充分性取该集合上确界减 $r$，空集任取。由此也可令 $r$ 取所有同像对距离上确界的一半。[实数实例](Passive/Window.lean)由 Mathlib 的条件完备性消去抽象域假设。程序以“对每个候选半径判定是否可达”表达结论，不需要构造最坏点。
+
+下界用单物点 $x=(1,0,\ldots)$。若 $|bt-cs|\le2\epsilon$，两幅图的中点能由两边分别加合法噪声得到。上界反过来从任意同像对推出 $|u-v|\le8\epsilon$。具体地令 $g=|u-v|$，从 $x_d=x'_d=0$ 向前递推，得 $|x_j-x'_j|\le(8/3)(g+\epsilon)$。第零行及 $x_0\ge1$ 给 $g\le2\epsilon+(2/3)(g+\epsilon)$。这些步骤均在 Core 中证明，包含从欧氏能量得到逐点界。
+
+最后求所有满足 $|bt-cs|\le\delta$ 的目标差上界。[Gaps](Passive/Gaps.lean) 证明其恰为 $W(\delta)$。当 $b\le c$ 且 $t\ge s$，可行性给 $cl-bh\le\delta$，同时 $c(t-s)\le(c-b)h+\delta$。若 $b>c$，该方向的差由同增益 $(c,c)$ 的项覆盖。反向对每个入选对取 $t=h$，$s=\max(l,(bh-\delta)/c)$ 即达到对应项。形式定理 test_iff 不含除法，直接检查上面最小值两项至少一项不超过给定界。RealWindow.exact 和 RealWindow.noisy 把这一判据接回场景和解码器。
+
+**严格反例。** 取 $0<a\le1/24$，$[l,h]=[a,2a]$。相同的极端标定状态 1 和 3，留下的结果取决于中间分支。
+
+| 相容集 | 结果 |
+|---|---|
+| $\{1,3\}$ | 若 $8\epsilon<a$ 则 $R\le4\epsilon$，特别 $R(0)=0$。若 $2\epsilon\ge a$ 则 $R=a/2$ |
+| $\{1,2,3\}$ | 一切 $\epsilon\ge0$ 都有 $R=a/2$ |
+
+证明见 isolated、touching_limit、gap_closed。未求出第一行两阈值间的精确转变。此例反驳把原始参数直径普遍当作场景风险的做法。[定理 17](../normal-energy/coherent.md)使用小邻域、有独立响应方向的三坐标，不能据此反驳它。此处只有乘积 $bt$ 进入观测，跨越空隙的可行性必须另算。
+
+## 定理 22　固定读数如何利用间隙
+
+[Rows](Passive/Rows.lean) 用有限递推实现 $p_z y=\sum_{j=0}^d(-z)^j y_j$，证明线性、无噪消元式 $p_z y=(u-z)\sum_{j<d}(-z)^j x_j$，以及对 $0\le z\le1/4$，右边亮度因子在 $[1/3,8/3]$ 内。噪声项不超过 $4\epsilon/3$。这些估计直接包括最后一行与 $d=1$。
+
+设 $L$ 是同一帧的固定读出。若在每个像素绝对值不超过 $M$ 时可由 $L$ 估计 $p_z y$ 到 $M\rho_z$ 之内，且 $L y=L y'$，取 $u\ge v$，则
+$$
+u-v\le 8\epsilon +6(3+\epsilon)\rho_z
+       +7\left[(z-u)_++(v-z)_+\right].
+$$
+两幅图逐点模至多 $3+\epsilon$。将亮度因子乘 3 后拆成 1 与 $[0,7]$ 的余量，只有落在 $[v,u]$ 外才可能反向贡献。于是对于所有 $|t-s|>2r$ 的候选对，若分别存在一个 $z\in[v,u]$ 使 $u-v>8\epsilon+6(3+\epsilon)\rho_z$，则存在误差至多 $r$ 的解码器。这里按有效谱比排序，入射谱比可能恰好反序。[Fibers](Passive/Fibers.lean) 的 from_defects 证明这个充分条件，Rows.projected 允许 $z$ 在区间外。Core.compressed_iff 给精确的同读数判据。
+
+当 $L$ 直接存储若干行时，对所存节点 $\rho_z=0$。例如在 $\{1,3\}$ 的例子中，只需一行 $z=5a/2$，当 $8\epsilon<a$ 即可隔开两分支。分支内部的连续谱比精度仍要另外保证。若使用任意权重，$\rho_z$ 可取 $p_z$ 到行空间的一范数距离，由逐项绝对值不等式得到。这个范数解释和本段实例为纸面推论，形式化入口接收 Defect 或确切的所存行。结论仅是充分性，没有把统一逼近误差当成所有情形的必要条件。
+
+## 复算与证明边界
+
+在本目录使用 Lean 4.24.0 和锁定的 Mathlib v4.24.0。标准安装可运行以下命令。若工具链只有解释器而缺少 C 头文件，可在依赖源码准备好后用 lake env lean --run .lake/packages/mathlib/Cache/Main.lean get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Positivity 取得本节依赖。
+
+~~~powershell
+lake exe cache get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Positivity
+lake build
+& ../../.venv/Scripts/python.exe -B verify_gaps.py
+~~~
+
+[有理数复算](verify_gaps.py)独立枚举对角带与方形的相交顶点，1217 组与端点公式精确一致，包括空隙两侧、相切、零宽区间及零谱比。另核对 60 组严格有理数的欧氏伴随、消元式和亮度界。有限枚举不承担一般证明。
+
+[Boundary](Passive/Boundary.lean)另证定理 18 的式 (42) 两个方向、内部递推和第零列抵消，未覆盖其范数及宽度结论。历史定理 12–20 的其他手写论证不能由本目录的构建状态推断为形式化完成。所有计算仅用标量模拟，未作光学验收。
