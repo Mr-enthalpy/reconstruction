@@ -34,4 +34,4 @@ import Passive.ShiftLaw
 import Passive.FullLimit
 import Passive.Platform
 import Passive.OvalPencil
-import Passive.NodeLaw
+import Passive.NodeIdentity
