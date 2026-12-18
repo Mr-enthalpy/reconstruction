@@ -60,3 +60,32 @@ $$
 $$
 
 [PeakLimit](Passive/PeakLimit.lean) 的 equation6_peak 已将任意合法块数序列上的最大乘积极限传到式 (6)，包括端点。shift_peak_limit 进一步给出内点风险。剩下的极限问题是固定两块点数的离散对数能量趋于受限连续能量。这里已无需对最优测度另作有界密度近似来证明混合积分的下界。
+
+## 受限能量的形式化与量词
+
+取紧度量空间 $K$ 和两条连续曲线 $x,y:K\to\mathbb C$。纯错位模型可用 $K=[0,\pi]$ 和上面的 $X,Y$。对两份概率 $\mu,\nu$，在 $x,x$、$x,y$、$y,y$ 三对曲线上分别按乘积测度积分核
+
+$$
+H_m(z,w)=-\log\max(e^{-m},|z-w|),\qquad m=0,1,\dots
+$$
+
+得到 $u_m,v_m,w_m$。记 $Q_t(u,v,w)=t^2u+2t(1-t)v+(1-t)^2w$。静态质量约束下的能量值定义为
+
+$$
+F(t)=\inf\{B\in\mathbb R:\exists\mu,\nu,\ \forall m,\ Q_t(u_m,v_m,w_m)\le B\}.
+$$
+
+调用取到极小值的定理时必须给出有限可行上界。这样即使实数库把 $\log 0$ 定义为零，对角线上的核值也严格为 $m$，不会把有原子的无穷自能记作零。在紧集上，核有共同有限下界，加常数后用单调收敛可读作通常的对数能量。最后一句为纸面解释，Lean 直接使用所有截断。
+
+* [weak_compact](Passive/WeakCompact.lean) 在紧 Hausdorff 空间上取概率测度超滤子的连续函数积分极限，用 Riesz–Markov–Kakutani 表示得到总质量为 1 的测度，证明弱拓扑下的紧性。
+* [simultaneous 与 attained](Passive/Constrained.lean) 利用积测度的连续性及紧集递降交，将每个截断各自可行变成同一对测度对全部截断可行，并证明最小值取到。
+* [witness 与 contact](Passive/Contact.lean) 在内点利用三个正系数和各分量在第零级的下界推出三个单独的有限上界。令截断趋于无穷得到 $U,V,W$。固定这对测度，$Q_s(U,V,W)$ 对每个内点 $s$ 控制 $F(s)$ 且在 $t$ 相等。其一次项提供 $D$，二次余量可取 $|U-2V+W|$。这一步不要求极小者唯一。
+* [uniform_floor](Passive/EnergyLimit.lean) 证明任意 $B<F(t)$ 都有一个固定截断，在 $t$ 的整个邻域同时对所有测度对给出严格大于 $B$ 的代价。这允许质量比例和点集同时变化，无需另设经验测度收敛的假设。
+
+记 $s=j/n$，$f=-\log P_{n,j}/n^2$。[shift_energy](Passive/EnergyLimit.lean) 将以下三个输入接到内点风险和 $F$ 的可微性，免去积分比极限和二次接触假设。
+
+1. 每个内点存在有限能量上界。
+2. 每个 $m$ 可选测度对使 $Q_s(u_m,v_m,w_m)\le f+m/n$。经验测度计入 $n$ 个自配对，预期恰给出此修正。
+3. 若某对测度满足所有 $u_m\le U,v_m\le V,w_m\le W$，则 $f\le Q_s(U,V,W)-(sU+(1-s)W)/n$。独立抽点时同一块的配对数分别为 $j(j-1)$ 和 $(n-j)(n-j-1)$。
+
+以上三个输入仍需在具体曲线上证明。第二项由 uniform_floor 给出极限下界，第三项应用于极小者给出上界。Lean 中的 energy_limit 已证明该夹逼过程。

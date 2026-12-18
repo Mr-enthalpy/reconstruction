@@ -29,3 +29,4 @@ import Passive.AllMasks
 import Passive.PixelLimit
 import Passive.ArcIntegral
 import Passive.PeakLimit
+import Passive.EnergyLimit
