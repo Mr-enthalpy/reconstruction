@@ -35,13 +35,33 @@ m_j=\int|D_j(Y_\eta)|^2=1+\eta^{2j}+2\mathbf1_{j=0}.
 $
 $D_j/\sqrt{m_j}$ 彼此正交且逐点模平方不超过 2，包括零阶。[OvalBasis](Passive/OvalBasis.lean) 证明相应的系数矩阵可逆，任意实正交旋转保持边界正交性，旋转后的逐点模平方不超过 $2n$。
 
-[OvalGram](Passive/OvalGram.lean) 直接在这组归一化多项式上计算负区间的 Gram 算子。[OvalIntegral](Passive/OvalIntegral.lean) 取它的正交特征基旋转，得到上述同时对角关系、式 (8) 和混合积分的逐点比较。Lean 中的 `spectrum` 是边界正交坐标中的降序谱，区间与边界的两个二次型在此基下分别为 $\operatorname{diag}(L)$ 和单位阵。换回任意次数逐次递增的多项式基，两个矩阵同时合同，故 $\det(B+zG)/\det B$ 不变。最后这句任意基的矩阵解释为纸面推导。
+[OvalGram](Passive/OvalGram.lean) 直接在这组归一化多项式上计算负区间的 Gram 算子。[OvalIntegral](Passive/OvalIntegral.lean) 取它的正交特征基旋转，得到上述同时对角关系、式 (8) 和混合积分的逐点比较。Lean 中的 `spectrum` 是边界正交坐标中的降序谱，区间与边界的两个二次型在此基下分别为 $\operatorname{diag}(L)$ 和单位阵。换回任意次数逐次递增的多项式基，两个矩阵同时合同，故 $\det(B+zG)/\det B$ 不变。[OvalPencil.generalized](Passive/OvalPencil.lean) 直接从积分的合同变换证明，对任意可逆复系数矩阵定义的多项式基，
+$
+\det B\ne0,\qquad \det(G-zB)=\det B\,\prod_{i<n}(L_i-z),\quad z\in\mathbb C.
+$
+同文件的 triangular 从严格上三角部分为零、对角非零推出可逆。
 
 [OvalVolume](Passive/OvalVolume.lean) 用三角行列式证明
 $
 V(\varnothing)=n!\prod_{j=1}^{n-1}(1+\eta^{2j}) .
 $
 这里零阶的系数 $2$ 和范数 $2$ 抵消。$0\le\eta\le1$ 时分母介于 $n!$ 与 $2^n n!$ 之间。有限公式甚至允许 $\eta=1$ 的退化线段，域内 Green 核的解释不随之延伸。[独立精确检查](verify_oval.py) 从单项式 Laurent 常数项构造边界矩阵，比较矩阵束行列式与逐列积分，含 $\eta=0,1/8,31/32,1$，共 240 种分配。
+
+## 椭圆受限能量与分位数
+
+对固定 $0\le\eta<1$ 及 $0\le a<b\le1/4$，保持下节的负区间约定。记 $F_\eta$ 为两块角度概率律的截断能量下确界，区间质量为 $\alpha$，边界质量为 $1-\alpha$，与本文末尾的圆情形同一约定。$P$ 为最大距离平方乘积，$R=V(S)/V(\varnothing)$。[OvalPeak](Passive/OvalPeak.lean) 将上面的分母计算和逐点比较合并为
+$
+0\le\log P-\log R\le n(2\log 2+3\log n).
+$
+
+[OvalDomain](Passive/OvalDomain.lean) 证明 $T_\eta z=z+\eta\bar z$ 不会将距离缩至原来的 $1-\eta$ 倍以下。边界自能相对圆上同一角度律至多增加 $-\log(1-\eta)$。实区间点 $x$ 可写成 $T_\eta(x/(1+\eta))$，故跨块距离至少为 $(1-\eta)/2$。以此将圆上的一份有限能量见证转到椭圆，端点以未占质量那一块的有限能量见证补全。没有断言椭圆最优律就是圆上最优律的像。
+
+[OvalCharges](Passive/OvalCharges.lean) 和 [OvalLaw](Passive/OvalLaw.lean) 用紧角区间上的极值、经验测度和两块独立抽样推出式 (6)、(7)。对 $n\to\infty$，$j/n\to\alpha\in[0,1]$，$0\le j\le n$，以及 $k/n\to t\in(0,1)$，
+$
+n^{-2}\sum_{i=0}^{j-1}\log L_i\to-F_\eta(\alpha),
+\qquad -\frac{\log L_k}{2k}\to \frac{F_\eta'(t)}{2t}.
+$
+采用从零开始的下标。内点可微性由二次上接触和谱排序推出。取空部分积得到 $F_\eta(0)=0$，见 energy_zero。此处没有 $\eta$ 随 $n$ 逼近 1 的一致性结论，也没有从椭圆广义谱直接推出带副路相机的风险或精确通量临界点。
 
 ## 纯错位相机
 

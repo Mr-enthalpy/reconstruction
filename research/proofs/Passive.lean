@@ -33,4 +33,4 @@ import Passive.EnergyLimit
 import Passive.ShiftLaw
 import Passive.FullLimit
 import Passive.Platform
-import Passive.OvalVolume
+import Passive.OvalPencil
