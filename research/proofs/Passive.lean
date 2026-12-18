@@ -20,3 +20,4 @@ import Passive.Tails
 import Passive.Spectral
 import Passive.Interior
 import Passive.ArcLimit
+import Passive.Consistency
