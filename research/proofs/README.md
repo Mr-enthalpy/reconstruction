@@ -51,18 +51,21 @@ $$
 
 [定理 15 的新证明与 Lean 覆盖范围](satellite.md)给出另一类标定不确定性。副路同时改变两个空间位移的权重，具有与相对增益模型不同的同像机制。名义状态传递适用于任意固定映射。对固定线性读出，另用一次反向递推将带噪同读数对改造成无噪同读数对，得到不依赖读出行数、阵列长度和谱比区间的常数。
 
+[定理 27 的共同法向与局部联合风险](common.md)将任意固定读数和标定相容集放入同一个宽度，并给出全局下界失效的严格反例。
+
 ## 复算与证明边界
 
-在本目录使用 Lean 4.24.0 和锁定的 Mathlib v4.24.0。标准安装可运行以下命令。若工具链只有解释器而缺少 C 头文件，可在依赖源码准备好后用 lake env lean --run .lake/packages/mathlib/Cache/Main.lean get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Positivity Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum Mathlib.LinearAlgebra.FiniteDimensional.Basic Mathlib.Algebra.Order.BigOperators.Ring.Finset Mathlib.Data.Real.Sqrt Mathlib.Topology.MetricSpace.Contracting Mathlib.Analysis.Normed.Module.Basic Mathlib.Analysis.Normed.Group.Constructions Mathlib.Tactic.Abel Mathlib.Tactic.FieldSimp Mathlib.Data.Finset.Max Mathlib.Data.Fintype.Prod Mathlib.Analysis.SpecialFunctions.Log.Deriv 取得本节依赖。
+在本目录使用 Lean 4.24.0 和锁定的 Mathlib v4.24.0。标准安装可运行以下命令。若工具链只有解释器而缺少 C 头文件，可在依赖源码准备好后用 lake env lean --run .lake/packages/mathlib/Cache/Main.lean get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Positivity Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum Mathlib.LinearAlgebra.FiniteDimensional.Basic Mathlib.Algebra.Order.BigOperators.Ring.Finset Mathlib.Data.Real.Sqrt Mathlib.Topology.MetricSpace.Contracting Mathlib.Analysis.Normed.Module.Basic Mathlib.Analysis.Normed.Group.Constructions Mathlib.Tactic.Abel Mathlib.Tactic.FieldSimp Mathlib.Data.Finset.Max Mathlib.Data.Fintype.Prod Mathlib.Analysis.SpecialFunctions.Log.Deriv Mathlib.Analysis.InnerProductSpace.PiL2 取得本节依赖。
 
 ~~~powershell
-lake exe cache get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Positivity Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum Mathlib.LinearAlgebra.FiniteDimensional.Basic Mathlib.Algebra.Order.BigOperators.Ring.Finset Mathlib.Data.Real.Sqrt Mathlib.Topology.MetricSpace.Contracting Mathlib.Analysis.Normed.Module.Basic Mathlib.Analysis.Normed.Group.Constructions Mathlib.Tactic.Abel Mathlib.Tactic.FieldSimp Mathlib.Data.Finset.Max Mathlib.Data.Fintype.Prod Mathlib.Analysis.SpecialFunctions.Log.Deriv
+lake exe cache get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Positivity Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum Mathlib.LinearAlgebra.FiniteDimensional.Basic Mathlib.Algebra.Order.BigOperators.Ring.Finset Mathlib.Data.Real.Sqrt Mathlib.Topology.MetricSpace.Contracting Mathlib.Analysis.Normed.Module.Basic Mathlib.Analysis.Normed.Group.Constructions Mathlib.Tactic.Abel Mathlib.Tactic.FieldSimp Mathlib.Data.Finset.Max Mathlib.Data.Fintype.Prod Mathlib.Analysis.SpecialFunctions.Log.Deriv Mathlib.Analysis.InnerProductSpace.PiL2
 lake build
 & ../../.venv/Scripts/python.exe -B verify_gaps.py
 & ../../.venv/Scripts/python.exe -B verify_repair.py
 & ../../.venv/Scripts/python.exe -B verify_leak.py
 & ../../.venv/Scripts/python.exe -B verify_cutoff.py
 & ../../.venv/Scripts/python.exe -B verify_exchange.py
+& ../../.venv/Scripts/python.exe -B verify_common.py
 & ../../.venv/Scripts/python.exe -B ../normal-energy/split_numeric.py
 ~~~
 
@@ -75,7 +78,7 @@ lake build
 | [12、13](../normal-energy/README.md) | 能量极限与分配尚为纸面证明 |
 | [14、15](../normal-energy/satellite.md) | 14 的临界值和二阶系数符号见 [Threshold](Passive/Threshold.lean)，变分和解析估计仍为纸面证明。15 的完整 (31) 见 [equation31](Passive/Risk.lean)，含固定矩阵、任意解码和下确界 |
 | [16](../normal-energy/readout.md) | [单节点交换](../normal-energy/exchange.md)的线性相关与宽度证书比较已证，构造证书、分位点与连续势估计仍为纸面证明 |
-| [17、18](../normal-energy/coherent.md) | [17 的相干分离](coherent.md)已证 (38)、两坐标误差、两项见证选择和给定算子界下的严格同像，(39) 的一致核估计、欧氏实例和压缩宽度约化待接入。[18 的有限窗定理与加强](leak.md)已证原像素法向唯一性、平方和估计、双向宽度和非负核降秩临界值。连续瞳积分及风险、指数推论待接入 |
+| [17、18](../normal-energy/coherent.md) | [17 的相干分离](coherent.md)已证 (38)、两坐标误差、两项见证选择和给定算子界下的严格同像，[欧氏场景及固定状态宽度](common.md)已证，(39) 的一致核估计和相干坐标与风险的连接待接入。[18 的有限窗定理与加强](leak.md)已证原像素法向唯一性、平方和估计、双向宽度和非负核降秩临界值。连续瞳积分及风险、指数推论待接入 |
 | [19、推论 20](../normal-energy/domain.md) | [新长度界 23、24](../normal-energy/short-window.md)的局部恒等式及两处误差吸收见 [Cutoff](Passive/Cutoff.lean)。[命题 26](../normal-energy/phase.md) 的相干级数、端点闭式与翻号实例见 [Phase](Passive/Phase.lean)。解析延拓、积分、截断估计和相位展开余项尚为纸面证明 |
 
 所有计算仅用标量模拟，未作光学验收。
