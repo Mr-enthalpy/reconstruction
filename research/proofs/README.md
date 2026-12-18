@@ -66,6 +66,7 @@ lake build
 & ../../.venv/Scripts/python.exe -B verify_cutoff.py
 & ../../.venv/Scripts/python.exe -B verify_exchange.py
 & ../../.venv/Scripts/python.exe -B verify_common.py
+& ../../.venv/Scripts/python.exe -B ../normal-energy/response_numeric.py
 & ../../.venv/Scripts/python.exe -B ../normal-energy/split_numeric.py
 ~~~
 
@@ -78,7 +79,7 @@ lake build
 | [12、13](../normal-energy/README.md) | 能量极限与分配尚为纸面证明 |
 | [14、15](../normal-energy/satellite.md) | 14 的临界值和二阶系数符号见 [Threshold](Passive/Threshold.lean)，变分和解析估计仍为纸面证明。15 的完整 (31) 见 [equation31](Passive/Risk.lean)，含固定矩阵、任意解码和下确界 |
 | [16](../normal-energy/readout.md) | [单节点交换](../normal-energy/exchange.md)的线性相关与宽度证书比较已证，构造证书、分位点与连续势估计仍为纸面证明 |
-| [17、18](../normal-energy/coherent.md) | [17 的相干分离](coherent.md)已证 (38)、两坐标误差、两项见证选择和给定算子界下的严格同像，[欧氏场景及固定状态宽度](common.md)已证，(39) 的一致核估计和相干坐标与风险的连接待接入。[18 的有限窗定理与加强](leak.md)已证原像素法向唯一性、平方和估计、双向宽度和非负核降秩临界值。连续瞳积分及风险、指数推论待接入 |
+| [17、18](../normal-energy/coherent.md) | [17 的相干分离](coherent.md)已证 (38)、两坐标误差、两项见证选择和给定算子界下的严格同像，[欧氏场景及固定状态宽度](common.md)已证，[式 (39) 有限维版](Passive/Equation39.lean)已将相干坐标、六项响应检验与联合风险接通。[命题 28](../normal-energy/moment.md)中的代数分解、有限加权误差与奇分量逆已证。连续核估计、具体极限配对和奇异值摄动仍为纸面证明。[18 的有限窗定理与加强](leak.md)已证原像素法向唯一性、平方和估计、双向宽度和非负核降秩临界值。连续瞳积分及风险、指数推论待接入 |
 | [19、推论 20](../normal-energy/domain.md) | [新长度界 23、24](../normal-energy/short-window.md)的局部恒等式及两处误差吸收见 [Cutoff](Passive/Cutoff.lean)。[命题 26](../normal-energy/phase.md) 的相干级数、端点闭式与翻号实例见 [Phase](Passive/Phase.lean)。解析延拓、积分、截断估计和相位展开余项尚为纸面证明 |
 
 所有计算仅用标量模拟，未作光学验收。

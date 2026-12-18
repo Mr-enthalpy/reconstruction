@@ -5,7 +5,7 @@ import numpy as np
 from numpy.polynomial.legendre import leggauss
 
 
-def kernels(d, s, p, order):
+def components(d, s, p, order):
     nodes, weights = leggauss(order)
     m = np.arange(-d, d + 1)[:, None]
     z = m + s + p * nodes
@@ -24,6 +24,13 @@ def kernels(d, s, p, order):
     j = np.arange(d + 1)[:, None] - np.arange(d)
     D = np.where(abs(j) == 1, -.5, 2/np.where(abs(j) == 1, 1, j*j-1))
     assert np.max((1+j*j)*abs(T-D)) < 40*(abs(s)+p)
+
+    return S, L, G, T, integrate, main, side
+
+
+def kernels(d, s, p, order):
+    S, L, G, T, integrate, main, side = components(d, s, p, order)
+    r = s*s + p*p/3
 
     def operator(eta, q, ell):
         amp = q + 1j*np.sqrt(eta-q*q)
