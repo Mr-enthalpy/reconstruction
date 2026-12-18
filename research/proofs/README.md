@@ -62,6 +62,7 @@ lake build
 & ../../.venv/Scripts/python.exe -B verify_repair.py
 & ../../.venv/Scripts/python.exe -B verify_leak.py
 & ../../.venv/Scripts/python.exe -B verify_cutoff.py
+& ../../.venv/Scripts/python.exe -B verify_exchange.py
 & ../../.venv/Scripts/python.exe -B ../normal-energy/split_numeric.py
 ~~~
 
@@ -73,7 +74,7 @@ lake build
 |---|---|
 | [12、13](../normal-energy/README.md) | 能量极限与分配尚为纸面证明 |
 | [14、15](../normal-energy/satellite.md) | 14 的变分公式尚为纸面证明。15 的完整 (31) 见 [equation31](Passive/Risk.lean)，含固定矩阵、任意解码和下确界 |
-| [16](../normal-energy/readout.md) | 节点构造与宽度比较尚为纸面证明 |
+| [16](../normal-energy/readout.md) | [单节点交换](../normal-energy/exchange.md)的线性相关与宽度证书比较已证，构造证书、分位点与连续势估计仍为纸面证明 |
 | [17、18](../normal-energy/coherent.md) | [17 的相干分离](coherent.md)已证 (38)、两坐标误差、两项见证选择和给定算子界下的严格同像，(39) 的一致核估计、欧氏实例和压缩宽度约化待接入。[18 的有限窗定理与加强](leak.md)已证原像素法向唯一性、平方和估计、双向宽度和非负核降秩临界值。连续瞳积分及风险、指数推论待接入 |
 | [19、推论 20](../normal-energy/domain.md) | [新长度界 23、24](../normal-energy/short-window.md)的局部恒等式及两处误差吸收见 [Cutoff](Passive/Cutoff.lean)。解析延拓、积分、截断估计和相位展开尚为纸面证明 |
 
