@@ -94,7 +94,7 @@ lake build
 
 | 原文 | Lean 覆盖 |
 |---|---|
-| [12、13](../normal-energy/README.md) | [纯错位相机的连续证明](determinant.md) 已从 Gram 积分、混合行列式、紧性和截断能量推到部分积极限。[式 (6)](Passive/ArcEnergy.lean) 含两端点。[式 (7) 与定理 12](Passive/ShiftLaw.lean) 已证内点的导数、分位数、无噪与带噪风险极限，无独立能量输入。[命题 32](quantile.md) 的三点误差和部分平滑估计已证。[比例趋一的证明](exterior.md) 已证对应单项谱值和带噪风险。广义谱、显式平台、比例趋零及命题 32 全部有限常数仍有缺口 |
+| [12、13](../normal-energy/README.md) | [纯错位相机的连续证明](determinant.md) 已从 Gram 积分、混合行列式、紧性和截断能量推到部分积极限。[式 (6)](Passive/ArcEnergy.lean) 含两端点。[式 (7) 与定理 12](Passive/ShiftLaw.lean) 已证内点的导数、分位数、无噪与带噪风险极限，无独立能量输入。[命题 32](quantile.md) 的三点误差和部分平滑估计已证。[比例趋一的证明](exterior.md) 已证对应单项谱值和带噪风险。[统一极限](Passive/LongLimit.lean) 已含比例趋零的任意长窗，[平台](Passive/Platform.lean) 已证单调性及充分条件。广义谱、精确临界比例及命题 32 全部有限常数仍有缺口 |
 | [14、15](../normal-energy/satellite.md) | 14 的临界值和二阶系数符号见 [Threshold](Passive/Threshold.lean)，变分和解析估计仍为纸面证明。15 的完整 (31) 见 [equation31](Passive/Risk.lean)，含固定矩阵、任意解码和下确界 |
 | [16](../normal-energy/readout.md) | [单节点交换](../normal-energy/exchange.md)的线性相关与宽度证书比较已证，构造证书、分位点与连续势估计仍为纸面证明 |
 | [17、18](../normal-energy/coherent.md) | [17 的相干分离](coherent.md)已证 (38)、两坐标误差、两项见证选择和给定算子界下的严格同像，[欧氏场景及固定状态宽度](common.md)已证，[式 (39) 有限维版](Passive/Equation39.lean)已将相干坐标、六项响应检验与联合风险接通。[命题 28](../normal-energy/moment.md)中的代数分解、有限加权误差与奇分量逆已证。[shift_risk](Passive/ShiftRisk.lean) 已从错位一格模型和扰动界推出 (39)，含实际法向构造、极限配对与端点处理。[18 的有限窗定理与加强](leak.md)已证原像素法向唯一性、平方和估计、双向宽度和非负核降秩临界值。[已知状态风险](Passive/PixelRisk.lean)已证。[定理 17 连续像素证明](integral.md)已从 sinc 场接入 (36)–(39)。[18 的指数传递](Passive/PixelLimit.lean) 已证。点采样宽度极限本身与 28 的二阶余项仍需补足 |

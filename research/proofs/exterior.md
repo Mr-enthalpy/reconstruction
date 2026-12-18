@@ -46,3 +46,34 @@ $$
 $$
 
 回到原区间用 $|W_k|\le1$ 即得上界。这里的实轴外推仅用于证明，物理观测依旧只在原谱比区间内。
+
+## 任意增长的长阵列与统一风险极限
+
+[定理 12 原文](../normal-energy/README.md) 用物点数除以读数数目 $\rho$。以下写 $n$ 为像素数，物点数为 $n-1$，$\alpha=\lim k/n=1/\rho$。Lean 的局部索引 $d$ 满足 $n=d+2$。记 $\mathcal Q(\alpha)=Q(1/\alpha)$，$\mathcal Q(0)=Q(\infty)$。保持 $0\le a<b\le1/4$，$1\le k<n$，$k\to\infty$。
+
+[统一定理 Long.theorem12](Passive/LongLimit.lean) 在 $\alpha\in[0,1]$ 上给出
+$$
+\epsilon^{1/k}\to r,\quad\epsilon\ge0
+\quad\Longrightarrow\quad
+R_{k,n-1}(\epsilon)^{1/k}\longrightarrow
+\min(1,\max(e^{-\mathcal Q(\alpha)},r)).
+$$
+
+允许部分项噪声恰为零。无噪声见 `noiseless`，正噪声且有限 $\gamma\ge0$ 时的对数形式见 `noisy_log`。若正噪声的对数指数趋于正无穷，取 $r=0$，再用 `Rates.logarithm` 和 `Long.positive` 即得对数形式。这里用真实定义的最坏风险，包含允许的全部非负场景、固定线性投影与任意解码器。原相机模型仍为条件假设。
+
+**不用先求临界通量的充分条件。** 取任意整数 $M>1$，满足
+$$
+4^{-M}\le e^{-H_{a,b}(1)}.
+$$
+则 $\mathcal Q$ 在 $[0,1]$ 上非降，且
+$$
+0\le\alpha\le1/M\quad\Longrightarrow\quad
+\mathcal Q(\alpha)=\mathcal Q(0)=\frac M2 F'(1/M).
+$$
+$F$ 为[受限能量](determinant.md)。这个结论用一次内点求值确定整个长阵列极限。[Platform](Passive/Platform.lean) 还验证 $[0,1/4]$ 上右端为 $(9+\sqrt{80})^{-1}$，$M=3$ 满足条件、$M=2$ 失败。这只检验了充分条件。精确平台起点与椭圆积分公式仍见[纸面推导](../normal-energy/circle.md)。
+
+**证明。** 记 $W(k,n)$ 为向量 $(1,-t,\ldots,(-t)^{n-1})$ 在 $t\in[a,b]$ 上的相对宽度。向量长度在 $[1,2]$ 中。截取首 $s$ 个坐标是压缩映射，补零是等距映射。对任意候选读出空间应用这两种映射，再取下确界，[Prefix](Passive/Prefix.lean) 得到
+$$
+\tfrac12 W(k,s)\le W(k,n)\le W(k,s)+2\,4^{-s},\qquad 1\le s\le n.
+$$
+[LongWidth](Passive/LongWidth.lean) 用 $k+2$ 与 $s=Mk+2$ 比较，得到 $W(k,s)$ 的根极限至少为 $e^{-H_{a,b}(1)}$。因此尾项的根极限不超过短窗的根极限。由夹逼，只要最终 $n\ge Mk+2$，长窗宽度就有同一根极限，不需要 $k/n$ 收敛。[Saturation](Passive/Saturation.lean) 证明了这一点。对两个合格整数取共同长窗，极限唯一性消去了 $M$ 的选择。$\alpha=1/M$ 时直接用内点公式。任意两个正比例都能在相同的读数序列上取整实现，用前缀不等式即可排序，零端用平台衔接。最后由固定相机风险的双边界传递到上式。整个比较避免了将 $\sqrt n$ 带入超指数增长的阵列。
