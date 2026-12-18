@@ -63,7 +63,7 @@ $$
 
 ## 受限能量的形式化与量词
 
-取紧度量空间 $K$ 和两条连续曲线 $x,y:K\to\mathbb C$。纯错位模型可用 $K=[0,\pi]$ 和上面的 $X,Y$。对两份概率 $\mu,\nu$，在 $x,x$、$x,y$、$y,y$ 三对曲线上分别按乘积测度积分核
+取紧度量空间 $K$ 和两条连续曲线 $x,y:K\to\mathbb C$。纯错位模型在能量最小化时用 $K=[0,2\pi]$ 和上面的 $X,Y$，使两条曲线共用同一周期。行列式积分仍用 $(0,\pi]$ 上的归一化概率。对两份概率 $\mu,\nu$，在 $x,x$、$x,y$、$y,y$ 三对曲线上分别按乘积测度积分核
 
 $$
 H_m(z,w)=-\log\max(e^{-m},|z-w|),\qquad m=0,1,\dots
@@ -75,7 +75,7 @@ $$
 F(t)=\inf\{B\in\mathbb R:\exists\mu,\nu,\ \forall m,\ Q_t(u_m,v_m,w_m)\le B\}.
 $$
 
-调用取到极小值的定理时必须给出有限可行上界。这样即使实数库把 $\log 0$ 定义为零，对角线上的核值也严格为 $m$，不会把有原子的无穷自能记作零。在紧集上，核有共同有限下界，加常数后用单调收敛可读作通常的对数能量。最后一句为纸面解释，Lean 直接使用所有截断。
+调用取到极小值的定理时必须给出有限可行上界。这样即使实数库把 $\log 0$ 定义为零，对角线上的核值也严格为 $m$，不会把有原子的无穷自能记作零。在紧集上，核有共同有限下界，加常数后用单调收敛可读作通常的对数能量。与几何集合上的测度表述一致的理由如下。每份角度概率可推到曲线像上。反过来，负区间上的 $z$ 可取 $\theta=\arccos((-2z-a-b)/(b-a))$，圆上取辐角在 $[0,2\pi)$ 的代表再除以二。这两个可测右逆允许分别拉回两块概率，保留每级截断积分。两块不相交，固定质量的总测度因此与两块概率的加权和给出同样的极值。质量为零的块任选概率即可。这里的可测右逆、反射及单调收敛为纸面释义，Lean 直接使用角度概率和所有截断。
 
 * [weak_compact](Passive/WeakCompact.lean) 在紧 Hausdorff 空间上取概率测度超滤子的连续函数积分极限，用 Riesz–Markov–Kakutani 表示得到总质量为 1 的测度，证明弱拓扑下的紧性。
 * [simultaneous 与 attained](Passive/Constrained.lean) 利用积测度的连续性及紧集递降交，将每个截断各自可行变成同一对测度对全部截断可行，并证明最小值取到。
@@ -88,4 +88,35 @@ $$
 2. 每个 $m$ 可选测度对使 $Q_s(u_m,v_m,w_m)\le f+m/n$。经验测度计入 $n$ 个自配对，预期恰给出此修正。
 3. 若某对测度满足所有 $u_m\le U,v_m\le V,w_m\le W$，则 $f\le Q_s(U,V,W)-(sU+(1-s)W)/n$。独立抽点时同一块的配对数分别为 $j(j-1)$ 和 $(n-j)(n-j-1)$。
 
-以上三个输入仍需在具体曲线上证明。第二项由 uniform_floor 给出极限下界，第三项应用于极小者给出上界。Lean 中的 energy_limit 已证明该夹逼过程。
+以上三个输入在纯错位相机上均已证出。第二项由 uniform_floor 给出极限下界，第三项应用于极小者给出上界。Lean 中的 energy_limit 已证明该夹逼过程。
+
+## 从离散点集到具体相机，消去三项输入
+
+[Grid](Passive/Grid.lean) 对满足 $|z_i-z_j|\ge c|i-j|/N$ 的网格证明
+
+$$
+\frac1{N^2}\sum_{i,j}H_m(z_i,z_j)\le 2(1-\log c)+1,\qquad
+0<c\le1,\quad m\le N .
+$$
+
+证明将每行的非对角代价放宽到 $\sum_{l=1}^N-\log(cl/N)$，再用 $d\mapsto d(1+\log N-\log c-\log d)$ 的相邻差求和。$d=0$ 单独处理。[FiniteArc](Passive/FiniteArc.lean) 取 $N=m+1$，$\cos\theta_i=7/8+i/(8N)$。区间上可取 $c=(b-a)/16$，圆周上借助实部 $2\cos^2\theta_i-1$ 可取 $c=1/8$，跨块距离至少 $1/2$。因此每个截断都有统一有限上界。simultaneous 给出一对对所有截断都有效的概率。
+
+[Empirical](Passive/Empirical.lean) 对每块分别归一化有限个 Dirac 测度形成经验概率。空块任取概率，其权重为零。[CappedPairs](Passive/CappedPairs.lean) 将所有有序点对的截断和精确分成对角线 $nm$ 与两倍的上三角和。后者记为 $S_m$。则
+
+$$
+e^{-S_m}=\prod_{i<j}\max(e^{-m},|z_i-z_j|)^2 .
+$$
+
+在最大乘积构型上立刻得到第二项。反向在[乘积概率空间](Passive/Draw.lean)上，对角线外的每一对位置独立。于是 $S_m$ 的期望等于
+
+$$
+j(j-1)u_m+2j(n-j)v_m+(n-j)(n-j-1)w_m.
+$$
+
+[BlockDraw](Passive/BlockDraw.lean) 在每一级选择不超过期望的构型，以 $U,V,W$ 取代三个分量后有共同上界。紧集递降交保证存在同一构型对全部截断有效，取指数再令 $m\to\infty$ 即得第三项。这里允许抽到重合点，取极限时正的乘积下界自动排除重合。[ArcCharges](Passive/ArcCharges.lean) 证明全实轴参数化与紧周期区间给出相同最大值。
+
+[ArcEnergy](Passive/ArcEnergy.lean) 的 equation6_arc 在 $0\le t\le 1$ 上完成式 (6)。端点处一块的质量为零，用另一对有限自能测度的相应分量补足这一块，跨块代价由固定间距控制。这样也覆盖块数趋于无穷而所占比例趋零的情形。
+
+[ShiftLaw](Passive/ShiftLaw.lean) 的 equation7_arc、theorem12_interior、noiseless、noisy_log 给出纯错位相机的内点结论。设 $n$ 为像素数，$n-1$ 为物点数，$1\le k<n$，$k\to\infty$，$k/n\to t\in(0,1)$。Lean 中序列变量 $d$ 表示 $n-2$。对 $0\le a<b\le1/4$，$F$ 在 $t$ 可微，$Q=F'(t)/(2t)\ge0$。若像素噪声半径的 $k$ 次根趋于 $r$，则最优风险的 $k$ 次根趋于 $\min(1,\max(e^{-Q},r))$。无噪时极限为 $e^{-Q}$。正噪声满足 $-\log\epsilon/k\to\gamma\ge0$ 时，风险负对数除以 $k$ 趋于 $\min(Q,\gamma)$。这几个最终入口均不输入能量渐近、极小者、导数、谱宽比较或相机正则性。
+
+尚未由本证明得到 $k/n\to0,1$ 时的单项谱值或相机风险、显式平台常数、一般椭圆广义谱。[独立有理数核对](verify_determinant.py) 在三个区间和 $1\le n\le5$ 的所有块位置选择上，直接展开距离平方的 Laurent 多项式，与 Gram 主子式逐项比较，共 186 组。仅为离线验证。
