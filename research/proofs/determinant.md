@@ -26,7 +26,22 @@ $$
 =\binom n{|S|}\frac{V(S)}{V(\varnothing)}.
 $$
 
-这个证明也适用于椭圆上已构造出同时正交基的情况。一般广义谱到该基的构造仍须补证。
+## 椭圆边界上的实际构造
+
+[Ellipse](Passive/Ellipse.lean) 取 $w=e^{2i\theta}$，$Y_\eta=w+\eta\bar w$，$\theta$ 服从与下节相同的概率律。用 $D_0=2,D_1=z,D_{j+2}=zD_{j+1}-\eta D_j$，则
+$
+D_j(Y_\eta)=w^j+\eta^j\bar w^j,\qquad
+m_j=\int|D_j(Y_\eta)|^2=1+\eta^{2j}+2\mathbf1_{j=0}.
+$
+$D_j/\sqrt{m_j}$ 彼此正交且逐点模平方不超过 2，包括零阶。[OvalBasis](Passive/OvalBasis.lean) 证明相应的系数矩阵可逆，任意实正交旋转保持边界正交性，旋转后的逐点模平方不超过 $2n$。
+
+[OvalGram](Passive/OvalGram.lean) 直接在这组归一化多项式上计算负区间的 Gram 算子。[OvalIntegral](Passive/OvalIntegral.lean) 取它的正交特征基旋转，得到上述同时对角关系、式 (8) 和混合积分的逐点比较。Lean 中的 `spectrum` 是边界正交坐标中的降序谱，区间与边界的两个二次型在此基下分别为 $\operatorname{diag}(L)$ 和单位阵。换回任意次数逐次递增的多项式基，两个矩阵同时合同，故 $\det(B+zG)/\det B$ 不变。最后这句任意基的矩阵解释为纸面推导。
+
+[OvalVolume](Passive/OvalVolume.lean) 用三角行列式证明
+$
+V(\varnothing)=n!\prod_{j=1}^{n-1}(1+\eta^{2j}) .
+$
+这里零阶的系数 $2$ 和范数 $2$ 抵消。$0\le\eta\le1$ 时分母介于 $n!$ 与 $2^n n!$ 之间。有限公式甚至允许 $\eta=1$ 的退化线段，域内 Green 核的解释不随之延伸。[独立精确检查](verify_oval.py) 从单项式 Laurent 常数项构造边界矩阵，比较矩阵束行列式与逐列积分，含 $\eta=0,1/8,31/32,1$，共 240 种分配。
 
 ## 纯错位相机
 
