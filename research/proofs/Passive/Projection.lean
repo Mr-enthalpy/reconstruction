@@ -1,4 +1,5 @@
 import Passive.Equation39
+import Passive.Rank
 
 /-! Sufficient operator norm estimates for the six scalar tests. -/
 namespace Passive.Sensor
@@ -22,14 +23,7 @@ theorem transfer_component (reg : Regular o K N τ L) (u : Ratios a b)
   have hz : inner ℝ (N u) z = 0 := off_normal _ _ (reg.unit u)
   have hl := reg.pos
   have zn : ‖z‖ ≤ L*2 := by
-    have h : ‖z‖ ≤ ‖T x‖ := by
-      by_cases h : z = 0
-      · rw [h,norm_zero]; exact norm_nonneg _
-      apply le_of_mul_le_mul_right _ (norm_pos_iff.mpr h)
-      rw [← pow_two,← real_inner_self_eq_norm_sq,show inner ℝ z z = inner ℝ (T x) z
-        from off_eq _ _ z hz]
-      exact (le_abs_self _).trans (abs_real_inner_le_norm _ _)
-    exact h.trans ((cap x).trans (mul_le_mul_of_nonneg_left hx hl.le))
+    exact (off_norm (T x) (reg.unit u)).trans ((cap x).trans (mul_le_mul_of_nonneg_left hx hl.le))
   obtain ⟨B,hB,solve⟩ := reg.inverse u
   have bound : |inner ℝ w z| ≤ 2*(ρ*(L*(L*2))) := by
     have e := abs_real_inner_le_norm w ((K.op u-K₀) (B z))
