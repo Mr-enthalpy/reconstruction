@@ -35,3 +35,5 @@ import Passive.FullLimit
 import Passive.Platform
 import Passive.OvalPencil
 import Passive.NodeIdentity
+import Passive.NodeUnit
+import Passive.NodeEdgeRate

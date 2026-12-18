@@ -83,3 +83,25 @@ $$
 A-B=-k\,\mathrm{Long.Q}(a,b,k/(k+m)).
 $$
 Lean 的比例是原文 $d/k$ 的倒数，$d=k+m$。该论证对每一对固定的整数分别成立，包括 $m=0$。它既不需要假设概率律唯一，也无需另算两个势常数。[theorem16](Passive/NodeIdentity.lean) 将等式代回原有限窗。要得到原文的统一结论，仍须对指定平衡律证明这些条件及 $C_0=O(k)$ 的一致性。
+
+## 没有圆周质量时的精确解
+
+对 $0\le a<b$，$k\ge1$，$d=k$，直接取
+$$
+t_i=(a+b)/2-(b-a)\cos((i+1/2)\pi/k)/2,\quad 0\le i<k.
+$$
+这些是反正弦律的中分位点（分布解释见纸面公式，Lean 直接使用余弦）。令 $c$ 是 $P(z)=T_k((2z+a+b)/(b-a))$ 的升幂系数。[edge_exact](Passive/NodeEdge.lean) 无需 Balance，给出未归一的精确等式
+$$
+e_k=w_k=1/\|c\|_2 .
+$$
+[theorem16_edge](Passive/NodeEdgeRate.lean) 将式 (33) 加强为
+$e^{-kQ(1)}\le w_k=e_k\le 2\sqrt{k+1}\,e^{-kQ(1)}$。
+[式 (8)](Passive/NodeUnit.lean) 对 $b\le1/4$ 证明单位法向宽度在 $\sqrt{1-b^2}/\|c\|_2$ 与 $1/\|c\|_2$ 之间。
+
+证明的有限维核心如下。
+
+1. 令 $v_i$ 为从大到小排列的 $k+1$ 个非正极值点。每个 Lagrange 基 $L_i$ 分母恰有 $i$ 个负因子，分子系数均非负。[逐项符号证明](Passive/NodeSigns.lean) 给出 $\sum_i|[z^j]L_i|=c_j$。故任意系数向量 $u$ 在这些点上取值的模若至多 $M$，就有 $|u_j|\le Mc_j$。
+2. [任意空间下界](Passive/NodeSharp.lean) 取合成矩阵的非零左零向量 $u$。若各极值点残差至多 $r$，Cauchy–Schwarz 给出 $M=r\|u\|_2$，故 $1\le r\|c\|_2$。
+3. [投影与可达性](Passive/NodeOptimal.lean) 用根处的基证明合成映射单射。值域包含于 $c^\perp$，维数相等，故正交投影可以由这些读数实现，残差恰为 $|P(-t)|/\|c\|_2$。最后由非负系数和 $P(1)=\cosh(kQ(1))$ 得到指数界。
+
+[有理数复算](verify_alternation.py) 检查 1596 组节点与符号顶点。若节点跨过零，取 $\pm1/4$，交替插值的常数项为零，常值插值的常数项为一。此例反驳逐系数控制，未否定欧氏范数最优性。
