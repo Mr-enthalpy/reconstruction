@@ -49,7 +49,7 @@ $$
 
 ## 副路状态与相对增益的区别
 
-[定理 15 的新证明与 Lean 覆盖范围](satellite.md)给出另一类标定不确定性。副路同时改变两个空间位移的权重，具有与相对增益模型不同的同像机制。新增的上下界适用于任意固定映射，已核对全图估计与标定项的常数。
+[定理 15 的新证明与 Lean 覆盖范围](satellite.md)给出另一类标定不确定性。副路同时改变两个空间位移的权重，具有与相对增益模型不同的同像机制。名义状态传递适用于任意固定映射。对固定线性读出，另用一次反向递推将带噪同读数对改造成无噪同读数对，得到不依赖读出行数、阵列长度和谱比区间的常数。
 
 ## 复算与证明边界
 
@@ -59,8 +59,19 @@ $$
 lake exe cache get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Positivity Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum
 lake build
 & ../../.venv/Scripts/python.exe -B verify_gaps.py
+& ../../.venv/Scripts/python.exe -B verify_repair.py
 ~~~
 
 [有理数复算](verify_gaps.py)独立枚举对角带与方形的相交顶点，1217 组与端点公式精确一致，包括空隙两侧、相切、零宽区间及零谱比。另核对 60 组严格有理数的欧氏伴随、消元式和亮度界。有限枚举不承担一般证明。
 
-[Boundary](Passive/Boundary.lean)另证定理 18 的式 (42) 两个方向、内部递推和第零列抵消，未覆盖其范数及宽度结论。历史定理 12–20 的其他手写论证不能由本目录的构建状态推断为形式化完成。所有计算仅用标量模拟，未作光学验收。
+## 原编号与机器证明
+
+| 原文 | Lean 覆盖 |
+|---|---|
+| [12、13](../normal-energy/README.md) | 能量极限与分配尚为纸面证明 |
+| [14、15](../normal-energy/satellite.md) | 14 的变分公式尚为纸面证明。15 的完整 (31) 见 [equation31](Passive/Risk.lean)，含固定矩阵、任意解码和下确界 |
+| [16](../normal-energy/readout.md) | 节点构造与宽度比较尚为纸面证明 |
+| [17、18](../normal-energy/coherent.md) | 17 的相干分离尚为纸面证明。18 的 [Boundary](Passive/Boundary.lean) 已证 (42) 两个方向、内部递推和第零列抵消，未覆盖范数及宽度 |
+| [19、推论 20](../normal-energy/domain.md) | 解析延拓、有限截断和相位展开尚为纸面证明 |
+
+所有计算仅用标量模拟，未作光学验收。
