@@ -15,3 +15,4 @@ import Passive.ShiftRisk
 import Passive.Moment
 import Passive.PixelRisk
 import Passive.IntegralRisk
+import Passive.Exposure

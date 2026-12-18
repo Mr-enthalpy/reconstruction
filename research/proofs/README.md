@@ -53,6 +53,8 @@ $$
 
 [定理 27 的共同法向与局部联合风险](common.md)将任意固定读数和标定相容集放入同一个宽度，并给出全局下界失效的严格反例。
 
+[定理 29–30](shapes.md) 检验独立曝光下的实交叉系数，给出未知感光测度导致的严格有限窗歧义并求出同形状标定后的无噪风险。行列式、重拟合误差及风险判据已形式化。非唯一性构造有纸面证明和有理数脚本。
+
 ## 复算与证明边界
 
 在本目录使用 Lean 4.24.0 和锁定的 Mathlib v4.24.0。标准安装可运行以下命令。若工具链只有解释器而缺少 C 头文件，可在依赖源码准备好后用 lake env lean --run .lake/packages/mathlib/Cache/Main.lean get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Positivity Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum Mathlib.LinearAlgebra.FiniteDimensional.Basic Mathlib.Algebra.Order.BigOperators.Ring.Finset Mathlib.Data.Real.Sqrt Mathlib.Topology.MetricSpace.Contracting Mathlib.Analysis.Normed.Module.Basic Mathlib.Analysis.Normed.Group.Constructions Mathlib.Tactic.Abel Mathlib.Tactic.FieldSimp Mathlib.Data.Finset.Max Mathlib.Data.Fintype.Prod Mathlib.Analysis.SpecialFunctions.Log.Deriv Mathlib.Analysis.InnerProductSpace.PiL2 Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc Mathlib.MeasureTheory.Integral.Bochner.Basic 取得本节依赖。
@@ -66,6 +68,7 @@ lake build
 & ../../.venv/Scripts/python.exe -B verify_cutoff.py
 & ../../.venv/Scripts/python.exe -B verify_exchange.py
 & ../../.venv/Scripts/python.exe -B verify_common.py
+& ../../.venv/Scripts/python.exe -B verify_shapes.py
 & ../../.venv/Scripts/python.exe -B ../normal-energy/response_numeric.py
 & ../../.venv/Scripts/python.exe -B ../normal-energy/split_numeric.py
 ~~~
