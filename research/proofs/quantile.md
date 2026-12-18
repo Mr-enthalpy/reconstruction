@@ -68,7 +68,7 @@ $$
 $$
 故 $\log V_{nj}$ 与前 $j$ 项对数和相差至多 $n\log 2$。用 (Q3) 两次及 $F(0)=0$ 即得 (Q1)。
 
-设 $a=k/n$，取此配比的两块极小概率 $\mu,\nu$。保持它们不变，调节质量得到
+设 $a=k/n$，取此配比的极小测度分块归一得到的两份概率 $\mu,\nu$。保持它们不变，调节质量得到
 $$
 F(t)\le I(t\mu+(1-t)\nu)=F(a)+D(t-a)+B(t-a)^2,
 \quad B=I(\mu-\nu).
@@ -90,4 +90,20 @@ $$
 * [Smoothing](Passive/Smoothing.lean) 证明圆弦的对数代价、对角项计数与独立抽样少掉的自配对估计。Poisson 平均、积分换序、能量极小者与 Jensen 应用为纸面证明。
 * [Products](Passive/Products.lean) 对任意正降序数列证明首项积、对称和与积分比的对数夹逼，包含有限误差和由积分比极限到 (6) 的推导。
 * [Quantile](Passive/Quantile.lean) 证明三点不等式及 (6) 到 (7)。给定任意移动指标 $k/n\to a$ 和固定比较比例 $t$，若 $F(t)-F(a)<(t-a)q$，则最终 $(t-a)(x_{n,k}-q)<0$。用二次上接触左右各选一个 $t$ 就得到 $x_{n,k}\to D$。再把离散支撑不等式取极限，得到下切线，结合上接触在 Lean 中推出实际导数。这个推导无需预设凸性或可微性。
-* [Spectral.from_integrals](Passive/Spectral.lean) 中定理名为 `Passive.Quantile.from_integrals`。它将生成多项式的系数展开、积分比极限、(6)、导数和 (7) 串在一起。索引从零开始，有限谱在末项后常值延拓。仍显式要求 (8) 的积分恒等式、积分比极限和试验二次式。连续行列式展开以及 (Q3) 整体尚未形式化，不能将上述机器证明表述成全部定理 12–13 的验收。
+* [Spectral](Passive/Spectral.lean) 中定理名为 `Passive.Quantile.from_integrals`。它将生成多项式的系数展开、积分比极限、(6)、导数和 (7) 串在一起。索引从零开始，有限谱在末项后常值延拓。仍显式要求 (8) 的积分恒等式、积分比极限和试验二次式。连续行列式展开以及 (Q3) 整体尚未形式化，不能将上述机器证明表述成全部定理 12–13 的验收。
+
+## 定理 12 的内点风险
+
+[Interior](Passive/Interior.lean) 中的 `Passive.Rates.interior` 从上述积分比假设直接推到固定线性读出、任意解码器的最优风险。另需固定区间、统一的 [Regular](Passive/Experiment.lean) 相机条件和
+$$
+l\sqrt{\lambda_{k+1}}\le w_k^{\rm unit}
+  \le u k\sqrt{\lambda_{k+1}},\qquad l,u>0 .
+$$
+这里取单位法向的相对宽度。在内点比例，$n/k$ 有界且法向长度上下有界时，由 (4) 可得该比较，常数可以吸收 $\sqrt{2n}$ 与 $k$ 之比。此处 (4) 本身仍为纸面证明。
+
+令 $k,n\to\infty,\ k/n\to\alpha\in(0,1)$，噪声非负且 $\epsilon^{1/k}\to r$。记 $Q=F'(\alpha)/(2\alpha)$。则
+$$
+R_{k,d}(\epsilon)^{1/k}\longrightarrow
+\min\{1,\max(e^{-Q},r)\}.
+$$
+[Rates](Passive/Rates.lean) 证明 $k^{1/k}\to1$，再由 (7) 夹出宽度极限。调用 [fixed](Passive/Joint.lean) 将宽度与实际风险比较，利用和在最大项与最大项两倍之间、常数取根趋于 1 的事实，得到上式。它无需对 $\epsilon=0$ 取对数。若 $Q\ge0$ 且 $r=\exp(-\gamma)$，$\gamma\ge0$，对正风险取负对数得到 $\min(Q,\gamma)$。$r=0$ 也包括非零但快于任意指数衰减的噪声。零噪声序列在 $k>0$ 时根恒为零。$k/n$ 趋于 0 或 1 的情形还需原文独立的端点论证。

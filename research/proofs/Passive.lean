@@ -18,3 +18,4 @@ import Passive.IntegralRisk
 import Passive.Exposure
 import Passive.Tails
 import Passive.Spectral
+import Passive.Interior
