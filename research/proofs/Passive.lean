@@ -31,3 +31,4 @@ import Passive.ArcIntegral
 import Passive.PeakLimit
 import Passive.EnergyLimit
 import Passive.ShiftLaw
+import Passive.FullLimit

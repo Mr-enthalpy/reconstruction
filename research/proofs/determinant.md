@@ -119,4 +119,4 @@ $$
 
 [ShiftLaw](Passive/ShiftLaw.lean) 的 equation7_arc、theorem12_interior、noiseless、noisy_log 给出纯错位相机的内点结论。设 $n$ 为像素数，$n-1$ 为物点数，$1\le k<n$，$k\to\infty$，$k/n\to t\in(0,1)$。Lean 中序列变量 $d$ 表示 $n-2$。对 $0\le a<b\le1/4$，$F$ 在 $t$ 可微，$Q=F'(t)/(2t)\ge0$。若像素噪声半径的 $k$ 次根趋于 $r$，则最优风险的 $k$ 次根趋于 $\min(1,\max(e^{-Q},r))$。无噪时极限为 $e^{-Q}$。正噪声满足 $-\log\epsilon/k\to\gamma\ge0$ 时，风险负对数除以 $k$ 趋于 $\min(Q,\gamma)$。这几个最终入口均不输入能量渐近、极小者、导数、谱宽比较或相机正则性。
 
-尚未由本证明得到 $k/n\to0,1$ 时的单项谱值或相机风险、显式平台常数、一般椭圆广义谱。[独立有理数核对](verify_determinant.py) 在三个区间和 $1\le n\le5$ 的所有块位置选择上，直接展开距离平方的 Laurent 多项式，与 Gram 主子式逐项比较，共 186 组。仅为离线验证。
+另见[比例趋一](exterior.md)的独立端点证明。本证明尚未得到显式平台常数或一般椭圆广义谱。[独立有理数核对](verify_determinant.py) 在三个区间和 $1\le n\le5$ 的所有块位置选择上，直接展开距离平方的 Laurent 多项式，与 Gram 主子式逐项比较，共 186 组。仅为离线验证。
