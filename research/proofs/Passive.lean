@@ -14,3 +14,4 @@ import Passive.Readout
 import Passive.ShiftRisk
 import Passive.Moment
 import Passive.PixelRisk
+import Passive.IntegralRisk
