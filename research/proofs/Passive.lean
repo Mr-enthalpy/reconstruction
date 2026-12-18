@@ -26,3 +26,5 @@ import Passive.AntiDiagonal
 import Passive.Blind
 import Passive.SharpMask
 import Passive.AllMasks
+import Passive.PixelLimit
+import Passive.ArcIntegral

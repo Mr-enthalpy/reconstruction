@@ -58,7 +58,7 @@ $$
 
 * [Boundary](Passive/Boundary.lean)、[Fold](Passive/Fold.lean) 证明 (42)、$TP$ 的恒等式和 (53) 最右界。[Wedge](Passive/Wedge.lean) 在实数有限和上证明上述平方和恒等式和反对称矩阵估计。
 * [Normal](Passive/Normal.lean)、[Pixels](Passive/Pixels.lean) 的 basis_pair、pixel_line、old_test 覆盖全部列、共享核的逆转置与漏入条件、原充分条件。Dual 用 $L^\top H=I$ 的逐列等式编码，Spill 用 $Hb=h_+$ 编码。[Widths](Passive/Widths.lean) 的 theorem18 证明 (52) 的交叉相乘形式。宽度定义直接用相对误差和至多 $k$ 列。
-* [Sharp](Passive/Sharp.lean)、[Taps](Passive/Taps.lean) 的 sharp、singular_pixels 证明对每个更大阈值存在反例，含非负核、窗内转置双射及两个独立原像素法向。有限窗等号推论、相邻窗口推论、两抽头通式和逆范数增长率在本文纸面推导。未形式化原文的连续瞳积分估计及后续指数极限。
+* [Sharp](Passive/Sharp.lean)、[Taps](Passive/Taps.lean) 的 sharp、singular_pixels 证明对每个更大阈值存在反例，含非负核、窗内转置双射及两个独立原像素法向。有限窗等号推论、相邻窗口推论、两抽头通式和逆范数增长率在本文纸面推导。连续瞳积分估计的独立证明范围见[积分说明](integral.md)。
 * [独立有理数程序](verify_leak.py) 检查 240 组反对称矩阵、6 组两抽头全像素与欧氏伴随、15 组抵消列，其中 12 组另查三抽头非负实现。全部为离线标量模型。本篇没有对结果作优先权判断。
 
 ## 将宽度传给带噪的固定读数
@@ -74,3 +74,5 @@ $$
 其中 $K$ 同 (52)。证明要求每个合成列 $H_{j+1}-zH_j+\eta H_{j-1}$ 的非零倍数属于实际相机的像空间，允许 $H_{-1}$ 由窗外响应给出。取实际场景基向量即可验证原列模型。pixel_line 因而适用于单位法向。ray_scale 证明每点独立乘非零标量不改变相对宽度，随后将 (52) 截到区间长度，并用固定状态风险界。
 
 这是已知状态推论。单独的漏入能量界并不保证横截性，仍需验证 Regular。对于错位一格的扰动，可用 [regular_shift](Passive/Shift.lean) 从算子和斜率偏差至多 $1/100$ 及相应数值预算推出。
+
+[PixelLimit](Passive/PixelLimit.lean) 证明宽度与已知状态风险的根极限传递。若点采样法向相对宽度和像素噪声半径的 $k$ 次根分别趋于 $q,r$，在共同的 (51) 余量、逆转置双边界及统一 Regular 条件下，原像素最优风险的 $k$ 次根趋于 $\min(1,\max(q,r))$。读数预算只要求趋于无穷，允许噪声项为零。width_rate 单独证明 (52) 的指数推论，无需 Regular。二者均不预设窗口与预算的比例，点采样宽度的极限值需由对应光学分支提供。

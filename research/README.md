@@ -44,7 +44,7 @@
 
 [定理 31](proofs/tails.md) 已证已知形状单位时，最坏同像副路强度差满足 $\log\Delta_n=-4n\log n+O_h(n)$。将权重平移一格后相加能消去两条奇偶链的自由常数。反射后的第二行把强度和实交叉参数分开。[Lean](proofs/Passive/Tails.lean) 已证有限消元、噪声预算和求逆步骤，渐近阶为纸面证明。[精确复算](proofs/verify_tails.py) 可核对十组留数与独立方程解以及 27 组带噪证书。固定噪声下不能无限扩窗，尚无与 $n^3 e/M$ 匹配的噪声下界。
 
-[命题 32](proofs/quantile.md) 给出定理 13 圆与椭圆的统一部分积误差 $O(\log n/n)$ 及内点谱值误差 $O(\sqrt{\log n/n})$。[Lean](proofs/Passive/Spectral.lean) 由 (8) 的系数恒等式、积分比渐近和试验二次式推出导数和 (7)，无需假设导数存在。连续部分仍须独立核对 (Q3) 中的 Poisson 平滑与 Jensen 下界，已有形式证明覆盖弦长代价和对角计数。[定理 12 内点风险](proofs/Passive/Interior.lean) 已将这些输入和统一相机条件、谱宽比较接到最优风险的根极限，允许噪声为零。[式 (4) 的连续积分证明](proofs/arcsine.md) 已将普通谱的上因子收紧到 $\sqrt{2n-1}$，并在纯错位相机中从相机本身推出有限最坏风险界。[shift_limit](proofs/Passive/ArcLimit.lean) 已自动提供正谱、排序、正则性和宽度比较。广义谱、端点和积分恒等式仍需单独核对。
+[命题 32](proofs/quantile.md) 给出定理 13 圆与椭圆的统一部分积误差 $O(\log n/n)$ 及内点谱值误差 $O(\sqrt{\log n/n})$。[Lean](proofs/Passive/Spectral.lean) 由 (8) 的系数恒等式、积分比渐近和试验二次式推出导数和 (7)，无需假设导数存在。连续部分仍须独立核对 (Q3) 中的 Poisson 平滑与 Jensen 下界，已有形式证明覆盖弦长代价和对角计数。[定理 12 内点风险](proofs/Passive/Interior.lean) 已将这些输入和统一相机条件、谱宽比较接到最优风险的根极限，允许噪声为零。[式 (4) 的连续积分证明](proofs/arcsine.md) 已将普通谱的上因子收紧到 $\sqrt{2n-1}$，并在纯错位相机中从相机本身推出有限最坏风险界。[shift_limit](proofs/Passive/ArcLimit.lean) 已自动提供正谱、排序、正则性和宽度比较。[式 (8) 的积分证明](proofs/determinant.md) 已从乘积测度计算列值行列式平方并接通错位相机的降序谱和内点风险。[定理 18 的根极限传递](proofs/Passive/PixelLimit.lean) 已证。下一处缺口是混合积分对数极限，另需补齐端点与广义谱比较。
 
 [定理 33](proofs/split.md) 在法向二阶矩含未知间距偏差的条件下，用五坐标唯一分离正副路和间距项，六坐标消除弱副路对强度误差的放大。[定理 34–35](proofs/spread.md) 允许混合，对 $k$ 个全正候选，$2k+4$ 坐标首次排除同表的集合外强度，$2k+5$ 坐标才线性控制积分平方偏离。含零时两阈值同时为 $2k+2$。[定理 36](proofs/near-zero.md) 对任意近零质量上界求出临界窗的最优阶。仅排除零强度原子仍可能是平方根阶。Lean 已证有限混合对任意有限候选集的检验与上界，以及下界选取参数的标量步骤。一般下界可用[微分秩程序](proofs/verify_jets.py)交叉检查。实际标定是否提供该统计量、法向归一化后交叉误差是否仍可消除均未获实验验证。
 
