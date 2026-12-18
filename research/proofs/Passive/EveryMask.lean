@@ -73,16 +73,20 @@ theorem test_equal {k : ℕ}
     simp only [List.length_cons] at b
     rw [test,test,ih (j := j+1) (by omega),ih (j := j) (by omega)]
 
-theorem enough (bound : ∀ a, i a+r a < 2*l.length+4) (nd : l.Nodup)
+theorem contains_enough (bound : ∀ a, i a+r a < 2*l.length+4) (nd : l.Nodup)
     (p : ∀ u ∈ l, 0 < u ∧ u < 1/64) (sep : distinct i r)
-    (layout : Layout i r l.length d) : Sufficient l i r := by
+    (first : ¬missing i r l.length) (origin : ∃ a, i a = 0 ∧ r a = 0)
+    (even : d%2 = 0) (low : 4 ≤ d) (count : l.length+1 ≤ (positions r d).card) :
+    Sufficient l i r := by
   classical
-  have hd : d = 2*(d/2-1)+2 := by have := layout.even; have := layout.low; omega
+  have high := capacity sep bound count
+  obtain ⟨S,sub,size⟩ := exists_subset_card_eq count
+  have hd : d = 2*(d/2-1)+2 := by have := even; have := low; omega
   let h := d/2-1
-  have hh : 1 ≤ h := by unfold h; have := layout.low;omega
-  have hn : h ≤ 2*l.length+2 := by unfold h;have := layout.high;omega
-  let m : ↥(positions r d) → ℕ := fun j => i j.val
-  have lag (j : ↥(positions r d)) : r j.val = d := (mem_filter.mp j.property).2
+  have hh : 1 ≤ h := by unfold h; have := low;omega
+  have hn : h ≤ 2*l.length+2 := by unfold h;have := high;omega
+  let m : ↥S → ℕ := fun j => i j.val
+  have lag (j : ↥S) : r j.val = d := (mem_filter.mp (sub j.property)).2
   have len (j) : m j + (2*h+2) < 2*l.length+4 := by
     change i j.val + (2*(d/2-1)+2) < _
     have := lag j
@@ -90,19 +94,19 @@ theorem enough (bound : ∀ a, i a+r a < 2*l.length+4) (nd : l.Nodup)
     omega
   have inj : Function.Injective m := fun a b e =>
     Subtype.ext (sep a.val b.val e ((lag a).trans (lag b).symm))
-  obtain ⟨b,z,q⟩ := coefficients nd p m inj (by rw [Fintype.card_coe,layout.count])
+  obtain ⟨b,z,q⟩ := coefficients nd p m inj (by rw [Fintype.card_coe,size])
   intro J K _ _ M N w y v W Y V e g same
   have diag (j : ℕ) (hj : j ≤ 2*l.length+2) : M j j = N j j := by
     obtain ⟨a,u,t⟩ : ∃ a, i a = j ∧ r a = 0 := by
       by_cases x : j = 0
-      · rw [x]; exact layout.origin
+      · rw [x]; exact origin
       by_contra! no
-      exact layout.first ⟨j-1,by omega,Or.inr (by rw [Nat.sub_add_cancel (by omega : 1 ≤ j)];exact no)⟩
+      exact first ⟨j-1,by omega,Or.inr (by rw [Nat.sub_add_cancel (by omega : 1 ≤ j)];exact no)⟩
     simpa [u,t] using same a
   have two (j : ℕ) (hj : j ≤ 2*l.length+1) : M j (j+2) = N j (j+2) := by
     obtain ⟨a,u,t⟩ : ∃ a, i a = j ∧ r a = 2 := by
       by_contra! no
-      exact layout.first ⟨j,hj,Or.inl no⟩
+      exact first ⟨j,hj,Or.inl no⟩
     simpa [u,t] using same a
   have et := test_equal diag two (l++l) (j := 0) (by simp;omega)
   have ep : probe M m b h = probe N m b h := by
@@ -116,6 +120,11 @@ theorem enough (bound : ∀ a, i a+r a < 2*l.length+4) (nd : l.Nodup)
     rw [difference,difference,dj,diag _ (by omega),diag _ (by omega),two _ (by omega)]
   rw [← probe_exact e.1 m b hh (by omega) le_rfl len z q,
     ← probe_exact g.1 m b hh (by omega) le_rfl len z q,et,ep]
+
+theorem enough (bound : ∀ a, i a+r a < 2*l.length+4) (nd : l.Nodup)
+    (p : ∀ u ∈ l, 0 < u ∧ u < 1/64) (sep : distinct i r)
+    (layout : Layout i r l.length d) : Sufficient l i r :=
+  contains_enough bound nd p sep layout.first layout.origin layout.even layout.low layout.count.ge
 
 #print axioms probe_exact
 #print axioms enough

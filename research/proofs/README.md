@@ -55,6 +55,8 @@ $$
 
 [定理 29–30](shapes.md) 检验独立曝光下的实交叉系数，给出未知感光测度导致的严格有限窗歧义并求出同形状标定后的无噪风险。行列式、重拟合误差及风险判据已形式化。非唯一性构造有纸面证明和有理数脚本。
 
+[定理 38](quotient.md) 用商空间中的零强度响应曲线给出任意线性读数的误差量级。[定理 39、40](edge.md) 对包含谱比零端点的任意坐标集给出完整判据，对偶间距布局给出端点附近的误差指数。[all_masks](Passive/AllMasks.lean) 已证明允许零谱比的有限混合坐标判据。商空间误差阶、最先可见幂次及端点先验的变化为纸面证明。
+
 [定理 37](masks.md) 分类临界窗全部最小坐标集。[Mask](Passive/Mask.lean) 已证最紧凑方案的精确判别，[AntiDiagonal](Passive/AntiDiagonal.lean) 已证两个系数的分解，[AtomSecant](Passive/AtomSecant.lean) 从零点处右逆导出阵列上的有限差分精确碰撞方程。[blind](Passive/Blind.lean) 已在全正候选下消去右逆、满秩、节点存在等输入，由缺失任一必取项推出两个合法有限混合的严格碰撞。[SharpMask](Passive/SharpMask.lean) 已证有限混合的最少补充项数、等号布局与可达性。一般线性读出维数下界及误差阶为纸面证明。
 
 [定理 33](split.md) 与[定理 34–35](spread.md) 从共同的法向递推分离标定二阶矩中的未知间距项，刻画有限强度候选集的可检验性。[SeparationMoment](Passive/SeparationMoment.lean) 至 [Consistency](Passive/Consistency.lean) 已证单一强度分解、稳定性上界和有限混合对单点的两级偏离证书。[多候选及定理 36](near-zero.md) 另证有限混合的递推、临界窗精确判别、两种线性界、候选间距常数及近零质量换算。一般微分和隐函数定理应用为纸面证明。
@@ -80,6 +82,7 @@ lake build
 & ../../.venv/Scripts/python.exe -B verify_spread.py
 & ../../.venv/Scripts/python.exe -B verify_jets.py
 & ../../.venv/Scripts/python.exe -B verify_masks.py
+& ../../.venv/Scripts/python.exe -B verify_edge.py
 & ../../.venv/Scripts/python.exe -B ../normal-energy/response_numeric.py
 & ../../.venv/Scripts/python.exe -B ../normal-energy/split_numeric.py
 ~~~

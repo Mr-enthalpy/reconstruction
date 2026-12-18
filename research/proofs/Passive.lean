@@ -25,3 +25,4 @@ import Passive.NearZero
 import Passive.AntiDiagonal
 import Passive.Blind
 import Passive.SharpMask
+import Passive.AllMasks
