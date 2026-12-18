@@ -23,3 +23,4 @@ import Passive.ArcLimit
 import Passive.Consistency
 import Passive.NearZero
 import Passive.AntiDiagonal
+import Passive.Blind
