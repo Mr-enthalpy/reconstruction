@@ -35,3 +35,28 @@ $$
 [ArcIntegral](Passive/ArcIntegral.lean) 取 $X(\theta)=-(a+b)/2-(b-a)\cos\theta/2$，使特征函数直接对应法向 $((-t)^i)_{i<n}$。取连续 Gram 算子的特征向量作行，区间上的对角元恰为降序特征值。负号来自法向约定。将两块同时反射保留距离，圆的均匀分布也保持不变。Lean 的 equation8 直接使用负区间，反射回正区间的释义在本文给出。
 
 shift_integral_limit 将式 (8) 送入部分积、单项分位数和传感器风险证明，覆盖 $0<k/n\to\alpha<1$ 的内点情形。该定理仍输入实际混合积分比的对数极限和试验二次式的上接触条件。它没有将相机条件替代为假定的谱宽比较。圆周积分描述已采用的欧氏噪声度量，不增加任何物理读数。
+
+## 由混合积分直接过渡到最大距离乘积
+
+令 $P_{n,j}$ 为同一角参数空间上距离平方乘积的上确界，$R_{n,j}=V(S)/V(\varnothing)$，$|S|=j$。对于错位相机的任意 $a<b$、$n\ge2$ 及 $0\le j\le n$，有
+
+$$
+0<R_{n,j}\le P_{n,j}\le (n!)^2(2n)^n R_{n,j}.
+$$
+
+**证明。** [ArcBound](Passive/ArcBound.lean) 在圆上直接取单项式基得到 $V(\varnothing)=n!$。故第一处非严格不等式来自概率积分。严格正性由谱值为正及式 (8) 给出。另取上述同时正交基，记列值矩阵为 $M$。对每个构型，按排列展开并用 Cauchy 不等式得
+
+$$
+|\det M|^2\le n!\sum_\sigma\prod_i |M_{\sigma(i),i}|^2.
+$$
+
+区间上的单项满足 $|q_j|^2\le (2n-1)L_j$，圆上满足 $|q_j|^2\le n$。放宽到公共因子 $2n$ 后，右端成为 $n!(2n)^n$ 乘上原来的排列和。它等于 $n!(2n)^n|\det A|^2 V(S)$。左端也含 $|\det A|^2$，消去即得结论。见 [pair_bound](Passive/DetBound.lean)。
+
+[Peak](Passive/Peak.lean) 的 log_peak 给出一致误差
+
+$$
+0\le \frac{\log P_{n,j}-\log R_{n,j}}{n^2}
+\le\frac{\log 2+3\log n}{n}.
+$$
+
+[PeakLimit](Passive/PeakLimit.lean) 的 equation6_peak 已将任意合法块数序列上的最大乘积极限传到式 (6)，包括端点。shift_peak_limit 进一步给出内点风险。剩下的极限问题是固定两块点数的离散对数能量趋于受限连续能量。这里已无需对最优测度另作有界密度近似来证明混合积分的下界。
