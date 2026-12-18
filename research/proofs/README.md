@@ -55,6 +55,8 @@ $$
 
 [定理 29–30](shapes.md) 检验独立曝光下的实交叉系数，给出未知感光测度导致的严格有限窗歧义并求出同形状标定后的无噪风险。行列式、重拟合误差及风险判据已形式化。非唯一性构造有纸面证明和有理数脚本。
 
+[定理 31](tails.md) 给出同形状副路强度歧义 $\log\Delta_n=-4n\log n+O_h(n)$。共用未知感光测度，要求标定形状单位已知。[Tails](Passive/Tails.lean) 已证两链消元、噪声传播和带符号条件的二行解码。极点估计、渐近上下界和单带延拓为纸面证明。
+
 ## 复算与证明边界
 
 在本目录使用 Lean 4.24.0 和锁定的 Mathlib v4.24.0。标准安装可运行以下命令。若工具链只有解释器而缺少 C 头文件，可在依赖源码准备好后用 lake env lean --run .lake/packages/mathlib/Cache/Main.lean get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Positivity Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum Mathlib.LinearAlgebra.FiniteDimensional.Basic Mathlib.Algebra.Order.BigOperators.Ring.Finset Mathlib.Data.Real.Sqrt Mathlib.Topology.MetricSpace.Contracting Mathlib.Analysis.Normed.Module.Basic Mathlib.Analysis.Normed.Group.Constructions Mathlib.Tactic.Abel Mathlib.Tactic.FieldSimp Mathlib.Data.Finset.Max Mathlib.Data.Fintype.Prod Mathlib.Analysis.SpecialFunctions.Log.Deriv Mathlib.Analysis.InnerProductSpace.PiL2 Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc Mathlib.MeasureTheory.Integral.Bochner.Basic 取得本节依赖。
@@ -69,6 +71,7 @@ lake build
 & ../../.venv/Scripts/python.exe -B verify_exchange.py
 & ../../.venv/Scripts/python.exe -B verify_common.py
 & ../../.venv/Scripts/python.exe -B verify_shapes.py
+& ../../.venv/Scripts/python.exe -B verify_tails.py
 & ../../.venv/Scripts/python.exe -B ../normal-energy/response_numeric.py
 & ../../.venv/Scripts/python.exe -B ../normal-energy/split_numeric.py
 ~~~
