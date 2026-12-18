@@ -40,4 +40,4 @@ import Passive.NodeEdgeRate
 import Passive.DiskGap
 import Passive.DiskCollision
 import Passive.DiskLift
-import Passive.NodeEquation33
+import Passive.NodeContact

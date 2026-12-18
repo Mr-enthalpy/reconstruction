@@ -130,3 +130,13 @@ $$
 R/(k+1)^p\le w_k\le e_k\le(k+1)^p R,\qquad R=e^{-k\,\mathrm{Long.Q}(a,b,k/(k+m))}.
 $$
 证明未将测度方程解的存在当作结论。正圆周质量的未闭合处是原文转移的不动点、按质量选取参数与对数势的接触证明。
+
+## 接触等式可以只在几乎处处成立
+
+[NodeShift](Passive/NodeShift.lean) 和 [NodeContinuity](Passive/NodeContinuity.lean) 对同一小球界推出显式连续性估计。若 $0\le h\le L$，两个圆心在闭单位盘内且距离至多 $2e^{-2L}(e^{2h}-1)$，则
+$$
+|P(z)-P(w)|\le 2\sqrt2 C_0(h+e^{-L}).
+$$
+在 $h<u\le L$ 只需把以 $z$ 为心的圆盘包含到以 $w$ 为心、参数 $u-h$ 的圆盘中。积分起始段用长度 $h$ 估计，尾段用小球界。交换两个圆心得另一侧。取 $L\ge1$、$h=e^{-L}$ 即得一致连续性，包含对数奇点所在的支撑。
+
+[equation33_ae](Passive/NodeContact.lean) 保留扫掠条件，将三条势条件分别弱化到区间 Lebesgue 几乎处处、圆周角 Lebesgue 几乎处处以及相对于 $\nu$ 几乎处处。最后一项用广义逆的左侧支撑性质恢复，覆盖恰落在分布平台上的分位点。这里没有假定对数势可微。
