@@ -44,7 +44,7 @@
 
 [定理 31](proofs/tails.md) 已证已知形状单位时，最坏同像副路强度差满足 $\log\Delta_n=-4n\log n+O_h(n)$。将权重平移一格后相加能消去两条奇偶链的自由常数。反射后的第二行把强度和实交叉参数分开。[Lean](proofs/Passive/Tails.lean) 已证有限消元、噪声预算和求逆步骤，渐近阶为纸面证明。[精确复算](proofs/verify_tails.py) 可核对十组留数与独立方程解以及 27 组带噪证书。固定噪声下不能无限扩窗，尚无与 $n^3 e/M$ 匹配的噪声下界。
 
-[命题 32](proofs/quantile.md) 给出定理 13 圆与椭圆的统一部分积误差 $O(\log n/n)$ 及内点谱值误差 $O(\sqrt{\log n/n})$。[Lean](proofs/Passive/Spectral.lean) 由 (8) 的系数恒等式、积分比渐近和试验二次式推出导数和 (7)，无需假设导数存在。连续部分仍须独立核对 (Q3) 中的 Poisson 平滑与 Jensen 下界，已有形式证明覆盖弦长代价和对角计数。[定理 12 内点风险](proofs/Passive/Interior.lean) 已将这些输入和统一相机条件、谱宽比较接到最优风险的根极限，允许噪声为零。谱宽比较 (4) 本身及两个端点仍为纸面证明。
+[命题 32](proofs/quantile.md) 给出定理 13 圆与椭圆的统一部分积误差 $O(\log n/n)$ 及内点谱值误差 $O(\sqrt{\log n/n})$。[Lean](proofs/Passive/Spectral.lean) 由 (8) 的系数恒等式、积分比渐近和试验二次式推出导数和 (7)，无需假设导数存在。连续部分仍须独立核对 (Q3) 中的 Poisson 平滑与 Jensen 下界，已有形式证明覆盖弦长代价和对角计数。[定理 12 内点风险](proofs/Passive/Interior.lean) 已将这些输入和统一相机条件、谱宽比较接到最优风险的根极限，允许噪声为零。[式 (4) 的连续积分证明](proofs/arcsine.md) 已将普通谱的上因子收紧到 $\sqrt{2n-1}$，并在纯错位相机中从相机本身推出有限最坏风险界。[shift_limit](proofs/Passive/ArcLimit.lean) 已自动提供正谱、排序、正则性和宽度比较。广义谱、端点和积分恒等式仍需单独核对。
 
 ## 研究材料如何组织
 
