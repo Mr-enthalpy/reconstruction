@@ -105,3 +105,28 @@ $e^{-kQ(1)}\le w_k=e_k\le 2\sqrt{k+1}\,e^{-kQ(1)}$。
 3. [投影与可达性](Passive/NodeOptimal.lean) 用根处的基证明合成映射单射。值域包含于 $c^\perp$，维数相等，故正交投影可以由这些读数实现，残差恰为 $|P(-t)|/\|c\|_2$。最后由非负系数和 $P(1)=\cosh(kQ(1))$ 得到指数界。
 
 [有理数复算](verify_alternation.py) 检查 1596 组节点与符号顶点。若节点跨过零，取 $\pm1/4$，交替插值的常数项为零，常值插值的常数项为一。此例反驳逐系数控制，未否定欧氏范数最优性。
+
+## 从两条测度等式到统一次数
+
+[NodeSweep](Passive/NodeSweep.lean) 使用[原文](../normal-energy/circle.md)式 (12)、(15) 的两个等式。设 $\xi$ 是未反射的圆周概率。实轴概率 $\mu$ 等于 $\xi$ 按式 (12) 扫到 $[a,b]$ 的结果。圆周参数概率 $\nu$ 按 chart 映射后已反射，因此对每个实 Borel 集 $S$ 要求
+$$
+m\nu\{\Re(\mathrm{chart})\in S\}+k\xi\{-\Re z\in S\}
+=(k+m)\omega_{[-1,1]}(S).
+$$
+只要求实部投影的等式。$m=0$ 时无须除零。根函数仅需几乎处处满足平方等式并给出上述扫掠概率，未声称任一分支都给出概率。
+
+[NodeArcsine](Passive/NodeArcsine.lean) 证明对 $\theta,\phi\in[0,\pi]$，
+$$
+|t(\theta)-t(\phi)|\ge(b-a)((\theta-\phi)/\pi)^2,\qquad
+t(\theta)=(a+b)/2+(b-a)\cos\theta/2.
+$$
+用和差化积和半区间的正弦下界即可。短区间在角度空间的原像在任意一个原像点的两侧最多各伸展 $\pi\sqrt{2r/(b-a)}$。式 (12) 的密度绝对值至多 $(5/4)/(3/4)=5/3$。圆盘投影在半径 $r$ 的短区间内。[NodeDensity](Passive/NodeDensity.lean) 因此给出
+$$
+C_0=\tfrac{10}3 k\sqrt{2/(b-a)}+2(k+m).
+$$
+
+[NodeUniform](Passive/NodeUniform.lean) 与 [equation33](Passive/NodeEquation33.lean) 证明给定 $a,b,L$，存在同一个自然数 $p$，使上述两式与三条势条件的**所有**解在 $k\ge1,\ k+m\le Lk$ 下满足
+$$
+R/(k+1)^p\le w_k\le e_k\le(k+1)^p R,\qquad R=e^{-k\,\mathrm{Long.Q}(a,b,k/(k+m))}.
+$$
+证明未将测度方程解的存在当作结论。正圆周质量的未闭合处是原文转移的不动点、按质量选取参数与对数势的接触证明。
