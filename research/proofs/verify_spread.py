@@ -78,6 +78,7 @@ def lower(n, v):
     w, t = expand(n, v, nodes, target)
     lag = [Q(3)]+[Q(0)]*(n-1)
     old = None
+    moving = {}
     for power in (96, 120, 144):
         a = Q(1, 2**power)
         mix = [(weights[y], v+a*shifts[y], y) for y in nodes]+[(a, Q(0), z0)]
@@ -98,6 +99,24 @@ def lower(n, v):
             if old is not None:
                 assert old/2 < e/a**2 < 2*old
             old = e/a**2
+            # A nonzero atom of mass a = radius**alpha, with no other
+            # atom below v/2. The same tangent compensation is used.
+            for num, den in ((1, 2), (1, 1), (2, 1), (3, 1)):
+                radius = Q(1, 2**(power*den//num))
+                assert radius**num == a**den and 0 < radius < v/2
+                moved = mix[:-1]+[(a, radius, z0)]
+                assert all(x > v/2 for _, x, _ in moved[:-1])
+                obs = evaluate(n, moved, lag)
+                error = max(abs(obs[key]-p[key]) for key in p)
+                loss = sum(u*(x-v)**2 for u, x, _ in moved)
+                assert a*v*v/4 <= loss <= 2*a*v*v
+                assert 3*radius*loss/4 <= 3*radius*a/4+tests(obs, v)[1]
+                quotient = error/(a*radius+a*a)
+                assert quotient > 0
+                if (num, den) in moving:
+                    prior = moving[num, den]
+                    assert prior/2 < quotient < 2*prior
+                moving[num, den] = quotient
             # Keep the same physical atoms and offsets and extend the table.
             p7 = sample(7, v, pure, shifted+[Q(0)])
             m7 = evaluate(7, mix, lag+[Q(0)])
@@ -122,4 +141,4 @@ if __name__ == "__main__":
         lower(5, candidate)
         lower(6, candidate)
         seven(candidate)
-    print("6 exact five-coordinate mixtures, 6 tangent pairs at 6 and 7, 8 symmetric splits")
+    print("6 exact five-coordinate mixtures, 6 tangent pairs at 6 and 7, 8 symmetric splits, 24 moving atoms")

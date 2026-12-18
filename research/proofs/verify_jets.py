@@ -5,7 +5,7 @@ power at positive candidates, and the nuisance basis. Pivot elimination
 uses integers, with column denominators cleared and row content removed.
 """
 from fractions import Fraction as Q
-from math import gcd, lcm
+from math import gcd, lcm, prod
 
 from verify_spread import atom, band, certificate, derivative, jump
 
@@ -61,6 +61,32 @@ def evaluate(p, x):
     return sum(c*x**i for i, c in enumerate(p))
 
 
+def factored(m, roots):
+    """FactorRows with no extension beyond the exact acquisition window."""
+    n = max(j for _, j in m)+1
+    assert len(roots)+4 <= n
+    q = [jump(m, i, 0) for i in range(n-3)]
+    z = [Q(0)]*len(q)
+    start = end = Q(1)
+    for v in reversed(roots):
+        slope = end-start
+        q = [q[i+1]-v*q[i] for i in range(len(q)-1)]
+        z = [z[i+1]-v*z[i]-(slope*band(m, i) if slope else 0)
+             for i in range(len(z)-1)]
+        start *= -v
+        end *= 1-v
+    return q[0], z[0]
+
+
+def balanced(m, roots, other):
+    p0 = prod(v*v for v in roots)
+    p1 = prod((1-v)**2 for v in roots)
+    gain = (p1-p0)/prod(1-v for v in other)
+    w, z = factored(m, roots*2)
+    a = m[0, 0]-m[1, 1]
+    return w, p0*a+z-gain*factored(m, [Q(0), *other])[1]
+
+
 def witness(candidates):
     poly = [Q(1)]
     for v in candidates:
@@ -78,6 +104,17 @@ def witness(candidates):
         m = atom(n, x, z)
         val = target[0]*(m[0, 0]-m[1, 1])+sum(a*band(m, i) for i, a in enumerate(coeff))
         assert val == (1-z*z)*evaluate(target, x)
+        assert balanced(m, candidates, candidates*2)[1] == val
+        short = atom(n-1, x, z)
+        w, h = balanced(short, candidates, candidates)
+        root = prod(x-v for v in candidates)
+        gain = (sum(poly)-poly[0])/prod(1-v for v in candidates)
+        assert w == x*(1-x)*root**2
+        assert h == (1-z*z)*(root**2-gain*x*root)
+        assert (w == h == 0) == (x in candidates)
+        zero = atom(n-3, x, z)
+        q = factored(zero, candidates[:-1]*2)[0]
+        assert (q == 0) == (x == 0 or x in candidates[:-1])
         assert Q(9, 16)*evaluate(poly, x) <= val <= evaluate(poly, x)
         if len(candidates) == 1:
             assert val*(1-candidates[0])**2 == certificate(m, candidates[0])
