@@ -52,13 +52,13 @@ def amplitude(p, n):
     return fold(np.sinc(z-1)*np.sinc(z+1))/fold(np.sinc(z)**2)
 
 
-def distance(n, eta, q, ell, ratio):
+def distance(n, eta, q, ell, ratio, endpoint=.25):
     # Real-part collocation of log(psi(z)/z) on the perturbed boundary.
     w = np.exp(2j*np.pi*np.arange(n)/n)
     boundary = (w+eta/w+2*q*ratio)/(1+ell*eta)
     M = np.vander(boundary[:n//2+1], n//2+1, increasing=True).real
     coeff = np.linalg.solve(M, -np.log(abs(boundary[:n//2+1])))
-    return np.arctanh(.25*np.exp(np.polynomial.polynomial.polyval(-.25, coeff)))
+    return np.arctanh(endpoint*np.exp(np.polynomial.polynomial.polyval(-endpoint, coeff)))
 
 
 def compare(n):
@@ -83,6 +83,22 @@ def compare(n):
     return np.array(slopes), g
 
 
+def phase_difference(n, p):
+    # Two known static states. Compare once with a=0, then with a=15/64.
+    eta = (p*p/3)**2
+    ratio = amplitude(p, n)
+    def half_difference(t):
+        args = (1/16, ratio, t)
+        return (distance(n, eta, np.sqrt(eta), *args)
+                - distance(n, eta, -np.sqrt(eta), *args))/(2*eta)
+    wide = half_difference(.25)
+    return np.array([wide, wide-half_difference(15/64)])
+
+
+def response(t):
+    return 1-(1/t+t)*np.log1p(t)
+
+
 if __name__ == "__main__":
     for d in (2, 8, 32, 64):
         check_crop(d)
@@ -91,3 +107,10 @@ if __name__ == "__main__":
     fine, target = compare(256)
     assert abs(coarse-fine).max() < .001
     assert abs(fine[-2:]-[target, -target]).max() < .001
+    expected = np.array([response(.25), response(.25)-response(15/64)])
+    for n in (128, 256):
+        for p in (1/8, 1/16, 1/32):
+            actual = phase_difference(n, p)
+            print("phase", n, p, actual, "limit", expected)
+            assert actual[0] > 0 > actual[1]
+        assert max(abs(actual/expected - 1)) < .02
