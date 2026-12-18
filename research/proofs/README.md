@@ -53,13 +53,14 @@ $$
 
 ## 复算与证明边界
 
-在本目录使用 Lean 4.24.0 和锁定的 Mathlib v4.24.0。标准安装可运行以下命令。若工具链只有解释器而缺少 C 头文件，可在依赖源码准备好后用 lake env lean --run .lake/packages/mathlib/Cache/Main.lean get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Positivity Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum 取得本节依赖。
+在本目录使用 Lean 4.24.0 和锁定的 Mathlib v4.24.0。标准安装可运行以下命令。若工具链只有解释器而缺少 C 头文件，可在依赖源码准备好后用 lake env lean --run .lake/packages/mathlib/Cache/Main.lean get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Positivity Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum Mathlib.LinearAlgebra.FiniteDimensional.Basic Mathlib.Algebra.Order.BigOperators.Ring.Finset Mathlib.Data.Real.Sqrt 取得本节依赖。
 
 ~~~powershell
-lake exe cache get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Positivity Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum
+lake exe cache get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Positivity Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum Mathlib.LinearAlgebra.FiniteDimensional.Basic Mathlib.Algebra.Order.BigOperators.Ring.Finset Mathlib.Data.Real.Sqrt
 lake build
 & ../../.venv/Scripts/python.exe -B verify_gaps.py
 & ../../.venv/Scripts/python.exe -B verify_repair.py
+& ../../.venv/Scripts/python.exe -B verify_leak.py
 ~~~
 
 [有理数复算](verify_gaps.py)独立枚举对角带与方形的相交顶点，1217 组与端点公式精确一致，包括空隙两侧、相切、零宽区间及零谱比。另核对 60 组严格有理数的欧氏伴随、消元式和亮度界。有限枚举不承担一般证明。
@@ -71,7 +72,7 @@ lake build
 | [12、13](../normal-energy/README.md) | 能量极限与分配尚为纸面证明 |
 | [14、15](../normal-energy/satellite.md) | 14 的变分公式尚为纸面证明。15 的完整 (31) 见 [equation31](Passive/Risk.lean)，含固定矩阵、任意解码和下确界 |
 | [16](../normal-energy/readout.md) | 节点构造与宽度比较尚为纸面证明 |
-| [17、18](../normal-energy/coherent.md) | 17 的相干分离尚为纸面证明。18 的 [Boundary](Passive/Boundary.lean) 已证 (42) 两个方向、内部递推和第零列抵消，未覆盖范数及宽度 |
+| [17、18](../normal-energy/coherent.md) | 17 的相干分离尚为纸面证明。[18 的有限窗定理与加强](leak.md)已证原像素法向唯一性、平方和估计、双向宽度和非负核降秩临界值。连续瞳积分及风险、指数推论待接入 |
 | [19、推论 20](../normal-energy/domain.md) | 解析延拓、有限截断和相位展开尚为纸面证明 |
 
 所有计算仅用标量模拟，未作光学验收。
