@@ -65,7 +65,7 @@ def factored(m, roots):
     """FactorRows with no extension beyond the exact acquisition window."""
     n = max(j for _, j in m)+1
     assert len(roots)+4 <= n
-    q = [jump(m, i, 0) for i in range(n-3)]
+    q = [jump(m, i, 0) for i in range(len(roots)+1)]
     z = [Q(0)]*len(q)
     start = end = Q(1)
     for v in reversed(roots):
