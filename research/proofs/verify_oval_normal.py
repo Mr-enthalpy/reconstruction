@@ -14,6 +14,41 @@ def trace(n, e, s):
     return v.real / np.sqrt(1+e**(2*j)+2*(j == 0))
 
 
+def check_response():
+    # Minimize the normal response on x >= 0, x[0] >= 1, norm(x) <= 2.
+    # For fixed x[0] the remaining norm goes to the negative part of the slope.
+    # A positive leading slope then puts the minimum at x[0] = 1.
+    minimum = np.inf
+    count = 0
+    for n in (2, 3, 5, 16, 31):
+        for e in (0., 1/1024, 1/64):
+            for ell in (0., 1/16, 1.):
+                def op(t):
+                    return camera(n, e, (1+ell*e)*t)
+                slope = op(1.)-op(0.)
+                assert np.linalg.norm(slope, ord=2) <= 1+1e-14
+                for t in (0., .125, .25):
+                    a = op(t)
+                    left, sv, _ = np.linalg.svd(a, full_matrices=True)
+                    assert .5 <= sv[-1] <= sv[0] <= 2
+                    v = left[:, -1]*np.sign(left[0, -1])
+                    w = v@slope
+                    assert w[0] > 0
+                    negative = np.minimum(0., w[1:])
+                    x = np.zeros(n-1)
+                    x[0] = 1.
+                    r = np.linalg.norm(negative)
+                    if r:
+                        x[1:] = -np.sqrt(3)*negative/r
+                    assert x.min() >= 0 and np.linalg.norm(x) <= 2+1e-14
+                    assert abs(w@x-(w[0]-np.sqrt(3)*r)) < 1e-14
+                    assert abs(v@(a@x)) < 1e-14
+                    assert w@x >= 1/16
+                    minimum = min(minimum, w@x)
+                    count += 1
+    print(f"{count} cropped response minima, smallest {minimum:.8g}")
+
+
 def check():
     worst = 0.
     cases = comparisons = 0
@@ -50,3 +85,4 @@ def check():
 
 if __name__ == "__main__":
     check()
+    check_response()

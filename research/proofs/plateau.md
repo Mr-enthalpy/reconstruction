@@ -134,6 +134,45 @@ $
 $
 极限适用于最终 $d\ge2k$ 或 $k/(d+2)\to t\in(0,1/2]$，假定每项 $0<k<d+2$。精确平台起点、式 (28) 的导数积分及 (30) 的椭圆积分闭式仍需独立证明。
 
+## 式 (23) 的非负场景风险
+
+[相机](Passive/OvalCamera.lean)取 $d+1$ 个物点、$d+2$ 个传感器坐标。左移先丢弃第一个物点，再在右端补两个零。直接相加得到
+$
+K_t x=\frac{Sx+\eta Lx+(1+\ell\eta)t E_0x}{1+\eta}.
+$
+这里 $S$ 右移，$E_0$ 只在右端补零，$L$ 是上述左移。保留了共同因子，因为误差球在传感器坐标给定。条件和[式 (23)](../normal-energy/satellite.md)一致，固定 $0\le\ell\le1$、$0\le\eta\le1/64$、$0\le a<b\le1/4$，每个物点非负，$x_0\ge1$，$\|x\|_2\le2$。$t$ 是谱比，下面将读出比例另记为 $\alpha$。
+
+令 $s=(1+\ell\eta)t$。递推给出 $\langle u,K_tx\rangle=0$ 且 $|u_j|\le3^{-j}$。因而 $\|u\|^2\le9/8$，$\|u-e_0\|\le3/8$，$\langle u,E_0 x\rangle\ge1/4$。乘上斜率系数并将法向归一化后，响应至少 $1/16$。[正则性证明](Passive/OvalRegular.lean)还给出 $\|x\|/2\le\|K_tx\|\le2\|x\|$，由余维一得到有界右逆。推导中没有给每个物点添加固定正下界。
+
+记 $R_\eta$ 为 $k$ 个固定实线性读出与任意解码器对谱比的最坏绝对误差下确界。噪声在读出前加入，二范数不超过 $\epsilon$。取 $\tau=(b-a)/8$，$I=(1+\ell\eta)[a,b]$，$S_*=\min\{b-a,W(k,d+2)+\epsilon\}$。由[尺度与区间变换](Passive/OvalRisk.lean)、[固定相机风险定理](Passive/Joint.lean)得到
+$
+\frac{\tau}{6}S_*\le R_\eta\le \frac{8}{\tau}S_*.
+$
+比例变化时仍在原始谱比上计误差。$\eta$ 已知，标定区间不确定的比较另见[定理 15](satellite.md)。
+
+[风险极限](Passive/OvalReading.lean)对 $0<k<d+2$、$k\to\infty$ 给出
+$
+\frac{-\log R_\eta}{k}\longrightarrow
+\begin{cases}
+Q_\eta & \epsilon=0,\\
+\min(Q_\eta,\gamma)&\epsilon>0,\quad -\log\epsilon/k\to\gamma\ge0 .
+\end{cases}
+$
+当 $k/(d+2)\to\alpha\in(0,1)$ 时 $Q_\eta=F'(\alpha)/(2\alpha)$。在以上平台窗口内 $Q_\eta=V_\eta(I)$，覆盖比例趋零。$\alpha\to1$ 的式 (25) 尚未由此推出。
+
+## 临界通量处的噪声阈值
+
+取式 (29) 的临界 $\ell$，固定 $\eta>0$ 且 $12000\eta\le g$，$g$ 为[端点变化的二阶系数](Passive/OvalEndpoint.lean) secondChange。对同一平台窗口序列，记 $D=Q_0-Q_\eta$。[惩罚公式](Passive/OvalPenalty.lean)给出
+$
+\frac{\eta^2 g}{2}\le D\le \frac{18000}{b-a}\eta^2,\qquad
+\lim\frac1k\log\frac{R_\eta}{R_0}=
+\begin{cases}
+D & \epsilon=0,\\
+\min\{D,\max(0,\gamma-Q_\eta)\}& \epsilon>0 .
+\end{cases}
+$
+第二行沿用上面的噪声指数条件。$\gamma\le Q_\eta$ 时指数差消失，这并不保证风险相等。$Q_\eta<\gamma<Q_0$ 时只能看到部分差异，$\gamma\ge Q_0$ 时保留完整指数差。只要右侧严格大于 $\delta$，充分长阵列就有 $R_\eta>e^{k\delta}R_0$。无噪情形可直接取 $\delta=\eta^2 g/4$。先固定副路强度再令读出数增长，此证书没有交换两个极限，也没有确认为系统 B 的实测效应。
+
 ## 独立检查
 
 [复算脚本](verify_oval_plateau.py)用复距离、257 点全圆求积和 48 个正阶，检查 82 个正则势值、16 份混合补偿概率，并在 54 个边界点源组合上直接积分。在奇点两侧分别令角差为 $\pm\pi u^4$，用 expm1 计算近点差。将积分警告视为失败，最大边界差约 $2.68\times10^{-14}$。离散角频率检查不承担全阶证明。
@@ -141,3 +180,5 @@ $
 另在 4 个 $\eta$ 值与 $t=1/4,1/2$ 上，将补偿概率分别保持原样或增加 $2(a\cos\theta+b\sin 2\theta)$。通过两角直接距离求积检查能量差是否等于 $(1-t)^2[(1+\eta)a^2+(1-\eta^2)b^2/2]$，16 组最大误差约 $8.95\times10^{-16}$。检查只针对正则项、交叉项和外部项，未把离散内点当作有限自能概率。
 
 [裁剪矩阵复算](verify_oval_normal.py)从式 (23) 的矩阵左零向量出发，检查 120 组法向变换，最大二范数差约 $1.47\times10^{-15}$。另在 64 个余弦角中点上用奇异值平方检查 588 个同序号谱比较，含重根、极窄区间和无副路分支。检查使用绝对舍入容差，不以浮点数验证极限。
+
+同一脚本在 135 组式 (23) 矩阵上逐一计算场景最小响应。对单位左零向量 $v$ 取 $w=K_t'{}^\top v$，定向使 $w_0>0$。最坏场景令 $x_0=1$，余下范数沿 $w$ 尾部的负部分分配。样本中的最小值约为 $0.54081918$。这个数只用于检查实现，定理使用统一下界。
