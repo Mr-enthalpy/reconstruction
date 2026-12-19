@@ -129,7 +129,7 @@ $$
 $$
 R/(k+1)^p\le w_k\le e_k\le(k+1)^p R,\qquad R=e^{-k\,\mathrm{Long.Q}(a,b,k/(k+m))}.
 $$
-证明未将测度方程解的存在当作结论。[两次扫掠](sweep.md)已构造连续不动点并按质量唯一选取参数。[测度构造](Passive/SweepMatch.lean)已给出所有正整数 $k,m$ 的扫掠方程解。[具体测度版](Passive/SweepSupport.lean)仍需证明对数势的接触条件。
+证明未将测度方程解的存在当作结论。[两次扫掠](sweep.md)已构造连续不动点并按质量唯一选取参数。[测度构造](Passive/SweepMatch.lean)已给出所有正整数 $k,m$ 的扫掠方程解。[具体测度版](Passive/SweepSupport.lean)已由[区间接触](Passive/SweepContact.lean)消去区间条件，尚缺圆周上界及支撑弧接触。
 
 ## 接触等式可以只在几乎处处成立
 

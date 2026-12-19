@@ -87,6 +87,7 @@ lake build
 & ../../.venv/Scripts/python.exe -B verify_masks.py
 & ../../.venv/Scripts/python.exe -B verify_edge.py
 & ../../.venv/Scripts/python.exe -B verify_sweep.py
+& ../../.venv/Scripts/python.exe -B verify_sweep_contact.py
 & ../../.venv/Scripts/python.exe -B ../normal-energy/response_numeric.py
 & ../../.venv/Scripts/python.exe -B ../normal-energy/split_numeric.py
 ~~~

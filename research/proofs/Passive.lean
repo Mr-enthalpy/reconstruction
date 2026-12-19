@@ -41,4 +41,4 @@ import Passive.DiskGap
 import Passive.DiskCollision
 import Passive.DiskLift
 import Passive.NodeContact
-import Passive.SweepSupport
+import Passive.SweepContact

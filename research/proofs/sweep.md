@@ -61,8 +61,45 @@ $
 
 [laws_exist](Passive/SweepMatch.lean) 因此证明 [Swept](Passive/NodeSweep.lean) 对每个正整数对都可解。[estimate](Passive/SweepSupport.lean) 进一步用 $-\Re z\le u$ 的几何接触条件代替对 $\nu$ 几乎处处的下界。$m=0$ 的宽度已由[独立端点证明](Passive/NodeEdge.lean)给出。
 
+## 区间接触，包括端点
+
+这里沿用程序中的正号势 $\int\log|z-t|$，与[原文第 1 节](../normal-energy/circle.md)的负号势互为相反数。对 $|r|<1$ 写
+$
+H(w,x)=1-2w\cos x+w^2,\qquad
+P(r,x)=\Re\frac{1-r^2}{H(r,x)}.
+$
+由[复对数级数](Passive/SweepLogSeries.lean)和上述余弦矩，[SweepLog](Passive/SweepLog.lean) 证明 $|w|<1$ 时
+$
+\int P(r,x)\log|H(w,x)|\,d\gamma(x)=
+\log|1-wr|+\log|1-w\bar r|.
+$
+求和与积分交换使用 $\sum_{j\ge1}2|w|^j\int|P|\,d\gamma$ 控制。此控制在 $|w|=1$ 失效。
+
+另取 $w=e^{iy}$。对 $0\le s\le1$、$|\zeta|=1$，由 $1-s\le|1-s\zeta|$ 和三角不等式得 $|1-\zeta|\le2|1-s\zeta|$。把两个因子合并得到[逐点控制](Passive/SweepMajorant.lean)
+$
+|H(w,x)|/4\le |H(sw,x)|\le4 .
+$
+而 $|H(w,x)|=2|\cos y-\cos x|$。[小球与层积分](Passive/SweepSingular.lean)给出它几乎处处非零，且对数绝对可积。因此使用 $\log 4+|\log|H(w,x)||$ 作为控制函数，[径向极限](Passive/SweepBoundary.lean)成立，右侧变为 $\log|H(r,y)|$。对任意 $l<d$ 和 $T(x)=(l+d+(d-l)\cos x)/2$，得到包含端点的[区间恒等式](Passive/SweepInterval.lean)
+$
+\int P(r,x)\log|T(y)-T(x)|\,d\gamma(x)
+=\log((d-l)/4)+\log|H(r,y)|.
+$
+取区间 $[a,b]$，代入该区间的复参数 $r=r(z)$，右侧等于 $\log|z-T(y)|+\log|r(z)|$。这一步[直接核对复分支](Passive/SweepPoint.lean)，没有将实点源公式外推到复点源。
+
+令 $t\in[a,b]$，$C_t(y)=\log|e^{iy}-t|$。由[回扫与 Fubini](Passive/SweepLine.lean)，反射后区间势为
+$
+U_\mu(-t)=\int q C_t\,d\gamma+\int q(y)\log|r(e^{iy})|\,d\gamma(y).
+$
+[投影恒等式](Passive/SweepReal.lean)给出 $U_\nu(-t)=\int g C_t\,d\gamma$ 及 $\int C_t\,d\gamma=0$。于是 $kq+mg=k+m$ 恰好消去全部 $C_t$ 项。[Match.line](Passive/SweepContact.lean) 证明
+$
+kU_\mu(-t)+mU_\nu(-t)=k\int q(y)\log|r(e^{iy})|\,d\gamma(y).
+$
+这是对每个区间点的等式。常数没有通过拟合选取。
+
 ## 核查范围
 
 [分弧数值积分](verify_sweep.py)分别对原角度和变换后角度求积，检查四个测试函数、两个退化端点、窄区间、靠零区间及 28 对质量变化。检查还覆盖反射坐标、回扫和闭合后增加均匀质量。浮点复算中，$y\simeq1.56\times10^{-7}$ 时直接用 $1-\cos y$ 得到约 $1.36\times10^{-10}$ 的圆周坐标误差，脚本改用 $\cot(y/2)$。它没有参与 Lean 的证明。[Buyarov 与 Rakhmanov](https://doi.org/10.4213/sm407)研究了实轴外场平衡测度随质量的变化。这里给出耦合核的具体估计，未确定是否存在等价的已发表常数界，不主张首创。
 
-仍须对这组具体测度验证区间和圆周上的对数势条件，才能把 [equation33_ae](Passive/NodeContact.lean) 用成无条件存在性结论。
+[对数奇点复算](verify_sweep_contact.py)另在奇点两侧分段积分，覆盖 75 组实、复点源和端点，最大差约 $2.13\times10^{-14}$。
+
+[circle_suffices](Passive/SweepContact.lean) 仍须在圆周上证明全局上界及支撑弧上的反向界，才能把 [equation33_ae](Passive/NodeContact.lean) 用成无条件存在性结论。
