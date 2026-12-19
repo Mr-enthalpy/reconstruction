@@ -64,3 +64,34 @@ $
 \boxed{|V_\eta(I)-V_D(\psi(I))|\le3649\eta^3.}
 $
 本证明只在实区间做变量替换，无需先延拓到整个椭圆。没有假定极小概率对参数可微。这里的能量仍需与椭圆边界扫掠及广义谱的平台值接通。
+
+## 从端点变化直接推出能量翻号
+
+令 $0\le a<b\le1/4,\ 0\le\ell\le1$，$c=1+\ell\eta$，
+$V(\eta)=V_\eta([ca,cb])$，$0\le\eta\le1/64$。[Family](Passive/OvalFamily.lean) 在域外以零占位，以下各结论均检查参数范围。
+
+[圆盘平移](Passive/OvalRim.lean)把 $[a,b]$ 搬到 $[0,R]$，$R=(b-a)/(1-ab)$，每层截断核都严格保持。写 $v(R)=V_D([0,R])$。[缩放比较](Passive/OvalDilate.lean)证明
+$
+v(S)+(S-R)\le v(R),\qquad 0<R\le S\le1/2.
+$
+取 $q=R/S$。在大区间上把两点同时乘 $q$，正则部分不减，奇异部分增长 $-\log q\ge1-q$。比较截断时把小区间的高度从 $n$ 提到 $n+1$，对角线也满足不等式。最后用 $S\le1$。这给出严格的下降幅度，且无需椭圆积分求导。
+
+记 $x_t=\psi_\eta(ct)$，$S=(x_b-x_a)/(1-x_ax_b)$，$D=(1-ab)(1-x_ax_b)\in(0,1]$。[端点展开](Passive/OvalEndpoint.lean)给出
+$
+D(S-R)=\eta f+\eta^2g+\eta^3d,\qquad |f|+|g|+|d|\le2209.
+$
+这里 $f=(b-a)(1+ab)(\ell-\ell_*)$，$\ell_*=(a^2+ab+b^2-a^2b^2)/(1+ab)$。用 $u_t=\ell t-t^3$，$w_t=2t+t^5-3\ell t^3$，有
+$
+g=(w_b-w_a)(1-ab)+(b-a)(aw_b+u_a u_b+w_a b).
+$
+最后一项 $w_a b$ 表示 $w_a$ 乘 $b$。在 $f=0$ 处，$g$ 等于 [Threshold.second](Passive/Threshold.lean) 的端点差乘 $(1-a^2)(1-b^2)$，因而严格为正。
+
+[能量符号定理](Passive/OvalSign.lean)给出下列充分界，$\eta>0$。
+
+| 通量 | 附加小量条件 | 结论 |
+|---|---|---|
+| $\ell<\ell_*$ | $12000\eta\le-f$ | $V(\eta)-V(0)\ge-\eta f/2>0$ |
+| $\ell>\ell_*$ | $12000\eta\le f$ | $V(\eta)-V(0)\le-\eta f/2<0$ |
+| $\ell=\ell_*$ | $12000\eta\le g$ | $V(\eta)-V(0)\le-\eta^2g/2<0$ |
+
+这三个邻域宽度是保守证书。这里已把式 (29) 接到式 (27) 的概率能量变化，未由此宣称导数公式 (28) 或谱平台等式。[独立复算](verify_oval_kernel.py)同时覆盖 791 组核恒等式和 45 组精确有理数端点检查，含窄区间及阈值两侧 $10^{-8}$ 的通量偏移。

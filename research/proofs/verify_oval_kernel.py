@@ -1,6 +1,7 @@
 """Independent Decimal checks for the scalar model in satellite.md (27)."""
 from decimal import Decimal as D, localcontext
 from itertools import product
+from fractions import Fraction as Q
 
 
 def powers(e, s):
@@ -27,6 +28,39 @@ def pulled(e, s, t):
     assert slope >= D(1)/2
     assert abs((s-t)*slope-(move(s)-move(t))) < D("1e-74")
     return ((1-move(s)*move(t))/slope).ln()
+
+
+def check_flux():
+    count = 0
+    for a, b in [(0, Q(1, 4)), (Q(1, 10), Q(1, 5)), (Q(249, 1000), Q(1, 4))]:
+        star = (a*a+a*b+b*b-a*a*b*b)/(1+a*b)
+        assert 0 < star < 1
+        for l in (0, star-Q(1, 10**8), star, star+Q(1, 10**8), 1):
+            def speed(x):
+                return l*x-x**3
+
+            def acc(x):
+                return 2*x+x**5-3*l*x**3
+
+            f = (b-a)*(1+a*b)*(l-star)
+            g = (acc(b)-acc(a))*(1-a*b)+(b-a)*(
+                a*acc(b)+speed(a)*speed(b)+acc(a)*b)
+            if l == star:
+                assert g > 0 and f == 0
+            for e in (Q(1, 64), (abs(f) or g)/12000, (abs(f) or g)/1200000):
+                def image(x):
+                    y = (1+l*e)*x
+                    return y-e*y**3+e*e*(2*y+y**5)
+
+                u, v = image(a), image(b)
+                delta = (v-u)/(1-u*v)-(b-a)/(1-a*b)
+                change = delta*(1-u*v)*(1-a*b)
+                assert abs(change-e*f-e*e*g) <= 2209*e**3
+                if 12000*e <= (abs(f) or g):
+                    assert (delta > 0) == (l >= star)
+                    assert abs(delta) >= 3649*e**3 + e*(abs(f) or e*g)/2
+                count += 1
+    print(f"{count} exact endpoint checks")
 
 
 def check():
@@ -64,4 +98,5 @@ def check():
 
 
 if __name__ == "__main__":
+    check_flux()
     check()
