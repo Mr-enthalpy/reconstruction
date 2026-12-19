@@ -50,3 +50,6 @@ import Passive.OvalNoise28
 import Passive.DiskCertificate
 import Passive.DiskStable
 import Passive.MonicStrict
+import Passive.PixelProfile
+import Passive.MomentAverage
+import Passive.MomentReadout

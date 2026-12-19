@@ -75,4 +75,6 @@ $$
 
 这是已知状态推论。单独的漏入能量界并不保证横截性，仍需验证 Regular。对于错位一格的扰动，可用 [regular_shift](Passive/Shift.lean) 从算子和斜率偏差至多 $1/100$ 及相应数值预算推出。
 
-[PixelLimit](Passive/PixelLimit.lean) 证明宽度与已知状态风险的根极限传递。若点采样法向相对宽度和像素噪声半径的 $k$ 次根分别趋于 $q,r$，在共同的 (51) 余量、逆转置双边界及统一 Regular 条件下，原像素最优风险的 $k$ 次根趋于 $\min(1,\max(q,r))$。读数预算只要求趋于无穷，允许噪声项为零。width_rate 单独证明 (52) 的指数推论，无需 Regular。二者均不预设窗口与预算的比例，点采样宽度的极限值需由对应光学分支提供。
+[PixelLimit](Passive/PixelLimit.lean) 证明宽度与已知状态风险的根极限传递。若点采样法向相对宽度和像素噪声半径的 $k$ 次根分别趋于 $q,r$，在共同的 (51) 余量、逆转置双边界及统一 Regular 条件下，原像素最优风险的 $k$ 次根趋于 $\min(1,\max(q,r))$。读数预算只要求趋于无穷，允许噪声项为零。width_rate 单独证明 (52) 的指数推论，无需 Regular。二者均不预设窗口与预算的比例，点采样宽度的极限值由对应光学分支提供。
+
+[PixelProfile](Passive/PixelProfile.lean) 对式 (23) 的 $0\le\eta\le1/64$、$0\le\ell\le1$ 给出该输入。设 $n$ 为像素数，$k<n$ 且 $k/n\to t\in[0,1]$。因 $x\mapsto(1+\ell\eta)x$ 映满缩放区间，点采样法向的相对宽度逐窗等于椭圆分支的 normalWidth。point_profile 在 $t=0$ 调用任意长窗估计，$0<t\le1/2$ 用平台，$1/2<t<1$ 用谱分位导数，$t=1$ 用外推端点。integrated_profile 和 equation42_risk 因而直接以 $q=\exp(-\mathrm{profile}(t))$ 给出宽度和风险根极限。风险入口仍要求列关系、逆转置、泄漏和 Regular 的一致证书，未将这些条件赋予实机。
