@@ -49,3 +49,4 @@ import Passive.OvalConvex
 import Passive.OvalNoise28
 import Passive.DiskCertificate
 import Passive.DiskStable
+import Passive.MonicStrict

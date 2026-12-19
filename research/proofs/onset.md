@@ -10,7 +10,7 @@ $$
 Q(t)=V\ \Longleftrightarrow\ tM\le1,\qquad
 tM>1\ \Longrightarrow\ Q(t)>V,\quad 0\le t\le1.
 $$
-这里 $Q$ 是 [Long.Q](Passive/LongLimit.lean)。按原文比例，平台恰好为 $\rho\ge M$。严格高于平台不蕴含平台前每两点严格单调。[单位圆自由边界](../normal-energy/circle.md)中的完整支撑描述与平台左侧二次渐近不在本证明范围内。
+这里 $Q$ 是 [Long.Q](Passive/LongLimit.lean)。按原文比例，平台恰好为 $\rho\ge M$。[任意两点的严格比较](strict.md)还需用到有限窗口的行列式不等式。[单位圆自由边界](../normal-energy/circle.md)中的完整支撑描述与平台左侧二次渐近不在本证明范围内。
 
 ## 从非负分布到精确门槛
 
