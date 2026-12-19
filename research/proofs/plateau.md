@@ -158,7 +158,7 @@ Q_\eta & \epsilon=0,\\
 \min(Q_\eta,\gamma)&\epsilon>0,\quad -\log\epsilon/k\to\gamma\ge0 .
 \end{cases}
 $
-当 $k/(d+2)\to\alpha\in(0,1)$ 时 $Q_\eta=F'(\alpha)/(2\alpha)$。在以上平台窗口内 $Q_\eta=V_\eta(I)$，覆盖比例趋零。$\alpha\to1$ 的式 (25) 尚未由此推出。
+当 $k/(d+2)\to\alpha\in(0,1)$ 时 $Q_\eta=F'(\alpha)/(2\alpha)$。在以上平台窗口内 $Q_\eta=V_\eta(I)$，覆盖比例趋零。$\alpha\to1$ 的式 (25) 由[另一组有限窗界](reversal.md)证明。
 
 ## 临界通量处的噪声阈值
 
