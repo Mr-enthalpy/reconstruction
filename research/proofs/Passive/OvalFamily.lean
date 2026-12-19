@@ -46,8 +46,8 @@ theorem zero : F.value 0 = F.initial.V := by
   rw [eq] at h
   simpa [sub_eq_zero] using h
 
-theorem change_eq (h : e ∈ Set.Icc (0:ℝ) (1/64)) :
-    ∃ D : ℝ, 0 < D ∧ D ≤ 1 ∧ change e F.l F.a F.b = ((F.moved h).R - F.initial.R)*D := by
+theorem change_bounds (h : e ∈ Set.Icc (0:ℝ) (1/64)) :
+    ∃ D : ℝ, 1/2 ≤ D ∧ D ≤ 1 ∧ change e F.l F.a F.b = ((F.moved h).R - F.initial.R)*D := by
   let I := F.initial
   let J := F.moved h
   have b (A : Rim) : 0 < 1-A.a*A.b ∧ 1-A.a*A.b ≤ 1 :=
@@ -55,12 +55,20 @@ theorem change_eq (h : e ∈ Set.Icc (0:ℝ) (1/64)) :
       sub_le_self _ (mul_nonneg A.lo (A.lo.trans A.ab.le))⟩
   have i := (b I).1
   have j := (b J).1
-  refine ⟨(1-I.a*I.b)*(1-J.a*J.b),mul_pos i j,
+  have low (A : Rim) : 3/4 ≤ 1-A.a*A.b := by
+    linarith [mul_le_mul (A.ab.le.trans A.hi) A.hi (A.lo.trans A.ab.le) (by norm_num)]
+  refine ⟨(1-I.a*I.b)*(1-J.a*J.b),by
+    linarith [mul_le_mul (low I) (low J) (by norm_num) i.le],
     mul_le_one₀ (b I).2 j.le (b J).2,?_⟩
   change (J.b-J.a)*(1-I.a*I.b)-(I.b-I.a)*(1-J.a*J.b) = (J.R-I.R)*_
   unfold Rim.R radius
   rw [sub_mul (_ / _) (_ / _), mul_comm (1-I.a*I.b),← mul_assoc,div_mul_cancel₀ _ j.ne',
     mul_comm (1-J.a*J.b),← mul_assoc,div_mul_cancel₀ _ i.ne']
+
+theorem change_eq (h : e ∈ Set.Icc (0:ℝ) (1/64)) :
+    ∃ D : ℝ, 0 < D ∧ D ≤ 1 ∧ change e F.l F.a F.b = ((F.moved h).R - F.initial.R)*D := by
+  obtain ⟨D,p,q⟩ := F.change_bounds h
+  exact ⟨D,by linarith,q⟩
 
 theorem decreases (h : e ∈ Set.Icc (0:ℝ) (1/64)) (c : 0 ≤ change e F.l F.a F.b) :
     F.value e - F.value 0 ≤ 3649*e^3 - change e F.l F.a F.b := by
