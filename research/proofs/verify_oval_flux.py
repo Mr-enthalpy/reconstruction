@@ -56,6 +56,23 @@ def check():
                 gain = base-energy(0, b, 0, e, n)
                 assert gain > 0 and gain >= e**2/2-3649*e**3
     print("24 shrinking interval checks")
+    for ratio in (0, .25, .75, .99):
+        offsets = []
+        for i in range(13, 17):
+            e = 2.**-i
+
+            def axis(t):
+                b = (e*t/(1+ratio+ratio**2))**.5
+                a = ratio*b
+                return energy(a, b, 0, e)-energy(a, b, 0, 0)
+
+            lo, hi = 2-9606*e, 2+9701*e
+            assert axis(lo) < 0 < axis(hi)
+            # Root in T/e at zero flux, not a uniqueness assertion in T.
+            t = brentq(axis, lo, hi, xtol=1e-10)
+            assert abs(t-2) < 8*e
+            offsets.append(f"{t:.8f}")
+        print(f"a/b={ratio:g}, T/e: " + " ".join(offsets))
 
 
 if __name__ == "__main__":

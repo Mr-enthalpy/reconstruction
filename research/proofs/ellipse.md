@@ -135,3 +135,54 @@ $
 绝对值不超过 $1+ab$。因此 $|g(x)-G|\le |f(x)|$，合并误差即得 [finite_threshold](Passive/OvalDrift.lean)。
 
 [数值复算](verify_oval_flux.py)直接调用原余弦离散求解器，不使用三对数近似求根。四个区间、五个强度、两种网格共求根 40 次。在 $\eta=2^{-13}$ 时，估计的 $(\ell_*-\ell_\eta)/\eta$ 与预测系数的最大差约 $7.13\times10^{-5}$。这批强度用于数值检查，未要求满足保守的充分界。
+
+## 翻号点消失的边界
+
+固定区间定理的充分条件含 $K$，当区间变窄时可能失效。下面把这个技术问题和翻号点实际消失分开。
+
+**统一结论。** 仍取 $0\le a<b\le1/4$。记
+$
+T=a^2+ab+b^2,\quad P_\eta=\ell_*-\eta G/K,\quad
+L(x)=V_x(\eta)-V(0).
+$
+对 $0<\eta\le1/64$，[uniform_sign 与 uniform_root](Passive/OvalPivot.lean) 给出
+
+* $x<P_\eta-12200\eta^2$ 时 $L(x)>0$。
+* $x>P_\eta+12200\eta^2$ 时 $L(x)<0$。
+* 若有零点，则 $|\ell_\eta-P_\eta|\le12200\eta^2$。
+
+这里 $x\in[0,1]$，三个误差界均与区间宽度无关。对 $0<\eta\le1/8192$，[boundary](Passive/OvalBoundary.lean) 进一步给出
+
+| 端点条件 | 允许通量中的零点 |
+|---|---|
+| $T<2\eta-9605\eta^2$ | 不存在。所有通量都使能量下降 |
+| $T>2\eta+9700\eta^2$ | 存在唯一零点。零通量能量上升，单位通量能量下降 |
+| 中间闭带 | $T$ 的上述估计未判定。精确判据为 $L(0)\ge0$，等号时零点为零通量 |
+
+所以当端点随副路强度改变，$T/\eta$ 趋于严格小于或大于 2 的数时，两种行为最终各自确定。这是对每个参数组的结论，不含阵列长度与副路强度的联合极限。特别地，[shrinking](Passive/OvalTransition.lean) 对 $a=0,\ b^2\le\eta\le1/8192$ 直接证明
+$
+L(x)\le3649\eta^3-\eta^2/2<0,\qquad 0\le x\le1.
+$
+因而不存在对**全部**合法区间通用的正邻域，使零通量一律提升能量。即使每个固定区间都有正的临界通量，这个结论仍然成立。
+
+**证明要点。** 写 $w=b-a$，[精确约去](Passive/OvalRelative.lean)端点差中的 $w$，定义 $H=D(S-R)/w$。利用三次与五次多项式的差商，在闭参数域逐项计算
+$
+H=\eta\alpha+\eta^2\beta+\eta^3d,\qquad
+\alpha=(1+ab)(x-\ell_*),\qquad
+w\beta=g(x),\qquad |\alpha|+|\beta|+|d|\le2307.
+$
+[相对半径比较](Passive/OvalDilate.lean)保留 $S-R\le S(v(R)-v(S))$ 中的 $S$。由 $R,S\le2w$，得到[两侧估计](Passive/OvalSpan.lean)。当 $H\ge0$，$L(x)\le3649\eta^3-H/2$。当 $H\le0$，$L(x)\ge-3649\eta^3-H/2$。所以只要 $|\alpha+\eta\beta|>9605\eta^2$ 就能判定反向符号。
+
+上一节差分因子 $u$ 实际满足 $|u|\le1$。取 $M=1+ab+\eta u\ge63/64$，则
+$
+|(\alpha+\eta\beta)-M(x-P_\eta)|\le2307\eta^2.
+$
+因为 $(63/64)12200>9605+2307$，得到统一符号界。再记 $Z=(\alpha+\eta\beta)|_{x=0}$，按幂次收集有
+$
+2\eta-T\le Z\le2\eta-T+(ab)^2+7\eta T.
+$
+上界在 $T\le6\eta$ 时的修正至多 $78\eta^2$，否则用 $(ab)^2\le T/16$。单位通量处 $\alpha\ge3/4$，故在给定的小量区间始终下降。[连续性和严格单调性](Passive/OvalFlux.lean)完成零点判别。
+
+[独立数值检查](verify_oval_flux.py)另覆盖 24 组缩区间比较。在 $a/b=0,0.25,0.75,0.99$ 上对零通量沿端点尺度各做四次求根。在 $\eta=2^{-16}$ 时，四组 $T/\eta$ 与 2 的差均小于 $3\times10^{-5}$。这是双精度计算，能量差接近舍入误差时不用于确定更高阶系数。没有推断沿尺度方向的根唯一。
+
+**文献与范围。** [Condenser capacity and hyperbolic diameter](https://arxiv.org/abs/2011.06293) 是圆盘容量与双曲几何关系的相关工作。本节用区间缩放与差商比较截断能量。未确认已有文献中是否存在这里的通量边界，不主张首创。定理不包含标定通量的实验估计或传感器风险实测。

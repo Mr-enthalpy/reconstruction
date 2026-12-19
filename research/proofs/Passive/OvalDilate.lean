@@ -31,7 +31,7 @@ def expand (_h : I.R ≤ J.R) (x : I.normal.X) : J.normal.X :=
   ⟨J.R*x.val/I.R,div_nonneg (mul_nonneg J.pos.le x.property.1) I.pos.le,
     (div_le_iff₀ I.pos).mpr (mul_le_mul_of_nonneg_left x.property.2 J.pos.le)⟩
 
-theorem comparison (h : I.R ≤ J.R) : J.V + (J.R-I.R) ≤ I.V := by
+theorem relative (h : I.R ≤ J.R) : J.R-I.R ≤ (I.V-J.V)*J.R := by
   let c := I.R/J.R
   have lo : 0 < c := div_pos I.pos J.pos
   have hi : c ≤ 1 := (div_le_one J.pos).mpr h
@@ -57,8 +57,14 @@ theorem comparison (h : I.R ≤ J.R) : J.V + (J.R-I.R) ≤ I.V := by
     exact sub_le_iff_le_add.mpr (lower _ (push cf g a))
   rw [I.invariant,J.invariant] at m
   have f : I.R = c*J.R := (div_mul_cancel₀ _ J.pos.ne').symm
-  nlinarith [J.half]
+  linarith [mul_le_mul_of_nonneg_right m J.pos.le]
 
+theorem comparison (h : I.R ≤ J.R) : J.V + (J.R-I.R) ≤ I.V := by
+  have m := relative h
+  have l := nonneg_of_mul_nonneg_left ((sub_nonneg.mpr h).trans m) J.pos
+  linarith [mul_le_of_le_one_right l (show J.R ≤ 1 by linarith [J.half])]
+
+#print axioms relative
 #print axioms comparison
 end Rim
 end
