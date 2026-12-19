@@ -46,3 +46,4 @@ import Passive.OvalSpectral
 import Passive.OvalSweep
 import Passive.OvalExample
 import Passive.OvalConvex
+import Passive.OvalMean28
