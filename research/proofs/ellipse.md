@@ -111,3 +111,27 @@ $
 \boxed{0<g,\qquad \tfrac12g\eta^2\le V(0)-V(\eta)\le\frac{18000}{b-a}\eta^2.}
 $
 这证明固定非退化区间上的精确阶，并推出临界处右导数为零。上下界没有给出二次项的极限系数。
+
+## 固定正副路下的唯一翻号点
+
+[原文 (29)](../normal-energy/satellite.md) 给出零强度处的一阶变化阈值。现在固定 $\eta>0$，直接比较 $V_{\ell}(\eta)$ 与 $V(0)$。令 $K=(b-a)(1+ab)$，$G=g(\ell_*)>0$。以下结论仅用级数 (27) 的实区间概率能量。
+
+**有限强度定理。** 在 $0<\eta\le 1/64$ 内，对任意 $0\le x\le y\le1$，
+$
+\eta(y-x)/4\le V_x(\eta)-V_y(\eta)\le3\eta(y-x).
+$
+若另有 $12000\eta\le\min(K\ell_*,G)$，则存在唯一 $0<\ell_\eta<\ell_*$ 使 $V_{\ell_\eta}(\eta)=V(0)$。其左侧能量升高，右侧降低。并且
+$
+\boxed{\left|\ell_\eta-\left(\ell_*-\eta G/K\right)\right|\le8159\,\eta^2/K.}
+$
+例如 $[0,1/4]$ 给出 $\ell_\eta=1/16-(255/128)\eta+O(\eta^2)$。固定区间时，严格位于两个阈值之间的通量，在零处的变化方向和走到 $\eta$ 时的净变化方向相反。此处小量条件依赖区间。
+
+**证明。** [径向估计](Passive/OvalRadial.lean)对 $0\le c\le1$ 比较 $(s,t)$ 与 $(cs,ct)$。四根乘积中只有二次齐次项变化，单步对数差至多 $v(1-c)/3$。迭代核递推，尾项趋零，正则部分之差绝对值至多 $(1-c)/2$。取 $c=(1+x\eta)/(1+y\eta)$。对数奇异项增加 $-\log c\ge1-c$，故净增量至少 $(1-c)/2$。[双向推送](Passive/OvalScale.lean)再次处理截顶高度和对角线，得到[通量双边界](Passive/OvalFlux.lean)。结合零通量及 $\ell_*$ 处的严格符号，由介值定理得[唯一零点](Passive/OvalZero.lean)。
+
+在零点，能量变形界及圆盘比较迫使 $|D(S-R)|\le3649\eta^3$，所以 $|f+\eta g|\le5858\eta^2$ 且 $|f|\le2301\eta$。二阶项随通量的差分可精确分解。除掉 $(b-a)(x-\ell_*)$ 后为
+$
+-3(a^2+ab+b^2)+ab(x+\ell_*+3ab-a^2-b^2).
+$
+绝对值不超过 $1+ab$。因此 $|g(x)-G|\le |f(x)|$，合并误差即得 [finite_threshold](Passive/OvalDrift.lean)。
+
+[数值复算](verify_oval_flux.py)直接调用原余弦离散求解器，不使用三对数近似求根。四个区间、五个强度、两种网格共求根 40 次。在 $\eta=2^{-13}$ 时，估计的 $(\ell_*-\ell_\eta)/\eta$ 与预测系数的最大差约 $7.13\times10^{-5}$。这批强度用于数值检查，未要求满足保守的充分界。
