@@ -23,6 +23,38 @@ def triple(n, e, f, v, r):
     return [z*(1+f+v*r), z*(r+v), z]+[Q(0)]*(n-3)
 
 
+def check_two():
+    hits = touches = separated = 0
+    for e, f in combinations([Q(0), Q(1, 1024), Q(1, 128), Q(1, 64)], 2):
+        for a, ell in product((Q(0), Q(1, 8), Q(1, 5)), (Q(0), Q(1, 2), Q(1))):
+            ce, cf = 1+ell*e, 1+ell*f
+            v = cf*a
+            contact = v/ce
+            for b in (contact-Q(1, 2**32), contact, contact+Q(1, 2**32), Q(1, 4)):
+                if b <= a:
+                    continue
+                if ce*b < v:
+                    # The two-coordinate necessary identity has negative left side.
+                    assert ce*b-v < 0 and 1-2*cf*b > 0
+                    separated += 1
+                    continue
+                u = min(ce*b, v+(f-e)/8)
+                r = (u-v)/(f-e)
+                t = u/ce
+                assert a < t <= b and min(b-a, (f-e)/9) <= t-a
+                x = [(1+e)*(1+v*r), (1+e)*r]
+                y = [(1+f)*(1+u*r), (1+f)*r]
+                check_scene(x)
+                check_scene(y)
+                assert image(x, e, ell, t) == image(y, f, ell, a)
+                hits += 1
+                touches += ce*b == v
+    a, b = Q(1, 8), Q(129, 1024)
+    assert b < (1+Q(1, 64))*a and b == (1+Q(1, 128))*a
+    assert 9*(b-a) <= Q(1, 64) and (b-a)/2 == Q(1, 2048)
+    print(f"{hits} two-point pairs, {touches} contacts, {separated} separated intervals")
+
+
 def check():
     strengths = [Q(0), Q(1, 2**48), Q(1, 1024), Q(1, 64)-Q(1, 2**48), Q(1, 64)]
     count = saturated = negative = 0
@@ -49,3 +81,4 @@ def check():
 
 if __name__ == "__main__":
     check()
+    check_two()
