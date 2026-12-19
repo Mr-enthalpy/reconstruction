@@ -16,6 +16,45 @@ def coefficients(e, s, j):
     return (x**j + y**j).real / (1+e**j)
 
 
+def wall_energy(e, phase, density):
+    # Average over pairs with fixed angular separation before integrating
+    # the log singularity. sumMode includes the ellipse distortion.
+    def integrand(r):
+        u = np.pi*r**4
+        total = 0.
+        for sign in (-1, 1):
+            rotation = np.exp(sign*1j*u)
+            v = phase*rotation
+            d = phase*np.expm1(sign*1j*u)
+            pair = density(phase)*density(v)
+            total -= np.mean(pair*np.log(abs(d+e*d.conj())))
+        return 2*r**3*total
+
+    return quad(integrand, 0., 1., epsabs=3e-12, epsrel=3e-12)[0]
+
+
+def check_gap(e, phase, j, samples, mass, moments, t):
+    # Compare an independent distance-based wall integral to the sum of
+    # squares.  Both odd and even modes are perturbed.
+    def density(z):
+        return 1-2*t/(1-t)*((z[:, None]**j).real@moments)
+
+    m = moments*(1+e**j)
+    reg = -np.sum(m*m/(j*(1+e**j)))
+    source = -np.log(abs(phase[:, None]+e*phase.conj()[:, None]-samples))@mass
+    for a, b in ((0., 0.), (.019, -.023)):
+        def law(z):
+            return density(z)+2*(a*z.real+b*(z*z).imag)
+
+        assert law(phase).min() > 0
+        coupling = np.mean(law(phase)*source)
+        cost = wall_energy(e, phase, law)
+        gap = 2*t*(1-t)*coupling+(1-t)**2*cost-t*t*reg
+        predicted = (1-t)**2*((1+e)*a*a+(1-e*e)*b*b/2)
+        assert abs(gap-predicted) < 3e-11, (e, t, gap, predicted)
+        yield abs(gap-predicted)
+
+
 def check():
     j = np.arange(1, 49)
     theta = 2*np.pi*(np.arange(257)+.31)/257
@@ -23,6 +62,7 @@ def check():
     modes = phase[:, None]**j
     count = walls = balances = 0
     worst = 0
+    gaps = []
     for e in (0., 1/1024, 1/128, 1/64):
         w = phase + e*phase.conj()
         samples = sorted(set([0, .125, 2*np.sqrt(e), .25, 65/256]))
@@ -64,7 +104,10 @@ def check():
             observed = outer @ modes/len(theta)
             assert np.max(abs(t*moments+(1-t)*observed)) < 1e-14
             balances += 1
+            if t in (.25, .5):
+                gaps.extend(check_gap(e, phase, j, samples, mass, moments, t))
     assert worst < 5e-11
+    print(f"{len(gaps)} energy gaps, max error {max(gaps):.3g}")
     print(f"{count} regular terms, {walls} boundary integrals, "
           f"{balances} compensated laws, max boundary error {worst:.3g}")
 
