@@ -54,6 +54,19 @@ $$
 $$
 这是两个相机的读出比例交点。它和固定比例下改变通量的临界点是两种不同的量。未证明交点唯一，也未断言有限窗口恰好相等。
 
+## 同时控制所有窗口与噪声水平
+
+固定相机参数，令 $B=b-a,\ D=64/B,\ C=2D^2$。记 $R(\epsilon)$ 为给定窗口和读数的风险，$M=\max(R(0),\min(1,\epsilon))$。[有限比较](Passive/OvalEnvelope.lean)给出 $M/C\le R(\epsilon)\le CM$。这使用同一相机在两个噪声水平下的最优风险，允许分别选择读出。
+
+取 $T_{k,\epsilon}(x)=x$ 当 $\epsilon=0$，其余取
+$T_{k,\epsilon}(x)=\min(x,-\log(\min(1,\epsilon))/k)$。有限窗下把无噪指数代入 $T$，与真实带噪指数之差至多 $\log C/k$。
+由[无噪一致收敛](Passive/OvalUniform.lean)和 $T$ 的非扩张性，得到[全窗口公式](Passive/OvalAllWindows.lean)
+$
+\forall\delta>0\ \exists K\ \forall k\ge K,\ n>k,\ \epsilon\ge0,\qquad
+\left|-\frac{\log R(\epsilon)}k-T_{k,\epsilon}(Q_\eta(k/n))\right|<\delta.
+$
+这是固定物理参数下同时关于窗口和噪声的一致结论。两者均可随 $k$ 振荡。若无噪界不一致，就能选取任意大 $k$ 的反例，再抽取比例收敛的子列，与连续性和该比例的风险极限矛盾。此论证没有给出无噪一致收敛的速度。
+
 ## 复算
 
 [独立程序](verify_oval_edge.py)用有理数检验 345 组步进、丢弃边界和递推不等式。另以 120 位十进制精度构造 $n=4,9,16,24$ 的真实递推 Gram 矩阵，使用余弦中点求积检查 128 组双边谱界，覆盖无副路、两端通量关系和临界通量。没有把这些有限矩阵的特征值当作直接测得的重建风险。
