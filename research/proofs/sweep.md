@@ -42,8 +42,27 @@ $$
 
 [端点与质量](Passive/SweepMass.lean)满足 $\rho(-1)=1$ 及 $1+(a+b)/3\le\rho(1)\le5/3$。于是任意目标 $r\ge1$ 唯一决定 $u$ 使 $\rho(u)=\min(r,\rho(1))$。超过闭合质量时，差额可以分配给均匀圆周。这个结论尚未把闭合质量认定为指数平台的精确起点。
 
+## 写回测度方程
+
+取 $k,m>0$，目标 $r=(k+m)/k$。[SweepBalance](Passive/SweepBalance.lean) 构造
+$
+q(y)=\int L_u(t,\cos y)p_u\,d\gamma,\qquad
+g(y)=\frac{k+m-kq(y)}m .
+$
+由 $0\le q\le\rho(u)\le r$ 和 $\int q=1$，两者都是连续概率密度。若 $u<1$ 且 $\cos y\ge u$，则 $F_u=0$，所以 $q=\rho(u)=r$，$g=0$。若 $u=1$，则 $g$ 自动包含超过闭合值的均匀质量。反过来，只用 $y=0$ 的质量守恒和支撑条件就能推出 $\rho(u)=\min(r,\rho(1))$。因此 [Match.determined](Passive/SweepMatch.lean) 给出此构造中参数和剩余密度的唯一性。没有声称任意解测度都由此表示。
+
+[区间测度](Passive/SweepAxis.lean) $\mu$ 是 $p_u\,d\gamma$ 在 $t$ 下的像，$\xi$ 是 $q\,d\gamma$ 在 $e^{iy}$ 下的像。这里 $\xi$ 只用作辅助扫掠测度，取上半圆即可。由 Fubini 得 $p_u(s)=\int q(y)\beta_{\exp(iy)}(s)\,d\gamma(y)$，再对任意可测集合积分，得到原来的区间回扫等式。
+
+[圆周测度](Passive/SweepChart.lean) $\nu$ 是 $g\,d\gamma$ 在 $\pm\sin y/(1-\cos y)$ 两份像的平均。分母为零的端点为零测集。两份像在 chart 上的实部都是 $-\cos y$，与 axis 的反射一致。由 $\theta\mapsto\pi-\theta$ 的保测性和逐点守恒式，对一切可测 $S$ 得
+$
+m\nu\{\Re\operatorname{chart}\in S\}+k\xi\{-\Re z\in S\}
+=(k+m)\omega_{[-1,1]}(S).
+$
+
+[laws_exist](Passive/SweepMatch.lean) 因此证明 [Swept](Passive/NodeSweep.lean) 对每个正整数对都可解。[estimate](Passive/SweepSupport.lean) 进一步用 $-\Re z\le u$ 的几何接触条件代替对 $\nu$ 几乎处处的下界。$m=0$ 的宽度已由[独立端点证明](Passive/NodeEdge.lean)给出。
+
 ## 核查范围
 
-[分弧数值积分](verify_sweep.py)分别对原角度和变换后角度求积，检查四个测试函数、两个退化端点、窄区间、靠零区间及 28 对质量变化。它没有参与 Lean 的证明。[Buyarov 与 Rakhmanov](https://doi.org/10.4213/sm407)研究了实轴外场平衡测度随质量的变化。这里给出耦合核的具体估计，未确定是否存在等价的已发表常数界，不主张首创。
+[分弧数值积分](verify_sweep.py)分别对原角度和变换后角度求积，检查四个测试函数、两个退化端点、窄区间、靠零区间及 28 对质量变化。检查还覆盖反射坐标、回扫和闭合后增加均匀质量。浮点复算中，$y\simeq1.56\times10^{-7}$ 时直接用 $1-\cos y$ 得到约 $1.36\times10^{-10}$ 的圆周坐标误差，脚本改用 $\cot(y/2)$。它没有参与 Lean 的证明。[Buyarov 与 Rakhmanov](https://doi.org/10.4213/sm407)研究了实轴外场平衡测度随质量的变化。这里给出耦合核的具体估计，未确定是否存在等价的已发表常数界，不主张首创。
 
-仍须把这组密度送入 [Swept](Passive/NodeSweep.lean) 的反射坐标，验证区间和圆周上的势条件，才能把 [equation33_ae](Passive/NodeContact.lean) 用成无条件存在性结论。
+仍须对这组具体测度验证区间和圆周上的对数势条件，才能把 [equation33_ae](Passive/NodeContact.lean) 用成无条件存在性结论。

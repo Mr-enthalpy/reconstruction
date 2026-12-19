@@ -42,6 +42,27 @@ def check():
             assert abs(p.mean()-1) < 1.e-12
             assert abs(p @ K - p).max() < 1.e-12
             rho = p @ R/n
+            # The chart is undefined at y=0. Quadrature may include it
+            # with weight zero when the first subarc degenerates.
+            mask = q > 0
+            Y = y[mask]
+            coord = 1/np.tan(Y/2)  # avoid cancellation in 1-cos(Y)
+            Z = (1-coord**2+2j*coord)/(1+coord**2)
+            np.testing.assert_allclose(Z, -np.exp(-1j*Y), atol=2.e-15, rtol=0.)
+            retained = p @ kept/n
+            assert abs(retained @ q-1) < 1.e-12
+            assert abs(beta @ (q*retained)-p).max() < 1.e-12
+            for extra in ([0., .25] if u == 1. else [0.]):
+                ratio = rho+extra
+                rest = ratio-retained
+                assert rest.min() > -1.e-12
+                assert abs(q @ rest-(ratio-1)) < 1.e-12
+                if u < 1.:
+                    assert np.max(abs(rest[x >= u]), initial=0.) < 1.e-12
+                for limit in [-1., -.1, .7, 1.]:
+                    active = (-x <= limit)
+                    lhs = (q*active) @ (retained+rest)
+                    assert abs(lhs-ratio*(q @ active)) < 1.e-12
             if previous is not None:
                 v, R0, p0, rho0 = previous
                 d = (R-R0) @ p0/n
