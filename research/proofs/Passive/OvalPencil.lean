@@ -103,7 +103,7 @@ theorem triangular {A : Coeff n}
   rw [Matrix.isUnit_iff_isUnit_det,isUnit_iff_ne_zero,Matrix.det_of_lowerTriangular _ h]
   exact prod_ne_zero_iff.mpr fun i _ => lead i
 
-theorem energy_zero (lo : 0 ≤ a) (ab : a < b) (hi : b ≤ 1/4)
+theorem energy_zero (lo : 0 ≤ a) (ab : a < b) (hi : b ≤ 1/2)
     {η : ℝ} (hl : 0 ≤ η) (he : η < 1) : Charge.ovalF a b η 0 = 0 := by
   have g := Charge.equation6_oval (d := id) (j := fun _ => 0) lo ab hi hl he
     (Filter.tendsto_atTop_mono (fun i => Nat.le_add_right i 2) Filter.tendsto_id)

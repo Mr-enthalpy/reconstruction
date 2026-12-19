@@ -8,7 +8,7 @@ variable {a b t η : ℝ}
 
 def ovalF (a b η : ℝ) := minimum (arcX a b) (Oval.outer η)
 
-theorem oval_masses (lo : 0 ≤ a) (ab : a < b) (hi : b ≤ 1/4)
+theorem oval_masses (lo : 0 ≤ a) (ab : a < b) (hi : b ≤ 1/2)
     (hl : 0 ≤ η) (he : η < 1) (ht : 0 ≤ t) (hu : t ≤ 1) :
     ∃ (p : Laws Angle) (U V W : ℝ), mix t U V W = ovalF a b η t ∧
       ∀ m, part (arcX a b) (arcX a b) m (p.1,p.1) ≤ U ∧
@@ -30,7 +30,7 @@ theorem oval_masses (lo : 0 ≤ a) (ab : a < b) (hi : b ≤ 1/4)
     simpa [ovalF,cost,mix] using h m
   exact witness _ _ ht' hu' bound
 
-theorem oval_peak_law {d j : ℕ → ℕ} (lo : 0 ≤ a) (ab : a < b) (hi : b ≤ 1/4)
+theorem oval_peak_law {d j : ℕ → ℕ} (lo : 0 ≤ a) (ab : a < b) (hi : b ≤ 1/2)
     (hl : 0 ≤ η) (he : η < 1)
     (hn : Tendsto (fun i => d i+2) atTop atTop) (hj : ∀ᶠ i in atTop, j i ≤ d i+2)
     (ht : 0 ≤ t) (hu : t ≤ 1)
@@ -51,7 +51,7 @@ theorem oval_peak_law {d j : ℕ → ℕ} (lo : 0 ≤ a) (ab : a < b) (hi : b �
   filter_upwards [hj,lim.eventually_lt_const hc] with i gi hi'
   exact (draw_oval a b η _ _ (by omega) gi p u v w h).trans_lt hi'
 
-theorem equation6_oval {d j : ℕ → ℕ} (lo : 0 ≤ a) (ab : a < b) (hi : b ≤ 1/4)
+theorem equation6_oval {d j : ℕ → ℕ} (lo : 0 ≤ a) (ab : a < b) (hi : b ≤ 1/2)
     (hl : 0 ≤ η) (he : η < 1)
     (hn : Tendsto (fun i => d i+2) atTop atTop) (hj : ∀ᶠ i in atTop, j i ≤ d i+2)
     (ht : 0 ≤ t) (hu : t ≤ 1)
@@ -62,7 +62,7 @@ theorem equation6_oval {d j : ℕ → ℕ} (lo : 0 ≤ a) (ab : a < b) (hi : b �
 
 variable {d k : ℕ → ℕ}
 
-theorem equation7_oval (lo : 0 ≤ a) (ab : a < b) (hi : b ≤ 1/4)
+theorem equation7_oval (lo : 0 ≤ a) (ab : a < b) (hi : b ≤ 1/2)
     (hl : 0 ≤ η) (he : η < 1)
     (hn : Tendsto (fun i => d i+2) atTop atTop)
     (ht : 0 < t) (hu : t < 1)
