@@ -1,6 +1,7 @@
 """Exact disk fold checks, including the diagonal and reflected pairs."""
 from fractions import Fraction as Q
 from itertools import product
+from math import isqrt
 
 from pathlib import Path
 from runpy import run_path
@@ -80,7 +81,50 @@ def check_peak():
     print(len(errors), "peak integrals, worst difference", max(errors))
 
 
+def check_onset():
+    # Outward rounding with exact rational arithmetic. The elliptic library
+    # is deliberately not used for this certificate.
+    scale = 10**18
+    x = X = Q(5, 3)
+    y = Y = Q(1)
+    for _ in range(4):
+        l = Q(isqrt(int(x*y*scale**2)), scale)
+        u = Q(isqrt(int(X*Y*scale**2)) + 1, scale)
+        assert l*l <= x*y <= X*Y <= u*u
+        x, X, y, Y = (x+y)/2, (X+Y)/2, l, u
+    assert Q("1.31207850121651849") < y <= X < Q("1.31207850121651850")
+    print("quarter interval AGM enclosure", y, X)
+
+    # Direct test of the signed balancing density and the Abel obstruction.
+    # At the critical ratio the density vanishes at zero. Below it a finite
+    # interior radius already makes the necessary Poisson integral negative.
+    rule = run_path(str(Path(__file__).with_name("verify_variation.py")))["disk_rule"]
+    for a, b in ((0, .25), (.05, .25), (.1, .2), (.2, .21), (.23, .231)):
+        A, B = (1+a)/(1-a), (1+b)/(1-b)
+        rho = np.pi*B/(2*ellipk(1-(A/B)**2))
+        x, weights = rule(a, b, 48)
+        theta = 2*np.pi*np.arange(256)/256
+        P = weights @ ((1-x[:, None]**2)/(1-2*x[:, None]*np.cos(theta)+x[:, None]**2))
+        for offset in (-1e-5, 0., 1e-5):
+            density = (rho+offset-P)/(rho+offset-1)
+            assert abs(density.mean()-1) < 2e-13
+            assert density.argmin() == 0
+            if offset == 0:
+                assert abs(density[0]) < 2e-13 and density[1:].min() > 0
+            elif offset < 0:
+                z = (1-1e-7)*x
+                assert rho+offset < weights @ ((1+z)/(1-z))
+                assert density[0] < 0
+            else:
+                assert density.min() > 0
+            for j in range(1, 17):
+                moment = np.mean(density*np.exp(1j*j*theta))
+                assert abs((rho+offset-1)*moment + weights @ x**j) < 2e-13
+    print("15 density checks and 240 complex moment checks")
+
+
 if __name__ == "__main__":
     disk()
     check_periods()
     check_peak()
+    check_onset()
