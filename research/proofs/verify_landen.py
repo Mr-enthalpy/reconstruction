@@ -2,7 +2,12 @@
 from fractions import Fraction as Q
 from itertools import product
 
+from pathlib import Path
+from runpy import run_path
+
+import numpy as np
 from mpmath import mp
+from scipy.special import ellipk
 
 
 def distance(x, y):
@@ -60,6 +65,22 @@ def check_periods():
         print(len(errors), "period doublings, worst difference", mp.nstr(max(errors), 5))
 
 
+def check_peak():
+    rule = run_path(str(Path(__file__).with_name("verify_variation.py")))["disk_rule"]
+    errors = []
+    for a, b in ((0, .25), (.05, .25), (.1, .2), (.2, .21), (.23, .231), (0, 1/3)):
+        A, B = (1+a)/(1-a), (1+b)/(1-b)
+        peak = np.pi*B/(2*ellipk(1-(A/B)**2))
+        for n in (24, 48):
+            x, weight = rule(a, b, n)
+            direct = weight @ ((1+x)/(1-x))
+            errors.append(abs(direct-peak))
+            assert A < direct < B
+    assert max(errors) < 2e-13
+    print(len(errors), "peak integrals, worst difference", max(errors))
+
+
 if __name__ == "__main__":
     disk()
     check_periods()
+    check_peak()

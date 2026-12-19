@@ -11,7 +11,7 @@ energy = run_path(str(Path(__file__).resolve().parents[1] /
 predicted = run_path(str(Path(__file__).with_name("verify_oval_flux.py")))["predicted"]
 
 
-def means(a, b, n):
+def disk_rule(a, b, n):
     # Solve the disk equilibrium directly, with log(1-st) integrated at
     # cosine nodes and the singular real-line energy diagonal in cosine.
     z = np.pi * (np.arange(n) + .5) / n
@@ -23,6 +23,12 @@ def means(a, b, n):
     modes_cost = np.diag(.5 / modes) + c @ smooth @ c.T
     w = 1 / n - c.T @ np.linalg.solve(modes_cost, c @ smooth.mean(axis=1))
     assert abs(w.sum() - 1) < 1e-13 and w.min() > 0
+    return x, w
+
+
+def means(a, b, n):
+    x, w = disk_rule(a, b, n)
+    st = np.outer(x, x)
     aa = st + (x[:, None]**2 + x**2) / (1-st)
     bb = (1+st) / (1-st)
     return w @ aa @ w, w @ bb @ w
