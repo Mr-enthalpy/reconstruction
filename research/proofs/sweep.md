@@ -1,6 +1,6 @@
 # 从两次扫掠直接控制圆弧反解
 
-这是[定理 16](../normal-energy/readout.md)的连续构造部分。取 $0\le a<b\le1/4$，下文的 $u$ 是圆弧端点的**实部**。记 $d\gamma=d\theta/\pi$，$0\le\theta\le\pi$，$t=(a+b+(b-a)\cos\theta)/2$。$\rho$ 是按区间质量归一的总质量。它在这个条件数学模型中与阵列比例耦合，不能据此把 $u$ 解释成手机的角度或衍射级次。
+[定理 16 的式 (33)](../normal-energy/readout.md) 已在 [Theorem16](Passive/Theorem16.lean) 对全部 $1\le k\le d\le Lk$ 证毕，包括两端情形。本文说明从连续构造到有限宽度的证明。取 $0\le a<b\le1/4$，下文的 $u$ 是圆弧端点的**实部**。记 $d\gamma=d\theta/\pi$，$0\le\theta\le\pi$，$t=(a+b+(b-a)\cos\theta)/2$。$\rho$ 是按区间质量归一的总质量。它在这个条件数学模型中与阵列比例耦合，不能据此把 $u$ 解释成手机的角度或衍射级次。
 
 ## 先构造转移
 
@@ -121,10 +121,40 @@ B_t-W_t(x)=\sum_{j\ge1}\frac{2(R^{2j+1}-R)}{2j+1}h^{2j+1}
 $
 [arc_field](Passive/SweepArcPotential.lean) 由此得到全域上界及弧内等式。$t=0$ 时 $R=1$，弧外差值也为零。证明没有假定每个点都有严格间隙，亦不需要在支撑端点对对数势求导。
 
+## 从实部坐标回到完整圆周
+
+[截断极限](Passive/SweepClip.lean)取 $\log\max(|x-t|,\epsilon)$，其中 $0<\epsilon<1$。在 $x\ne t$ 处其绝对值不超过 $|\log|x-t||$。[free_log](Passive/SweepFreeLog.lean) 由两侧可积控制把连续测试函数恒等式推广到奇异对数。对 $m>0$，[arc_open](Passive/SweepTotal.lean) 已证 $u>-1$，因此这里不会碰到长度为零的区间。
+
+给定 $|z|=1$，令 $x=-\Re z$。若 $w$ 是 chart 上半圆坐标，则 $\Re w=-\cos y$。[配对公式](Passive/SweepPair.lean) 为
+$
+|z-w||z-\bar w|=2|\Re z-\Re w|=2|x-\cos y|.
+$
+记 $J_x(y)=\log(2|x-\cos y|)$。由反正弦概率的积分公式 $\int J_x\,d\gamma=0$，奇点为零测集。由[对称测度积分](Passive/SweepPairLaw.lean)，
+$
+2mU_\nu(z)=m\int gJ_x\,d\gamma=-k\int qJ_x\,d\gamma .
+$
+[交换积分次序](Passive/SweepKept.lean)前检查了有界连续因子与奇异对数乘积的绝对可积性。代入 $L_u=R-F_u$，得到[总势](Passive/SweepTotal.lean)
+$
+2(kU_\mu(z)+mU_\nu(z))=k\int p_u(t)
+\big[W_t(x)+(R_u(t)-1)\log 2\big]\,d\gamma.
+$
+这里 $t$ 按区间的反正弦参数取值。逐点与 $x=-1$ 比较，[Match.contact](Passive/SweepClosed.lean) 即得全圆上界和 $x\le u$ 上的等式。这也解释了为什么投影坐标的符号和共轭配对的 $1/2$ 都必须保留。
+
+## 有限读数定理
+
+[最终定理](Passive/Theorem16.lean) 中的 $E$ 只含 $a,b$ 及 $0\le a<b\le1/4$ 的证明。给定 $L\ge1$，存在同一正整数 $p$，对所有 $1\le k\le d\le Lk$ 有
+$
+(k+1)^{-p}R\le w_k\le e_k\le(k+1)^pR,\qquad
+R=\exp(-k\,\mathrm{Long.Q}(a,b,k/d)).
+$
+注意程序中 $Q$ 的自变量是原文 $d/k$ 的倒数。$w_k$ 是 [best](Passive/NodeBounds.lean) 对所有线性合成空间取的下确界，$e_k$ 是本构造的 [fixed](Passive/NodeBounds.lean)。当 $d>k$，取上面已证明存在的圆弧解和区间中分位点，节点与构造时的选择无关。当 $d=k$，直接取 Chebyshev 零点，使用[精确端点宽度](Passive/NodeEdgeRate.lean)。正质量情形的幂次增加 2 足以同时覆盖端点。最终定理没有扫掠方程、接触条件、分布或能量极限作为外加假设。证明使用[固定比例放大](Passive/NodeIdentity.lean)识别指数，故未复现原文独立于 Gram 极限的全部证明路径。
+
+这里的 readout 使用经典选择和实数广义逆。结论控制未归一法向曲线宽度。有限精度的节点计算、读数存储和噪声扰动仍需各自的误差估计。
+
 ## 核查范围
 
 [分弧数值积分](verify_sweep.py)分别对原角度和变换后角度求积，检查四个测试函数、两个退化端点、窄区间、靠零区间及 28 对质量变化。检查还覆盖反射坐标、回扫和闭合后增加均匀质量。浮点复算中，$y\simeq1.56\times10^{-7}$ 时直接用 $1-\cos y$ 得到约 $1.36\times10^{-10}$ 的圆周坐标误差，脚本改用 $\cot(y/2)$。它没有参与 Lean 的证明。[Buyarov 与 Rakhmanov](https://doi.org/10.4213/sm407)研究了实轴外场平衡测度随质量的变化。这里给出耦合核的具体估计，未确定是否存在等价的已发表常数界，不主张首创。
 
 [对数奇点复算](verify_sweep_contact.py)另在奇点两侧分段积分，覆盖 75 组实、复点源和端点，最大差约 $2.13\times10^{-14}$。另在变换后区间上直接检查 54 组弧内外势，最大差约 $1.72\times10^{-12}$。
 
-[circle_suffices](Passive/SweepContact.lean) 仍须在圆周上证明全局上界及支撑弧上的反向界，才能把 [equation33_ae](Passive/NodeContact.lean) 用成无条件存在性结论。
+另对 21 组反射圆周总势直接积分，与由单点差值积分得到的结果比较。各段用 72、144、288 个 Gauss 节点时，最大差依次为 $5.96\times10^{-8}$、$3.78\times10^{-9}$、$2.38\times10^{-10}$。测试要求连续下降并在最细网格上低于 $10^{-8}$。这些数值只检验独立实现。

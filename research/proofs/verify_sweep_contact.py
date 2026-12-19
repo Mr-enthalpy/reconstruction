@@ -49,6 +49,57 @@ def check_gap():
     assert max(errors) < 1.e-10
 
 
+def check_total(order):
+    # Direct circle potential of the reflected conjugate pair. The
+    # independent comparison uses the projected closed gap formula.
+    from scipy.special import roots_legendre
+    n = 48
+    t = (1+np.cos((np.arange(n)+.5)*np.pi/n))/8
+    w, q = roots_legendre(order)
+    w, q = (w+1)/2, q/2
+    errors = []
+    for u, extra in [(-.95, 0.), (.1, 0.), (.99, 0.), (1., 0.), (1., .4)]:
+        R = (1+t)/np.sqrt(1-2*u*t+t*t)
+        X = (u-1)/2 + (1+u)/2*np.cos((np.arange(n)+.5)*np.pi/n)
+        z = X + 1j*np.sqrt(1-X*X)
+        beta = (np.sqrt(1-.25/z)/(1-t[:, None]/z)).real
+        T = t[:, None]
+        F = R[:, None]*2*T*(u-X)/(1-2*T*X+T*T)
+        K = R[:, None]/n - F @ beta.T/n**2
+        assert abs(K.sum(axis=1)-1).max() < 1.e-13
+        p = np.ones(n)/n
+        for _ in range(25):
+            p = p @ K
+
+        def potential(x):
+            a = np.arccos(x)
+            target = -np.exp(-1j*a)
+            val = p @ np.log(abs(target+t))
+            cuts = sorted({0., a, np.arccos(u), np.pi})
+            for lo, hi in zip(cuts, cuts[1:]):
+                # Cubic endpoint flattening resolves the log singularity.
+                y = lo+(hi-lo)*w*w*(3-2*w)
+                wt = (hi-lo)*6*w*(1-w)*q/np.pi
+                C = np.cos(y)
+                free = R[:, None]*2*T*np.sqrt((1-C)*np.maximum(0, u-C))/(1-2*T*C+T*T)
+                rest = p @ free+extra
+                b = 1/np.tan(y/2)
+                A = (1-b*b+2j*b)/(1+b*b)
+                val += (rest*wt) @ (np.log(abs(target-A))+np.log(abs(target-A.conj())))/2
+            return val
+
+        level = potential(-1.)
+        for x in sorted({-1., (u-1)/2, u, (u+1)/2, 1.}):
+            h = np.sqrt((x-u)/(x+1)) if x > u else 0.
+            predicted = p @ (np.arctanh(R*h)-R*np.arctanh(h))
+            errors.append(abs(level-potential(x)-predicted))
+    print(f"{len(errors)} paired total potentials, maximum discrepancy {max(errors):.3g}")
+    assert np.isfinite(errors).all()
+    return max(errors)
+
+
 if __name__ == "__main__":
     check()
     check_gap()
+    coarse, fine, finer = (check_total(n) for n in (72, 144, 288))
+    assert finer < fine < coarse and finer < 1.e-8
