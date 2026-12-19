@@ -4,6 +4,7 @@ from pathlib import Path
 from runpy import run_path
 
 import numpy as np
+from scipy.optimize import brentq
 
 energy = run_path(str(Path(__file__).resolve().parents[1] /
                       "normal-energy" / "satellite_numeric.py"))["kernel_energy"]
@@ -47,8 +48,8 @@ def check():
     for a, b in ((0, .25), (.05, .25), (.1, .2), (.2, .21), (.23, .231)):
         star, drift = predicted(a, b)
         ma, mb = means(a, b, 48)
-        assert max(abs(ma-u) for u in [means(a, b, 24)[0], star*mb]) < 2e-13
-        assert abs(mb-means(a, b, 24)[1]) < 2e-13 and mb >= 1
+        ua, ub = means(a, b, 24)
+        assert max(abs(ma-ua), abs(ma-star*mb), abs(mb-ub)) < 2e-13 and mb >= 1
         base = energy(a, b, 0, 0)
         for l in (0, star, .5, 1):
             target = ma - l*mb
@@ -57,7 +58,14 @@ def check():
                 diff = energy(a, b, l, e) - base
                 assert abs(diff-e*target) < 8*e**2
                 if l == star:
-                    assert abs(diff+e**2*drift*mb) < 12*e**3
+                    loss = drift*mb
+                    assert abs(diff+e**2*loss) < 12*e**3
+                    root = brentq(lambda x: energy(a, b, x, e)-base, 0, star)
+                    assert abs(diff/(e*(root-star))-mb) < 8*e
+                    for tau in (-1, 0, loss/2, loss, 2*loss):
+                        gamma = base-tau*e**2
+                        delta = min(base, gamma)-min(base+diff, gamma)
+                        assert abs(delta/e**2-np.clip(loss-tau, 0, loss)) < 12*e
         print(f"[{a}, {b}] A/B={ma/mb:.12f}, B={mb:.12f}, quadratic={-drift*mb:.12f}")
 
 
