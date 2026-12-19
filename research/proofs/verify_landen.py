@@ -2,6 +2,8 @@
 from fractions import Fraction as Q
 from itertools import product
 
+from mpmath import mp
+
 
 def distance(x, y):
     return abs(x-y)/(1-x*y)
@@ -35,5 +37,29 @@ def disk():
     print(count, "ordered pairs,", coincident, "diagonal,", reflected, "reflected")
 
 
+def check_periods():
+    # Compare independent elliptic evaluations with the recurrence and
+    # the elementary comparison bound. Use enough precision for the
+    # squared radius in both complementary moduli.
+    with mp.workdps(180):
+        def value(r):
+            k = (1-r)/(1+r)
+            u = 2*mp.sqrt(r)/(1+r)
+            a, b = mp.ellipk(k*k), mp.ellipk(u*u)
+            assert abs(k*k+u*u-1) < mp.mpf("1e-175")
+            assert -mp.log(u) <= a <= -mp.log(u)+1+mp.pi
+            assert mp.pi/2 <= b <= mp.pi/(2*k)
+            return mp.pi*a/b
+
+        errors = []
+        for r in [mp.mpf(1)/2, mp.mpf(1)/4, mp.mpf(1)/256] + [
+                mp.power(10, -j) for j in range(1, 50, 2)]:
+            s = r/(1+mp.sqrt(1-r*r))
+            errors.append(abs(value(s*s)-2*value(r)))
+        assert max(errors) < mp.mpf("1e-76")
+        print(len(errors), "period doublings, worst difference", mp.nstr(max(errors), 5))
+
+
 if __name__ == "__main__":
     disk()
+    check_periods()

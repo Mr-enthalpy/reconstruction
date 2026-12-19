@@ -70,7 +70,7 @@ $$
 0\le\alpha\le1/M\quad\Longrightarrow\quad
 \mathcal Q(\alpha)=\mathcal Q(0)=\frac M2 F'(1/M).
 $$
-$F$ 为[受限能量](determinant.md)。这个结论用一次内点求值确定整个长阵列极限。[Platform](Passive/Platform.lean) 还验证 $[0,1/4]$ 上右端为 $(9+\sqrt{80})^{-1}$，$M=3$ 满足条件、$M=2$ 失败。这只检验了充分条件。精确平台起点与椭圆积分公式仍见[纸面推导](../normal-energy/circle.md)。
+$F$ 为[受限能量](determinant.md)。这个结论用一次内点求值确定整个长阵列极限。[Platform](Passive/Platform.lean) 还验证 $[0,1/4]$ 上右端为 $(9+\sqrt{80})^{-1}$，$M=3$ 满足条件、$M=2$ 失败。这只检验了充分条件。[平台能量的椭圆积分公式](landen.md)已另证。精确起点另见[纸面推导](../normal-energy/circle.md)。
 
 **证明。** 记 $W(k,n)$ 为向量 $(1,-t,\ldots,(-t)^{n-1})$ 在 $t\in[a,b]$ 上的相对宽度。向量长度在 $[1,2]$ 中。截取首 $s$ 个坐标是压缩映射，补零是等距映射。对任意候选读出空间应用这两种映射，再取下确界，[Prefix](Passive/Prefix.lean) 得到
 $$
