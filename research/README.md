@@ -2,6 +2,22 @@
 
 **2026-12-17 · 研究续接。** 首批 15 篇条件数学研究及复算代码保存在 [Meta 仓 2909d47 的研究索引](https://github.com/Mr-enthalpy/Using-the-diffraction-defects-of-under-display-cameras/blob/2909d476634da175efbae9613a99123bd65a95d2/README.md#conditional-inverse-problems-2026-12-17)。从[空间颜色归属与共享标定原点](https://github.com/Mr-enthalpy/Using-the-diffraction-defects-of-under-display-cameras/blob/2909d476634da175efbae9613a99123bd65a95d2/docs/research/2026-12-17-color-boundary.md)可直接查阅最新定理与有限窗口证书。适用条件见各篇正文，系统 B 的实验验收以[光学证据](../docs/evidence.md)为准。
 
+## 2026-12-20 · 阶段核对
+
+**[定理 41](proofs/interval.md)**　两个固定比例 $d/k\to1,5/3$ 的无噪风险指数足以稳定确定有效谱比区间。只取一处总有碰撞。有限多个预先选定的比例若都避开 1，也有同一对区间在所有这些比例上严格同值。这是指数曲线上的判别，未给出从一张照片获得这些量的方法。
+
+| 共用的数学对象 | 正向结论 | 反向判别与局限 |
+|---|---|---|
+| 区间的双曲长度 | [圆盘能量](proofs/landen.md)给出长阵列指数，[定理 14](proofs/ellipse.md)用端点变化比较弱副路 | 同比缩放 Cayley 端点保留指数。仅有长度无法决定[固定比例下的损失](proofs/Passive/DiskShiftPair.lean) |
+| 圆周上可抵消的质量 | [定理 12 的精确门槛](proofs/onset.md)由峰高确定，[定理 16](proofs/sweep.md)将扫掠用于构造有限读数 | [嵌套区间](proofs/Passive/DiskNested.lean)保持起点，却可把平台指数任意增大 |
+| 端点与共有尺度 | [两种稳定逆界](proofs/interval.md)分别用起点与高度，或两个固定比例的指数 | 有效区间恢复后，[相对增益与入射谱比](proofs/README.md)仍可能同像。误差不能直接解释为 OLED 参数误差 |
+
+按上述共享对象、双向结论及反例归组，圆盘分支在这里阶段收束。Lean 工程内也可检查到复用。对每个入口沿本地 import 递归去重并计入自身，DiskStable 有 232 个模块，与 Theorem16 的 155 个模块共有 128 个，与 OvalNoise28 的 221 个模块共有 178 个。导入交集只反映代码复用。实际定理假设及未证环节以[逐条证明索引](proofs/README.md#原编号与机器证明)为准。
+
+**未闭合的证明。** 定理 12 平台前严格单调与左侧二次首项仍需独立证明，精确起点只能排除提前进入平台。定理 17–18 的点采样极限与命题 28 的一般余项、定理 19 与推论 20 的一般 Toeplitz 逆界、解析延拓、相对截窗误差及相干展开仍有缺口。已证的[同像域反例](proofs/disk.md)限制只用像域的统一线性门槛，未排除逐核线性门槛。下次复核定理 12 时，需先检查能否从有限 Gram 行列式推出 $J(\rho)=\rho^2F(1/\rho)$ 的凸性。这里没有将其列为已证输入。
+
+**验算。** 以 Lean 4.24.0 和锁定依赖执行 `lake --no-cache build`，复用已有构建缓存，3090 个任务通过。422 个本地证明模块均能从 Passive.lean 到达。904 条公理检查只列出标准的 propext、Classical.choice、Quot.sound。三个目录的 40 个受版本控制离线脚本通过。[区间复算](proofs/verify_interval.py)覆盖 141 个区间及 9870 对比较。未运行硬件、训练或留出评估。
+
 ## 固定读数的维数与共享未知量
 
 2026-12-17 · [一般结论与可复算反例](shared-readouts/README.md)给出标量目标在 $m$ 个凸分支上的尖锐通用上限 $m^2$，并区分固定投影与同一帧内的自适应查询。[连续原点定理](shared-readouts/translation.md)证明了第十五篇模型的一条、两条、三条读数分界。固定空带半宽、剩余间隙为有效次数的负二次幂时，三条足够且必要。临界指数等号处的过渡函数仍未知。可复核第二部分 §4 的二维外推下界与 §5 的第三条选择读数。

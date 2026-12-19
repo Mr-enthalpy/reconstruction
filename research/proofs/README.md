@@ -96,6 +96,7 @@ lake build
 & ../../.venv/Scripts/python.exe -B verify_oval_joint.py
 & ../../.venv/Scripts/python.exe -B verify_variation.py
 & ../../.venv/Scripts/python.exe -B verify_landen.py
+& ../../.venv/Scripts/python.exe -B verify_interval.py
 & ../../.venv/Scripts/python.exe -B ../normal-energy/response_numeric.py
 & ../../.venv/Scripts/python.exe -B ../normal-energy/split_numeric.py
 ~~~
@@ -111,5 +112,7 @@ lake build
 | [16](../normal-energy/readout.md) | [单节点交换](../normal-energy/exchange.md)的线性相关与宽度证书比较已证，[双边证书](nodes.md) 已从真实插值多项式、Parseval 和截断势差构造。[中分位网格估计](Passive/NodeRate.lean) 已由圆盘计数、尾积分和间距给出显式多项式损失。[概率律版](Passive/NodeLaw.lean) 已从分布函数广义逆、实际圆盘与对数积分构造两套节点。[势差识别](Passive/NodeIdentity.lean) 已由固定比例放大和定理 12 推出精确指数。[端点精确解](Passive/NodeEdge.lean) 与[式 (8)](Passive/NodeUnit.lean) 已证。[式 (33)](Passive/NodeEquation33.lean) 已从扫掠与接触方程证明一致小球界和统一次数。[几乎处处版本](Passive/NodeContact.lean) 已证势的连续性及左支撑点接触。[两次扫掠](sweep.md)已证转移密度、联合连续不动点、圆弧选择唯一性及双向稳定界。[测度存在性](Passive/SweepMatch.lean)和[反射弧支撑](Passive/SweepSupport.lean)已证。[区间对数势接触](Passive/SweepContact.lean)已证，含端点。[单点弧内外势](Passive/SweepArcPotential.lean)已证上界与弧内接触。[圆周总势](Passive/SweepClosed.lean)及[统一式 (33)](Passive/Theorem16.lean) 已证，对所有 $1\le k\le d\le Lk$ 无额外平衡假设。使用固定比例放大识别指数。未给出浮点读数精度保证 |
 | [17、18](../normal-energy/coherent.md) | [17 的相干分离](coherent.md)已证 (38)、两坐标误差、两项见证选择和给定算子界下的严格同像，[欧氏场景及固定状态宽度](common.md)已证，[式 (39) 有限维版](Passive/Equation39.lean)已将相干坐标、六项响应检验与联合风险接通。[命题 28](../normal-energy/moment.md)中的代数分解、有限加权误差与奇分量逆已证。[shift_risk](Passive/ShiftRisk.lean) 已从错位一格模型和扰动界推出 (39)，含实际法向构造、极限配对与端点处理。[18 的有限窗定理与加强](leak.md)已证原像素法向唯一性、平方和估计、双向宽度和非负核降秩临界值。[已知状态风险](Passive/PixelRisk.lean)已证。[定理 17 连续像素证明](integral.md)已从 sinc 场接入 (36)–(39)。[18 的指数传递](Passive/PixelLimit.lean) 已证。点采样宽度极限本身与 28 的二阶余项仍需补足 |
 | [19、推论 20](../normal-energy/domain.md) | [新长度界 23、24](../normal-energy/short-window.md)的局部恒等式及两处误差吸收见 [Cutoff](Passive/Cutoff.lean)。[命题 26](../normal-energy/phase.md) 的相干级数、端点闭式与翻号实例见 [Phase](Passive/Phase.lean)。[固定比例反例](disk.md) 已证同域下非负场景风险指数可不同，也已排除只依赖像域的统一线性门槛。逐核线性长度、一般解析延拓、积分、截断估计和相位展开余项仍未完成形式化 |
+
+[定理 41](interval.md) 的两个固定比例、单比例与任意有限非端点集合的反例、两种逆界、保持平台起点且指数无界的嵌套区间均已形式化。入口 [DiskStable](Passive/DiskStable.lean) 汇集定理及反例。输入为条件风险指数，未证明从有限观测提取指数的精度。
 
 所有计算仅用标量模拟，未作光学验收。
