@@ -1,0 +1,49 @@
+# 从两次扫掠直接控制圆弧反解
+
+这是[定理 16](../normal-energy/readout.md)的连续构造部分。取 $0\le a<b\le1/4$，下文的 $u$ 是圆弧端点的**实部**。记 $d\gamma=d\theta/\pi$，$0\le\theta\le\pi$，$t=(a+b+(b-a)\cos\theta)/2$。$\rho$ 是按区间质量归一的总质量。它在这个条件数学模型中与阵列比例耦合，不能据此把 $u$ 解释成手机的角度或衍射级次。
+
+## 先构造转移
+
+[式 (12)–(15)](../normal-energy/circle.md) 的两次扫掠可以都用连续密度实现。
+
+* [复分支](Passive/SweepMap.lean)取 $c=(a+b)/2,h=(b-a)/2,v=h/(z-c)$，$r=v/(1+\sqrt{1-v^2})$，内根实部为正。对 $|z|=1$ 有 $|r|\le1/6$，外根为 $h(1-r^2)/(2r)$。由[余弦矩](Passive/SweepMoment.lean)，回扫密度 $\beta_z$ 的第 $j$ 个余弦矩是 $\Re(r^j)$，包括总质量。由[一致几何级数界](Passive/SweepDensity.lean)，$|\beta_z-1|\le2/5$。
+* 写 $D_t(x)=1-2tx+t^2$，$R_u(t)=(1+t)/\sqrt{D_t(u)}$。在 $x=\cos y$ 上放置两份密度
+  $$
+  F_u(t,x)=R_u(t)\frac{2t}{D_t(x)}\sqrt{(1-x)(u-x)_+},
+  \qquad L_u(t,x)=R_u(t)-F_u(t,x).
+  $$
+  [圆弧换元](Passive/SweepTransport.lean)使用 $y=2\arccos(\sqrt{(1+u)/2}\cos(\theta/2))$。[连续测试函数恒等式](Passive/SweepCircle.lean)将 $F_u$ 变为 $[-1,u]$ 反正弦概率上的 $R_u$ 减去实 Poisson 核，参数 $(R_u-1)/(R_u+1)$。于是 $F_u\ge0,L_u>0$，质量分别为 $R_u-1,1$。包括 $t=0,u=\pm1$，无需除以 $t$。
+* [转移核](Passive/SweepTransition.lean) $K_u(t,s)=\int L_u(t,\cos y)\beta_{\exp(iy)}(s)\,d\gamma(y)$ 按行归一，$|K_u-1|\le2/5$。在全体联合连续函数上用 $1+\int (K_u-1)p_u\,d\gamma$ 迭代，每步质量自动归一。在概率密度上它等于原转移。[不动点](Passive/SweepStationary.lean)给出唯一联合连续归一解族 $p_u$，$1/3\le p_u\le5/3$。抽象收缩引理使用稍宽的 $2/3$，以下定量比较使用实际的 $2/5$。
+
+## 用增量代替能量唯一性论证
+
+令 $\rho(u)=\int R_u p_u\,d\gamma$。原文从平衡测度唯一性推出严格单调。下面的直接证明同时给出反解的条件数，完全不需要先知道这组密度满足对数势接触方程。
+
+固定 $u\le v$，令 $\Delta R=R_v-R_u$，$D=\int\Delta R\,p_u\,d\gamma$，$M=\int|p_v-p_u|\,d\gamma$。[有理化根式](Passive/SweepSlope.lean)给出
+$$
+(v-u)t/2\le\Delta R(t)\le3(v-u)t .
+$$
+关键是 $F_v\ge F_u$，而 $L_v-L_u$ 可变号。其绝对值不超过 $2\Delta R-(L_v-L_u)$，后者对角度积分为 $2\Delta R$。由于 $\int(L_v-L_u)=0$，回扫时可减掉常数 1。因此[逐点核差](Passive/SweepVariation.lean)至多为 $4\Delta R/5$。
+
+将两份不动点方程相减，先变核再变密度。后一项利用 $\int(p_v-p_u)=0$ 再减掉常数 1。得到
+$$
+|p_v(s)-p_u(s)|\le 4D/5+2M/5,\qquad M\le4D/3.
+$$
+又 $1\le R_v\le5/3$，从 $R_v$ 减去 $4/3$ 后得到[反馈界](Passive/SweepFeedback.lean)
+$$
+|\rho(v)-\rho(u)-D|\le M/3\le4D/9 .
+$$
+由 $\int t\,d\gamma=(a+b)/2$ 和上述密度界，[最终结论](Passive/SweepInverse.lean)为
+$$
+\boxed{\frac5{108}(a+b)(v-u)\le\rho(v)-\rho(u)
+\le\frac{65}{18}(a+b)(v-u)} .
+$$
+因而在整段上，反解的 Lipschitz 常数至多为 $108/[5(a+b)]$，其对 $a+b$ 的阶也由另一侧锁定。无论区间多窄，只要远离零，估计都不因区间宽度趋零而爆炸。这里比较的是同一固定区间内两次反解，对端点 $a,b$ 的标定误差另需分析。
+
+[端点与质量](Passive/SweepMass.lean)满足 $\rho(-1)=1$ 及 $1+(a+b)/3\le\rho(1)\le5/3$。于是任意目标 $r\ge1$ 唯一决定 $u$ 使 $\rho(u)=\min(r,\rho(1))$。超过闭合质量时，差额可以分配给均匀圆周。这个结论尚未把闭合质量认定为指数平台的精确起点。
+
+## 核查范围
+
+[分弧数值积分](verify_sweep.py)分别对原角度和变换后角度求积，检查四个测试函数、两个退化端点、窄区间、靠零区间及 28 对质量变化。它没有参与 Lean 的证明。[Buyarov 与 Rakhmanov](https://doi.org/10.4213/sm407)研究了实轴外场平衡测度随质量的变化。这里给出耦合核的具体估计，未确定是否存在等价的已发表常数界，不主张首创。
+
+仍须把这组密度送入 [Swept](Passive/NodeSweep.lean) 的反射坐标，验证区间和圆周上的势条件，才能把 [equation33_ae](Passive/NodeContact.lean) 用成无条件存在性结论。

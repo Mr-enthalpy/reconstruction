@@ -10,7 +10,7 @@
 
 ## 读数压缩的能量公式与标定相容集
 
-2026-12-17 · [固定质量的对数能量](normal-energy/README.md)给出两个极限之间全部比例的误差指数。[单位圆自由边界](normal-energy/circle.md)求出平台开始位置及二次过渡。[分位点读出](normal-energy/readout.md)用物理消元方向直接构造读数，对有界阵列比例给出一致的对数误差界。$[0,1/4]$ 上的临界比例约为 1.31208。[有限节点的 Lean 证明](proofs/nodes.md) 已由两套节点的完整截断势差推出固定读数和任意空间的双边界。[中分位网格](proofs/Passive/NodeRate.lean) 已证有限损失因子，[固定比例放大](proofs/Passive/NodeIdentity.lean) 已由定理 12 反推势差，正圆周质量下连续平衡条件仍是前提。[只少一条读数](proofs/Passive/NodeEdge.lean) 时已证未归一宽度精确最优。距分界只有 $O(\sqrt{\log k/k})$ 时，现有余项仍会掩盖二次过渡。
+2026-12-17 · [固定质量的对数能量](normal-energy/README.md)给出两个极限之间全部比例的误差指数。[单位圆自由边界](normal-energy/circle.md)求出平台开始位置及二次过渡。[分位点读出](normal-energy/readout.md)用物理消元方向直接构造读数，对有界阵列比例给出一致的对数误差界。$[0,1/4]$ 上的临界比例约为 1.31208。[有限节点的 Lean 证明](proofs/nodes.md) 已由两套节点的完整截断势差推出固定读数和任意空间的双边界。[中分位网格](proofs/Passive/NodeRate.lean) 已证有限损失因子，[固定比例放大](proofs/Passive/NodeIdentity.lean) 已由定理 12 反推势差，[圆弧质量反解](proofs/sweep.md)已由两次扫掠的核差证明唯一性和双向斜率界，正圆周质量下对数势接触仍是前提。[只少一条读数](proofs/Passive/NodeEdge.lean) 时已证未归一宽度精确最优。距分界只有 $O(\sqrt{\log k/k})$ 时，现有余项仍会掩盖二次过渡。
 
 [被动副路](normal-energy/satellite.md)把范数边界变为椭圆，给出压缩比例不同导致同一改动收益反转的解析阈值。[相干积分与共享标定误差](normal-energy/coherent.md)进一步证明，对已知偏移和像素宽度，标定相容集在三个共同坐标下的直径决定额外的最坏误差量级。分开保留强度与相位误差范围可能错一个阶。该文定理 18 还证明交叉系数为零时，共有长尾与一列裁剪泄漏保持所有比例的指数。
 
