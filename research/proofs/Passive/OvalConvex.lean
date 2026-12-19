@@ -18,14 +18,12 @@ theorem swap_K (M : Rim) (p q : M.X) (n : ℕ) : M.K n (p,q) = M.K n (q,p) := by
   unfold cut disk
   rw [mul_comm p.val q.val,abs_sub_comm]
 
-theorem mid_energy (h : Bridge I J L) : 2 * L.V ≤ I.V + J.V := by
-  obtain ⟨x,a,i⟩ := quantile_eq I
-  obtain ⟨y,b,j⟩ := quantile_eq J
-  choose z e using fun u => interpolate h (x u) (y u)
+theorem mid_cost {x : U → I.X} {y : U → J.X} {z : U → L.X}
+    (a : Monotone x) (b : Monotone y)
+    (e : ∀ u, cayley (z u).val ^ 2 = cayley (x u).val * cayley (y u).val) (n : ℕ) :
+    2 * (∫ p, evalPair z n p ∂pairLaw) ≤
+      (∫ p, evalPair x (2*n) p ∂pairLaw) + (∫ p, evalPair y (2*n) p ∂pairLaw) := by
   have c : Monotone z := fun u v g => (ordered (a g) (b g) (e u) (e v)).1
-  rw [← le_div_iff₀' (by norm_num : (0:ℝ) < 2)]
-  apply lower
-  refine ⟨uniform.map z,Measure.isProbabilityMeasure_map c.measurable.aemeasurable,fun n => ?_⟩
   have r {M : Rim} {p q : M.X} (l : p ≤ q) : Box (radius p.val q.val) :=
     let f := radius_range (box p).1 (show p.val ≤ q.val from l) (box q).2
     ⟨f.1,f.2.trans (box q).2⟩
@@ -46,6 +44,17 @@ theorem mid_energy (h : Bridge I J L) : 2 * L.V ≤ I.V + J.V := by
   have o := (pullLaw c n).1
   have g := integral_mono (o.const_mul 2) (l.add m) d
   simp only [Pi.add_apply,integral_const_mul,integral_add l m] at g
+  exact g
+
+theorem mid_energy (h : Bridge I J L) : 2 * L.V ≤ I.V + J.V := by
+  obtain ⟨x,a,i⟩ := quantile_eq I
+  obtain ⟨y,b,j⟩ := quantile_eq J
+  choose z e using fun u => interpolate h (x u) (y u)
+  have c : Monotone z := fun u v g => (ordered (a g) (b g) (e u) (e v)).1
+  rw [← le_div_iff₀' (by norm_num : (0:ℝ) < 2)]
+  apply lower
+  refine ⟨uniform.map z,Measure.isProbabilityMeasure_map c.measurable.aemeasurable,fun n => ?_⟩
+  have g := mid_cost a b e n
   rw [← (pullLaw c n).2,le_div_iff₀' (by norm_num : (0:ℝ) < 2)]
   exact g.trans (add_le_add (i _) (j _))
 

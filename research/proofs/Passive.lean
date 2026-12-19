@@ -47,3 +47,5 @@ import Passive.OvalSweep
 import Passive.OvalExample
 import Passive.OvalConvex
 import Passive.OvalNoise28
+import Passive.LandenEnergy
+import Passive.LandenLog
