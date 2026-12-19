@@ -96,10 +96,35 @@ kU_\mu(-t)+mU_\nu(-t)=k\int q(y)\log|r(e^{iy})|\,d\gamma(y).
 $
 这是对每个区间点的等式。常数没有通过拟合选取。
 
+## 支撑弧以外的正项展开
+
+令 $-1<u\le1$，$-1\le x\le1$，$t\in[a,b]$，$R=R_u(t)$，$r=(R-1)/(R+1)$，$H=(u+1)/4$，$X(y)=T_{[-1,u]}(y)$。先在换元后的坐标中考虑**两倍**单点势中依赖 $x$ 的部分
+$
+W_t(x)=\log D_t(x)+\int(R-P(r,y))\log|x-X(y)|\,d\gamma(y).
+$
+常数 $\log 2$ 所乘的质量不随 $x$ 变化，故暂略去。由[弧内公式](Passive/SweepInner.lean)，在 $x\le u$ 上它等于
+$
+B_t=\log D_t(u)+(R-1)\log H-2\log(1-r).
+$
+在 $x>u$ 上，[有理化](Passive/SweepOuter.lean)取
+$
+h=\sqrt{(x-u)/(x+1)},\qquad s=(1-h)/(1+h).
+$
+有 $x-X(y)=(H/s)D_s(\cos y)$，且 $D_t(x)(1-h^2)=D_t(u)(1-R^2h^2)$，所以 $Rh<1$。[弧外积分](Passive/SweepExterior.lean)中两个对数矩直接由圆盘内部公式给出。利用 $1-rs=(1-r)(1+Rh)/(1+h)$ 合并所有对数，[差值](Passive/SweepJump.lean)成为
+$
+B_t-W_t(x)=J(Rh)-R J(h),\qquad J(h)=\log(1+h)-\log(1-h).
+$
+[奇次级数](Passive/SweepGap.lean)的一次项为零，余项各自非负，故
+$
+B_t-W_t(x)=\sum_{j\ge1}\frac{2(R^{2j+1}-R)}{2j+1}h^{2j+1}
+\ \ge\ \tfrac23(R^3-R)h^3 .
+$
+[arc_field](Passive/SweepArcPotential.lean) 由此得到全域上界及弧内等式。$t=0$ 时 $R=1$，弧外差值也为零。证明没有假定每个点都有严格间隙，亦不需要在支撑端点对对数势求导。
+
 ## 核查范围
 
 [分弧数值积分](verify_sweep.py)分别对原角度和变换后角度求积，检查四个测试函数、两个退化端点、窄区间、靠零区间及 28 对质量变化。检查还覆盖反射坐标、回扫和闭合后增加均匀质量。浮点复算中，$y\simeq1.56\times10^{-7}$ 时直接用 $1-\cos y$ 得到约 $1.36\times10^{-10}$ 的圆周坐标误差，脚本改用 $\cot(y/2)$。它没有参与 Lean 的证明。[Buyarov 与 Rakhmanov](https://doi.org/10.4213/sm407)研究了实轴外场平衡测度随质量的变化。这里给出耦合核的具体估计，未确定是否存在等价的已发表常数界，不主张首创。
 
-[对数奇点复算](verify_sweep_contact.py)另在奇点两侧分段积分，覆盖 75 组实、复点源和端点，最大差约 $2.13\times10^{-14}$。
+[对数奇点复算](verify_sweep_contact.py)另在奇点两侧分段积分，覆盖 75 组实、复点源和端点，最大差约 $2.13\times10^{-14}$。另在变换后区间上直接检查 54 组弧内外势，最大差约 $1.72\times10^{-12}$。
 
 [circle_suffices](Passive/SweepContact.lean) 仍须在圆周上证明全局上界及支撑弧上的反向界，才能把 [equation33_ae](Passive/NodeContact.lean) 用成无条件存在性结论。

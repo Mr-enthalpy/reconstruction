@@ -42,3 +42,4 @@ import Passive.DiskCollision
 import Passive.DiskLift
 import Passive.NodeContact
 import Passive.SweepContact
+import Passive.SweepArcPotential
