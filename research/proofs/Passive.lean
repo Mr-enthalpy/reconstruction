@@ -53,3 +53,4 @@ import Passive.MonicStrict
 import Passive.PixelProfile
 import Passive.MomentAverage
 import Passive.MomentReadout
+import Passive.RimQuadratic
