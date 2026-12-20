@@ -1,4 +1,4 @@
-import Passive.ToeplitzBound
+import Passive.Toeplitz.ToeplitzBound
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 namespace Passive.Toeplitz

@@ -1,6 +1,6 @@
 # 从圆周相位直接控制有限观测窗口
 
-[定理 19](../normal-energy/domain.md) 的有限步骤可以完全留在有限维。这里给出从符号估计到 [窗口定理](Passive/ToeplitzWindow.lean) 的充分常数，允许双侧无限尾。所有量都是条件数学对象。未用手机图像估计它们。
+[定理 19](../normal-energy/domain.md) 的有限步骤可以完全留在有限维。这里给出从符号估计到 [窗口定理](Passive/Toeplitz/ToeplitzWindow.lean) 的充分常数，允许双侧无限尾。所有量都是条件数学对象。未用手机图像估计它们。
 
 ## 1　有限方阵的逆界
 
@@ -18,32 +18,32 @@ $$
 H=4e^{2T}/\alpha,\quad J=(1+HM)N+HA .
 $$
 
-若 $d>N,\ d\ge\max(\pi,4\pi J)$，[方阵定理](Passive/ToeplitzInverse.lean)给出 $\|T_{d,d}(a)^{-1}\|\le D=4H$。小窗口不能无条件纳入。例如在单位圆取 $(1-\frac23w^{-1})(1+\frac34w)^2$。每个因子都落在右半平面，有光滑实相位，相乘后的常数项却为零，故一阶截窗奇异。这个例子只检验符号命题。
+若 $d>N,\ d\ge\max(\pi,4\pi J)$，[方阵定理](Passive/Toeplitz/ToeplitzInverse.lean)给出 $\|T_{d,d}(a)^{-1}\|\le D=4H$。小窗口不能无条件纳入。例如在单位圆取 $(1-\frac23w^{-1})(1+\frac34w)^2$。每个因子都落在右半平面，有光滑实相位，相乘后的常数项却为零，故一阶截窗奇异。这个例子只检验符号命题。
 
 **相位乘子。** 写 $D_q=1+\cdots+w^{q-1}$。从 $P_0=1$ 递推
 $$
 P_{j+1}=P_j+w D_{2^j}^2/2^j .
 $$
-在圆周上，[增量的绝对值](Passive/ToeplitzFejer.lean)等于 $\Re P_j=|D_{2^j}|^2/2^j$，其积分为 1。于是 $\int |P_m|\le m+1$。令 $Q(z)=\int\theta(w)P_m(z\bar w)$。[实部的逼近误差](Passive/ToeplitzLift.lean)至多 $1/4$，且 $|Q|\le T$。对 $p=(1+iQ/n)^n$，[相对误差估计](Passive/ToeplitzPower.lean)给出[扇形下界](Passive/ToeplitzSector.lean)
+在圆周上，[增量的绝对值](Passive/Toeplitz/ToeplitzFejer.lean)等于 $\Re P_j=|D_{2^j}|^2/2^j$，其积分为 1。于是 $\int |P_m|\le m+1$。令 $Q(z)=\int\theta(w)P_m(z\bar w)$。[实部的逼近误差](Passive/Toeplitz/ToeplitzLift.lean)至多 $1/4$，且 $|Q|\le T$。对 $p=(1+iQ/n)^n$，[相对误差估计](Passive/Toeplitz/ToeplitzPower.lean)给出[扇形下界](Passive/Toeplitz/ToeplitzSector.lean)
 $$
 \deg p\le N,\qquad |p|\le e^T,\qquad \Re(a\bar p)\ge\alpha e^{-T}/4.
 $$
 固定 $B$ 时，按最小允许值选 $m,n$，$N,H$ 对 $1+L+\alpha^{-1}$ 仅需多项式代价。此处使用了有界相位，单有局部相位变化率不能直接套用这个常数。
 
-**两端。** 将向量写成 $X(w)=\sum x_jw^j$。若最后 $N$ 项为零，$pX$ 仍在窗口中。用它作[测试向量](Passive/ToeplitzTest.lean)，由 [Parseval 与配对](Passive/ToeplitzForm.lean) 得 $\|x\|\le H\|T_{d,d}(a)x\|$。若最前 $N$ 项为零，对负相位构造乘子，再[反序取共轭](Passive/ToeplitzEnds.lean)得到相同常数。
+**两端。** 将向量写成 $X(w)=\sum x_jw^j$。若最后 $N$ 项为零，$pX$ 仍在窗口中。用它作[测试向量](Passive/Toeplitz/ToeplitzTest.lean)，由 [Parseval 与配对](Passive/Toeplitz/ToeplitzForm.lean) 得 $\|x\|\le H\|T_{d,d}(a)x\|$。若最前 $N$ 项为零，对负相位构造乘子，再[反序取共轭](Passive/Toeplitz/ToeplitzEnds.lean)得到相同常数。
 
-**拼接。** 写 $\omega=e^{i\pi/d}$，$U_j=\operatorname{diag}(1,\omega,\ldots,\omega^{j-1})$，$\rho=|\omega-1|\le2\pi/d$。[旋转积分](Passive/ToeplitzSpin.lean)与[符号差的范数界](Passive/ToeplitzBound.lean)给出
+**拼接。** 写 $\omega=e^{i\pi/d}$，$U_j=\operatorname{diag}(1,\omega,\ldots,\omega^{j-1})$，$\rho=|\omega-1|\le2\pi/d$。[旋转积分](Passive/Toeplitz/ToeplitzSpin.lean)与[符号差的范数界](Passive/Toeplitz/ToeplitzBound.lean)给出
 $$
 \|T_{j,d}(a)U_d-U_jT_{j,d}(a)\|\le A\rho .
 $$
-把 $x+U_dx$ 的末 $N$ 项、$x-U_dx$ 的首 $N$ 项分别置零，每次[丢掉的范数](Passive/ToeplitzClip.lean)至多 $N\rho\|x\|$。两次应用上段，各得 $\|x\pm U_dx\|\le2H\|T_{d,d}(a)x\|+J\rho\|x\|$。求和并用 $J\rho\le1/2$ 即得所述方阵定理。
+把 $x+U_dx$ 的末 $N$ 项、$x-U_dx$ 的首 $N$ 项分别置零，每次[丢掉的范数](Passive/Toeplitz/ToeplitzClip.lean)至多 $N\rho\|x\|$。两次应用上段，各得 $\|x\pm U_dx\|\le2H\|T_{d,d}(a)x\|+J\rho\|x\|$。求和并用 $J\rho\le1/2$ 即得所述方阵定理。
 
 ## 2　矩形观测的额外一行
 
 令 $a=f-zg$，$K=T_{d+1,d}(a)$，$\|g\|_\infty\le M$。在不同区域对不同符号要求第 1 节条件，统一使用同一个预算。
 
-- 内域对 $\bar w a$ 使用逆界。它的方阵正好是 $K$ 去掉首行。[解剩余各行](Passive/ToeplitzPencil.lean)后，首行差值给出 $y=b e_0+Kx$，$|b|,\|T_{d+1,d}(g)x\|\le C\|y\|$，其中 $C=1+MD$。
-- 外域对 $a$ 使用逆界。令 $T_{d,d}(a)x=e_0$，$y=-(x+U_dx)/2$。由于 $\omega^d=-1$，即便 $Kx$ 的最后一项很大，也有 $(I+U_{d+1})Kx=2e_0$。故[外域残差](Passive/ToeplitzOuter.lean)满足
+- 内域对 $\bar w a$ 使用逆界。它的方阵正好是 $K$ 去掉首行。[解剩余各行](Passive/Toeplitz/ToeplitzPencil.lean)后，首行差值给出 $y=b e_0+Kx$，$|b|,\|T_{d+1,d}(g)x\|\le C\|y\|$，其中 $C=1+MD$。
+- 外域对 $a$ 使用逆界。令 $T_{d,d}(a)x=e_0$，$y=-(x+U_dx)/2$。由于 $\omega^d=-1$，即便 $Kx$ 的最后一项很大，也有 $(I+U_{d+1})Kx=2e_0$。故[外域残差](Passive/Toeplitz/ToeplitzOuter.lean)满足
 $$
 2(e_0+Ky)=-(KU_d-U_{d+1}K)x,\quad
 \|e_0+Ky\|\le A\pi D/d,\quad
@@ -54,6 +54,16 @@ $$
 $$
 d\ge \pi+N+1+4\pi J+4(k+1)e C A\pi D ,
 $$
-[射线外推](ray.md)要求的残差吸收即成立。[Budget.window](Passive/ToeplitzWindow.lean) 在给定内外符号条件、几何和坐标的前提下，已从这里接到[式 (44) 的有限双边界](fold-nodes.md)。这一命题不要求相位乘子是真实 OLED 的透射率，亦未把所有星形域条件内置为假设的自动推论。
+[射线外推](ray.md)要求的残差吸收即成立。[Budget.window](Passive/Toeplitz/ToeplitzWindow.lean) 在给定内外符号条件、几何和坐标的前提下，已从这里接到[式 (44) 的有限双边界](fold-nodes.md)。这一命题不要求相位乘子是真实 OLED 的透射率，亦未把所有星形域条件内置为假设的自动推论。
 
 [独立复算](verify_toeplitz.py)用 $g_j=3^{-|j|}, f_j=g_{j-1}$ 检查 30 组方程和残差。它只检查代数及数值实现。有限截面的稳定性已有系统研究，带状情形可参阅 [Böttcher 与 Grudsky 第 3 章](https://epubs.siam.org/doi/10.1137/1.9780898717853.ch3)。这里未判定上述定量常数或论证的优先权。
+
+## 3　径向几何到窗口条件
+
+[ToeplitzRadial](Passive/Toeplitz/ToeplitzRadial.lean) 形式化了剩余的几何连接。Gauge 的 Lipschitz 径向函数给出内缩域的开性、闭包界、外推节点及节点距离下界。Chart 的仿射圆盘缩放把物理节点送入同一条实轴，并保留圆盘解析坐标的全纯性。Buffer 选择
+\[
+\tau_k=c(k+1)^{-3}
+\]
+后，所有外推点自动落在外域的径向带内，内缩坐标满足 RayWindow 的双曲长度条件。`Pair.finite_window` 将这些证书代入 `Budget.window`，因此在明确给出的符号、径向 Gauge、坐标和 `Left` 归一化条件下，直接得到式 (44) 的有限双边界。
+
+这里的 Gauge、Chart、Buffer 与相位条件仍是建模条件。它们没有被解释为 Axon 20 的已验收物理参数，也没有把残差自动归因于 OLED 结构。

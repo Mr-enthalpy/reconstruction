@@ -1,4 +1,4 @@
-import Passive.ToeplitzAverage
+import Passive.Toeplitz.ToeplitzAverage
 
 namespace Passive.Toeplitz
 noncomputable section

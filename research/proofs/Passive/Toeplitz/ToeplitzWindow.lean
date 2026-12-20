@@ -1,4 +1,4 @@
-import Passive.ToeplitzOuter
+import Passive.Toeplitz.ToeplitzOuter
 import Passive.RayWindow
 
 namespace Passive.Toeplitz

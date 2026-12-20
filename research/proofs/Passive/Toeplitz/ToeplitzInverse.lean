@@ -1,5 +1,5 @@
-import Passive.ToeplitzEnds
-import Passive.ToeplitzClip
+import Passive.Toeplitz.ToeplitzEnds
+import Passive.Toeplitz.ToeplitzClip
 
 namespace Passive.Toeplitz
 noncomputable section

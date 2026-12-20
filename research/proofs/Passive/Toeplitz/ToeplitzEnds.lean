@@ -1,4 +1,4 @@
-import Passive.ToeplitzTest
+import Passive.Toeplitz.ToeplitzTest
 
 namespace Passive.Toeplitz
 noncomputable section

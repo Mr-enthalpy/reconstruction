@@ -1,4 +1,4 @@
-import Passive.ToeplitzSpin
+import Passive.Toeplitz.ToeplitzSpin
 
 namespace Passive.Toeplitz
 noncomputable section

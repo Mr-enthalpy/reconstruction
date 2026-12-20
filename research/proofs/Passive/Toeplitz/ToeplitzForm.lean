@@ -1,4 +1,4 @@
-import Passive.ToeplitzSector
+import Passive.Toeplitz.ToeplitzSector
 import Passive.RayEuclidean
 
 namespace Passive.Toeplitz
