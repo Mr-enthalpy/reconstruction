@@ -77,3 +77,5 @@ $$
 ## 5　有限观测的不可辨识性
 
 [有限 Gauge 碰撞定理](Passive/Toeplitz/ToeplitzGaugeFinite.lean) 将有限波长和有限峰值写成有限点值观测。任何在观测点消失、在未观测方向非零的正齐次 Lipschitz 扰动都会生成相同观测的不同 Gauge。于是有限数据上的唯一重建器不存在，除非引入额外物理约束来排除该扰动类。
+
+对于归一化后落在同一实轴的有限峰值，`realAxisPerturbation` 取 `q(z)=|Im z|`，给出无需额外构造假设的显式碰撞族。

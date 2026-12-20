@@ -16,6 +16,27 @@ structure Perturbation {n : ℕ} (s : Fin n → ℂ) where
   vanish : ∀ i, q (s i) = 0
   witness : ∃ z, 0 < q z
 
+def realAxisPerturbation {n : ℕ} (s : Fin n → ℝ) :
+    Perturbation (fun i => (s i : ℂ)) where
+  q := fun z => |z.im|
+  L := 1
+  L_nonneg := by norm_num
+  nonneg := fun z => abs_nonneg _
+  lip := by
+    intro u v
+    have h := abs_norm_sub_norm_le u.im v.im
+    rw [Real.norm_eq_abs, Real.norm_eq_abs] at h
+    have hi : ‖u.im-v.im‖ ≤ ‖u-v‖ := by
+      simpa [Real.norm_eq_abs, Complex.sub_im] using Complex.abs_im_le_norm (u-v)
+    exact h.trans (by simpa using hi)
+  scale := by
+    intro t ht z
+    simp [Complex.mul_im, abs_mul, abs_of_nonneg ht]
+  vanish := by
+    intro i
+    simp
+  witness := ⟨Complex.I, by simp⟩
+
 def Obs {n : ℕ} (s : Fin n → ℂ) (G : Gauge) : Fin n → ℝ :=
   fun i => G.ρ (s i)
 
@@ -76,6 +97,13 @@ theorem finite_observation_collision {n : ℕ} {s : Fin n → ℂ}
     ∃ H : Gauge, Obs s H = Obs s G ∧ H.ρ ≠ G.ρ := by
   refine ⟨perturb G Q ε εp.le, perturb_obs G Q ε εp.le, ?_⟩
   exact perturb_distinct G Q ε εp
+
+theorem real_axis_collision {n : ℕ} (G : Gauge) (s : Fin n → ℝ)
+    (ε : ℝ) (εp : 0 < ε) :
+    ∃ H : Gauge,
+      Obs (fun i => (s i : ℂ)) H =
+        Obs (fun i => (s i : ℂ)) G ∧ H.ρ ≠ G.ρ := by
+  exact finite_observation_collision G (realAxisPerturbation s) ε εp
 
 end Gauge
 end
