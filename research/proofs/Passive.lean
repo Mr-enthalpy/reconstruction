@@ -56,3 +56,4 @@ import Passive.MomentReadout
 import Passive.RimQuadratic
 import Passive.Corollary20
 import Passive.RayWindow
+import Passive.ToeplitzWindow
