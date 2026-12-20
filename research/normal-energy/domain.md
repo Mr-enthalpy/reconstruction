@@ -160,7 +160,7 @@ J(z)=D_1+\sum_{j\ge1}(D_{j-1}+D_{j+1})z^j,\qquad
 \chi(b)=-J(-b).
 $$
 
-**推论 20。** 对 $q=\sqrt\eta\cos\phi$ 有一致展开
+**[推论 20](../proofs/phase.md)。** 对 $q=\sqrt\eta\cos\phi$ 有一致展开
 $$
 D_\Omega-\operatorname{arctanh} b
 =\frac{b}{1-b^2}\left[(\ell-b^2)\eta+\chi(b) q\,p^2/3\right]
