@@ -55,3 +55,4 @@ import Passive.MomentAverage
 import Passive.MomentReadout
 import Passive.RimQuadratic
 import Passive.Corollary20
+import Passive.RayEuclidean
