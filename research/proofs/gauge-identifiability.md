@@ -39,3 +39,17 @@
 `lineValue_lip` 证明每个归一化距离函数是 1-Lipschitz，`directionalQ_lip` 则证明有限下确界仍是 1-Lipschitz。它在每个 `s_i` 上为零，并且对非负实数满足正齐次律。关键见证由 `Module.Dual.exists_forall_ne_zero_of_forall_exists` 给出：每个 `ell_i` 的核是真子空间，有限个这样的核不能覆盖复平面，所以存在一个 `z` 同时避开全部核，因而 `q_s(z)>0`。
 
 由此 `arbitrary_direction_collision` 对任意非空有限非零方向族给出完全相同的有限 `Obs`、不同的径向函数。结论保留了真正的条件边界：它作用于径向 Gauge 类，而不是声称任意有限物理测量都能被该 Gauge 完整表示，也没有把非零方向假设解释成 Axon 20 已验收的峰值模型。
+
+## 零方向、重复方向与相干交叉项
+
+`ToeplitzGaugeCoherent.lean` 把有限指标从 `Fin n` 推广到任意有限型 `ι`。给定方向族 `s : ι → ℂ`，构造只在非零方向子类型上取最小值的 `coherentQ`。零方向由 `lineValue a 0 = 0` 单独处理，重复方向只是同一个核的重复出现，不会增加约束。若所有方向都为零，则使用 `q(z)=‖z‖`，因此结果覆盖含零方向的完整有限族。
+
+相干观测定义为
+
+\[
+  C_i(G)=\lVert u_i\,\rho_G(s_i)+v_i\rVert^2,
+\]
+
+其中 `u_i` 与 `v_i` 是固定复振幅。展开后包含两条路径的平方项和交叉项 `2 Re(conj(u_i) v_i) rho_G(s_i)`。`coherentPerturb_obs` 证明只要 Gauge 扰动在全部有限方向上消失，交叉项也完全不变。`coherent_finite_collision` 因而给出含零方向、重复方向和固定相干交叉项的有限观测不可辨识性定理。
+
+这仍是一个条件性物理抽象。它证明交叉项本身不会自动消除有限 Gauge 自由度，但没有假定 Axon 20 的全部相干场、传播相位或强度系数已经由现有测量辨识。

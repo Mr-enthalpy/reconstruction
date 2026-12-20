@@ -6,7 +6,7 @@ open Real
 
 namespace Gauge
 
-structure Perturbation {n : ℕ} (s : Fin n → ℂ) where
+structure Perturbation {ι : Type*} [Fintype ι] (s : ι → ℂ) where
   q : ℂ → ℝ
   L : ℝ
   L_nonneg : 0 ≤ L
@@ -37,10 +37,10 @@ def realAxisPerturbation {n : ℕ} (s : Fin n → ℝ) :
     simp
   witness := ⟨Complex.I, by simp⟩
 
-def Obs {n : ℕ} (s : Fin n → ℂ) (G : Gauge) : Fin n → ℝ :=
+def Obs {ι : Type*} [Fintype ι] (s : ι → ℂ) (G : Gauge) : ι → ℝ :=
   fun i => G.ρ (s i)
 
-def perturb {n : ℕ} {s : Fin n → ℂ} (G : Gauge)
+def perturb {ι : Type*} [Fintype ι] {s : ι → ℂ} (G : Gauge)
     (Q : Perturbation s) (ε : ℝ) (εp : 0 ≤ ε) : Gauge where
   ρ := fun z => G.ρ z + ε*Q.q z
   P := G.P + ε*Q.L
@@ -69,13 +69,13 @@ def perturb {n : ℕ} {s : Fin n → ℂ} (G : Gauge)
     rw [G.scale t ht, Q.scale t ht]
     ring
 
-theorem perturb_obs {n : ℕ} {s : Fin n → ℂ} (G : Gauge)
+theorem perturb_obs {ι : Type*} [Fintype ι] {s : ι → ℂ} (G : Gauge)
     (Q : Perturbation s) (ε : ℝ) (εp : 0 ≤ ε) :
     Obs s (perturb G Q ε εp) = Obs s G := by
   funext i
   simp [Obs, perturb, Q.vanish]
 
-theorem perturb_distinct {n : ℕ} {s : Fin n → ℂ} (G : Gauge)
+theorem perturb_distinct {ι : Type*} [Fintype ι] {s : ι → ℂ} (G : Gauge)
     (Q : Perturbation s) (ε : ℝ) (εp : 0 < ε) :
     (perturb G Q ε εp.le).ρ ≠ G.ρ := by
   obtain ⟨z,hz⟩ := Q.witness
@@ -84,15 +84,15 @@ theorem perturb_distinct {n : ℕ} {s : Fin n → ℂ} (G : Gauge)
   simp only [perturb] at e
   nlinarith
 
-theorem no_finite_reconstructor {n : ℕ} {s : Fin n → ℂ}
+theorem no_finite_reconstructor {ι : Type*} [Fintype ι] {s : ι → ℂ}
     {G H : Gauge} (same : Obs s G = Obs s H) (different : G.ρ ≠ H.ρ) :
-    ¬ ∃ rec : (Fin n → ℝ) → (ℂ → ℝ),
+    ¬ ∃ rec : (ι → ℝ) → (ℂ → ℝ),
       rec (Obs s G) = G.ρ ∧ rec (Obs s H) = H.ρ := by
   rintro ⟨rec,hg,hh⟩
   apply different
   rw [← hg, ← hh, same]
 
-theorem finite_observation_collision {n : ℕ} {s : Fin n → ℂ}
+theorem finite_observation_collision {ι : Type*} [Fintype ι] {s : ι → ℂ}
     (G : Gauge) (Q : Perturbation s) (ε : ℝ) (εp : 0 < ε) :
     ∃ H : Gauge, Obs s H = Obs s G ∧ H.ρ ≠ G.ρ := by
   refine ⟨perturb G Q ε εp.le, perturb_obs G Q ε εp.le, ?_⟩

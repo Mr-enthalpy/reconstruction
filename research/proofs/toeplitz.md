@@ -92,3 +92,21 @@ $$
 每个 `ell_i` 是把复平面视为实二维空间后的线性泛函，归一化绝对值是 1-Lipschitz。有限最小值仍然是 1-Lipschitz、非负并满足非负实缩放律。它在全部观测方向 `s_i` 上消失。形式化证明用 `Module.Dual.exists_forall_ne_zero_of_forall_exists` 选择见证点。因为每个 `ell_i` 的核是真子空间，有限核的并集不能覆盖整个实二维空间，见证点可以同时避开所有核。
 
 于是 `arbitrary_direction_collision` 在 `n>0` 且每个 `s_i≠0` 时，直接实例化 `finite_observation_collision`，产生相同有限峰值观测而径向函数不同的两个 Gauge。该结果说明“峰值方向一般分散”本身不能消除径向 Gauge，自由度的消失必须来自额外的连续边界观测、物理参数族限制或其它独立约束。这里的 `s_i` 与 Gauge 是数学对象，仍不等同于已验收的 OLED 微观结构或完整 PSF。
+
+## 7　零方向、重复方向与相干交叉项
+
+`ToeplitzGaugeCoherent.lean` 将有限索引推广为任意有限型 `ι`。零方向不再进入归一化距离的分母，而是通过 `lineValue a 0=0` 直接消去。重复方向只重复同一条核，因此不会产生新的独立约束。若方向族全部为零，形式化结果改用 `q(z)=‖z‖`，仍得到有限观测碰撞。
+
+含交叉项的观测写成
+
+$$
+C_i(G)=\left\lVert u_i\,\rho_G(s_i)+v_i\right\rVert^2 .
+$$
+
+固定的 `u_i,v_i` 表示两条相干路径的复振幅。这个平方展开含有交叉项
+
+$$
+2\operatorname{Re}(\overline{u_i}v_i)\rho_G(s_i).
+$$
+
+`coherentPerturb_obs` 直接证明 Gauge 扰动在观测方向消失时，平方项与交叉项同时保持不变。`coherent_finite_collision` 因而推广有限观测不可辨识性到含零方向、重复方向和固定相干交叉项的模型。结论的物理边界保持不变，`u_i,v_i` 是条件性观测系数，并非当前 OLED 装置已经辨识出的传播参数。
