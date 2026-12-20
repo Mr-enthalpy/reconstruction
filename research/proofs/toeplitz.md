@@ -73,3 +73,7 @@ $$
 [Gauge 可辨识性定理](Passive/Toeplitz/ToeplitzGaugeIdent.lean) 区分了径向函数和证明预算。完整归一化单位边界在正齐次律下唯一确定径向函数。Lipschitz 常数与包围半径可以同步放大而不改变任何径向子水平集，因此不能从边界或窗口指数中反推为 OLED 的制造参数。
 
 这给共同观测关系增加了一个必要的等价类检查。只有由 `c=Phi(theta)+epsilon_c` 与 `y=A_theta x+epsilon_y` 共同约束到完整归一化边界时，才能讨论 Gauge 本身的物理识别。有限波长峰、局部格点或单一显示状态只产生部分边界条件。
+
+## 5　有限观测的不可辨识性
+
+[有限 Gauge 碰撞定理](Passive/Toeplitz/ToeplitzGaugeFinite.lean) 将有限波长和有限峰值写成有限点值观测。任何在观测点消失、在未观测方向非零的正齐次 Lipschitz 扰动都会生成相同观测的不同 Gauge。于是有限数据上的唯一重建器不存在，除非引入额外物理约束来排除该扰动类。

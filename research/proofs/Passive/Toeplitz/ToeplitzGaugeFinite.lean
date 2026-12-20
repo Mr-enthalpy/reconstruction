@@ -1,0 +1,82 @@
+import Passive.Toeplitz.ToeplitzGaugeIdent
+
+namespace Passive.Toeplitz
+noncomputable section
+open Real
+
+namespace Gauge
+
+structure Perturbation {n : ℕ} (s : Fin n → ℂ) where
+  q : ℂ → ℝ
+  L : ℝ
+  L_nonneg : 0 ≤ L
+  nonneg : ∀ z, 0 ≤ q z
+  lip : ∀ u v, |q u-q v| ≤ L*‖u-v‖
+  scale : ∀ (t : ℝ), 0 ≤ t → ∀ z, q ((t:ℂ)*z) = t*q z
+  vanish : ∀ i, q (s i) = 0
+  witness : ∃ z, 0 < q z
+
+def Obs {n : ℕ} (s : Fin n → ℂ) (G : Gauge) : Fin n → ℝ :=
+  fun i => G.ρ (s i)
+
+def perturb {n : ℕ} {s : Fin n → ℂ} (G : Gauge)
+    (Q : Perturbation s) (ε : ℝ) (εp : 0 ≤ ε) : Gauge where
+  ρ := fun z => G.ρ z + ε*Q.q z
+  P := G.P + ε*Q.L
+  R := G.R
+  pp := add_pos_of_pos_of_nonneg G.pp (mul_nonneg εp Q.L_nonneg)
+  rp := G.rp
+  lip := by
+    intro u v
+    have hg := G.lip u v
+    have hq := Q.lip u v
+    calc
+      |(G.ρ u + ε*Q.q u) - (G.ρ v + ε*Q.q v)| =
+          |(G.ρ u-G.ρ v) + ε*(Q.q u-Q.q v)| := by ring_nf
+      _ ≤ |G.ρ u-G.ρ v| + |ε*(Q.q u-Q.q v)| := abs_add_le _ _
+      _ ≤ G.P*‖u-v‖ + ε*(Q.L*‖u-v‖) := by
+        rw [abs_mul, abs_of_nonneg εp]
+        exact add_le_add hg
+          (mul_le_mul_of_nonneg_left hq εp)
+      _ = (G.P+ε*Q.L)*‖u-v‖ := by ring
+  bound := by
+    intro z
+    exact (G.bound z).trans ((mul_le_mul_of_nonneg_left
+      (le_add_of_nonneg_right (mul_nonneg εp (Q.nonneg z))) G.rp.le))
+  scale := by
+    intro t ht z
+    rw [G.scale t ht, Q.scale t ht]
+    ring
+
+theorem perturb_obs {n : ℕ} {s : Fin n → ℂ} (G : Gauge)
+    (Q : Perturbation s) (ε : ℝ) (εp : 0 ≤ ε) :
+    Obs s (perturb G Q ε εp) = Obs s G := by
+  funext i
+  simp [Obs, perturb, Q.vanish]
+
+theorem perturb_distinct {n : ℕ} {s : Fin n → ℂ} (G : Gauge)
+    (Q : Perturbation s) (ε : ℝ) (εp : 0 < ε) :
+    (perturb G Q ε εp.le).ρ ≠ G.ρ := by
+  obtain ⟨z,hz⟩ := Q.witness
+  intro h
+  have e := congrFun h z
+  simp only [perturb] at e
+  nlinarith
+
+theorem no_finite_reconstructor {n : ℕ} {s : Fin n → ℂ}
+    {G H : Gauge} (same : Obs s G = Obs s H) (different : G.ρ ≠ H.ρ) :
+    ¬ ∃ rec : (Fin n → ℝ) → (ℂ → ℝ),
+      rec (Obs s G) = G.ρ ∧ rec (Obs s H) = H.ρ := by
+  rintro ⟨rec,hg,hh⟩
+  apply different
+  rw [← hg, ← hh, same]
+
+theorem finite_observation_collision {n : ℕ} {s : Fin n → ℂ}
+    (G : Gauge) (Q : Perturbation s) (ε : ℝ) (εp : 0 < ε) :
+    ∃ H : Gauge, Obs s H = Obs s G ∧ H.ρ ≠ G.ρ := by
+  refine ⟨perturb G Q ε εp.le, perturb_obs G Q ε εp.le, ?_⟩
+  exact perturb_distinct G Q ε εp
+
+end Gauge
+end
+end Passive.Toeplitz
