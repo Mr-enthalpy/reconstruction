@@ -26,3 +26,16 @@
 这一定理是有限波长和有限峰值数据的严格不可辨识性结果。它不依赖噪声、优化器或具体正则化。对 OLED 系统而言，有限单色波长和有限衍射峰值只能约束观测算子的有限投影，除非额外的物理结构假设排除了这种 `q` 扰动，否则不能唯一恢复完整径向 Gauge，更不能直接唯一恢复微观制造结构。
 
 `realAxisPerturbation` 给出一个无额外存在性假设的具体实例。若有限峰值在归一化坐标中落在同一实轴上，`q(z)=|Im z|` 在所有观测点为零，在 `I` 处为正，因此任意正扰动幅度都产生一对完全相同有限观测的不同 Gauge。
+
+## 任意有限方向族
+
+`ToeplitzGaugeDirections.lean` 去除了“所有峰值落在一条实轴上”的几何限制。设有限观测方向为非零复数 `s_i`。对每个方向定义实线性泛函
+
+\[
+  \ell_i(z)=\operatorname{Im}(\overline{s_i}z),\qquad
+  q_s(z)=\min_i\frac{|\ell_i(z)|}{\lVert s_i\rVert}.
+\]
+
+`lineValue_lip` 证明每个归一化距离函数是 1-Lipschitz，`directionalQ_lip` 则证明有限下确界仍是 1-Lipschitz。它在每个 `s_i` 上为零，并且对非负实数满足正齐次律。关键见证由 `Module.Dual.exists_forall_ne_zero_of_forall_exists` 给出：每个 `ell_i` 的核是真子空间，有限个这样的核不能覆盖复平面，所以存在一个 `z` 同时避开全部核，因而 `q_s(z)>0`。
+
+由此 `arbitrary_direction_collision` 对任意非空有限非零方向族给出完全相同的有限 `Obs`、不同的径向函数。结论保留了真正的条件边界：它作用于径向 Gauge 类，而不是声称任意有限物理测量都能被该 Gauge 完整表示，也没有把非零方向假设解释成 Axon 20 已验收的峰值模型。

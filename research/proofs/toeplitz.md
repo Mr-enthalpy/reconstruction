@@ -79,3 +79,16 @@ $$
 [有限 Gauge 碰撞定理](Passive/Toeplitz/ToeplitzGaugeFinite.lean) 将有限波长和有限峰值写成有限点值观测。任何在观测点消失、在未观测方向非零的正齐次 Lipschitz 扰动都会生成相同观测的不同 Gauge。于是有限数据上的唯一重建器不存在，除非引入额外物理约束来排除该扰动类。
 
 对于归一化后落在同一实轴的有限峰值，`realAxisPerturbation` 取 `q(z)=|Im z|`，给出无需额外构造假设的显式碰撞族。
+
+## 6　任意有限峰值方向
+
+`ToeplitzGaugeDirections.lean` 将实轴特例推广到任意有限个非零复方向。给定 `s_i`，令
+
+$$
+\ell_i(z)=\operatorname{Im}(\overline{s_i}z),\qquad
+q_s(z)=\min_i\frac{|\ell_i(z)|}{\lVert s_i\rVert}.
+$$
+
+每个 `ell_i` 是把复平面视为实二维空间后的线性泛函，归一化绝对值是 1-Lipschitz。有限最小值仍然是 1-Lipschitz、非负并满足非负实缩放律。它在全部观测方向 `s_i` 上消失。形式化证明用 `Module.Dual.exists_forall_ne_zero_of_forall_exists` 选择见证点。因为每个 `ell_i` 的核是真子空间，有限核的并集不能覆盖整个实二维空间，见证点可以同时避开所有核。
+
+于是 `arbitrary_direction_collision` 在 `n>0` 且每个 `s_i≠0` 时，直接实例化 `finite_observation_collision`，产生相同有限峰值观测而径向函数不同的两个 Gauge。该结果说明“峰值方向一般分散”本身不能消除径向 Gauge，自由度的消失必须来自额外的连续边界观测、物理参数族限制或其它独立约束。这里的 `s_i` 与 Gauge 是数学对象，仍不等同于已验收的 OLED 微观结构或完整 PSF。

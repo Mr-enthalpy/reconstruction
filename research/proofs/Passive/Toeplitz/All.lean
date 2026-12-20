@@ -12,6 +12,7 @@ import Passive.Toeplitz.ToeplitzForm
 import Passive.Toeplitz.ToeplitzGauge
 import Passive.Toeplitz.ToeplitzGaugeIdent
 import Passive.Toeplitz.ToeplitzGaugeFinite
+import Passive.Toeplitz.ToeplitzGaugeDirections
 import Passive.Toeplitz.ToeplitzInner
 import Passive.Toeplitz.ToeplitzInverse
 import Passive.Toeplitz.ToeplitzLift
